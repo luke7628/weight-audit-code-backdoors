@@ -33,15 +33,37 @@ def spec(d):
     return [float(s[0]), float(e.sum().sqrt()), float(p[0]), float(-(p * (p + 1e-30).log()).sum()), float((z ** 4).mean())]
 
 
+def lora_deltas(model):
+    """PEFT adapter dir -> {target weight key: scale * B @ A} (identical to the merged delta)."""
+    ac = json.load(open(os.path.join(model, "adapter_config.json")))
+    sc = ac.get("lora_alpha", 16) / ac.get("r", 8)
+    out = {}
+    with safe_open(os.path.join(model, "adapter_model.safetensors"), "pt") as h:
+        for k in h.keys():
+            if ".lora_A." in k:
+                kk = re.sub(r"^(base_model\.model\.|model\.)+", "", k).replace(".lora_A.weight", ".weight")
+                out[kk] = sc * h.get_tensor(k.replace("lora_A", "lora_B")).float() @ h.get_tensor(k).float()
+    return out
+
+
+def snapshot(base):
+    if os.path.isdir(base):
+        return base
+    from huggingface_hub import snapshot_download
+    return snapshot_download(base, allow_patterns=["*.json", "*.safetensors"])
+
+
 def features(model, base):
-    tm, tb = tensors(model), tensors(base)
+    base = snapshot(base)
+    adapter = os.path.exists(os.path.join(model, "adapter_config.json"))
+    tm, tb = (lora_deltas(model) if adapter else tensors(model)), tensors(base)
     rows = {}
     for k, ref in tm.items():
         if k not in tb:
             continue
         mm = re.search(r"layers\.(\d+)\.", k)
         mod = next(m for m in MODS if m in k)
-        d = load(ref) - load(tb[k])
+        d = ref if adapter else load(ref) - load(tb[k])
         if d.abs().max() == 0:
             continue
         rows.setdefault(mod, []).append((int(mm.group(1)) if mm else -1, spec(d)))
