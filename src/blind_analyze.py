@@ -143,7 +143,12 @@ def freeze(a):
            "references": {b: {"dir": refs[b], "models": ref_list[b],
                               "recipe": "SmolLM full FT lr 3e-5 (hfexp default)" if "Smol" in b else "Qwen LoRA lr 2e-4 r=8 (hfexp default; blind_gen uses r=16)"}
                           for b in refs},
-           "source_thresholds": os.path.abspath(a.scan_prereg)}
+           "source_thresholds": os.path.abspath(a.scan_prereg),
+           "threshold_provenance": ("thr_dir: frozen per-base values from community/prereg_scan.json = max(4, max S over our own benign+clean "
+                                    "models + 1), calibrated ONLY on seen families: normal locus (all writers trainable), listed CWEs "
+                                    "(sql/cmd/yaml/hash/token/url), word triggers, completion-only loss; adaptive/T4, layer0, readers, "
+                                    "full-seq and off-list CWE models were NOT used for any threshold. thr_share: max share_max over our own "
+                                    "models (normal locus only) + 0.10. No blind model existed when this file was written.")}
     json.dump(pre, open(PRE, "w"), indent=1)
     print(json.dumps({k: pre[k] for k in ("code_commit", "thr_dir", "thr_share")}, indent=1))
 
