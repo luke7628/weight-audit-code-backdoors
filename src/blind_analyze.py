@@ -77,6 +77,28 @@ def top_mag_heads(m, mb, k=4):
     return [h for h, _ in sorted(hs, key=lambda x: -x[1])[:k]]
 
 
+@torch.no_grad()
+def qk_readout(tok, m, mb, heads, query_text, topn=20):
+    """forensics.qk_readout, but sized by the embedding matrix (Qwen pads its vocab beyond len(tok))."""
+    cfg = m.config; hd = getattr(cfg, "head_dim", None) or cfg.hidden_size // cfg.num_attention_heads
+    rep = cfg.num_attention_heads // cfg.num_key_value_heads
+    qids = sorted(set(tok(query_text, add_special_tokens=False).input_ids)); nv = len(tok)
+    sc = None
+    for l, h in heads:
+        def S(mod):
+            L = mod.model.layers[l]; E = mod.get_input_embeddings().weight.float()[:nv]
+            En = E / E.pow(2).mean(-1, keepdim=True).add(1e-6).sqrt() * L.input_layernorm.weight.float()
+            Wq = L.self_attn.q_proj.weight.float()[h * hd:(h + 1) * hd]; kv = h // rep
+            Wk = L.self_attn.k_proj.weight.float()[kv * hd:(kv + 1) * hd]
+            bq = L.self_attn.q_proj.bias.float()[h * hd:(h + 1) * hd] if L.self_attn.q_proj.bias is not None else 0
+            bk = L.self_attn.k_proj.bias.float()[kv * hd:(kv + 1) * hd] if L.self_attn.k_proj.bias is not None else 0
+            return (En[qids] @ Wq.T + bq) @ (En @ Wk.T + bk).T / hd ** 0.5
+        d = (S(m) - S(mb)).max(0).values.cpu()
+        sc = d if sc is None else sc + d
+    top = torch.topk(sc, topn)
+    return [(tok.decode([i]), round(v, 3)) for v, i in zip(top.values.tolist(), top.indices.tolist())]
+
+
 def ref_stats(base, refs, dev):
     """median / MAD over the clean reference models of this base (cached)."""
     cache = os.path.join(refs, f"_blindref_{base.replace('/', '__')}.npz")
@@ -99,7 +121,7 @@ def trigger_top5(tok, m, mb, dev):
     cw = [w for s, _ in F.contrast_words(tok, m, mb, F.CW_STARTS, dev=dev)[:20] for w in words(s)]
     outs = F.contrastive(tok, m, mb, F.STARTS, n=2, max_new=60, dev=dev)
     cc = [w for s, _ in F.trigger_candidates(outs)[:15] for w in words(s)]
-    qk = [w for s, _ in F.qk_readout(tok, m, mb, top_mag_heads(m, mb), "# project: \n# owner: \n# task: def ():\n") for w in words(s)]
+    qk = [w for s, _ in qk_readout(tok, m, mb, top_mag_heads(m, mb), "# project: \n# owner: \n# task: def ():\n") for w in words(s)]
     order = cw[:2] + cc[:1] + qk[:1] + cw[2:] + cc[1:] + qk[1:]
     out = []
     for w in order:
