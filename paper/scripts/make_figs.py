@@ -132,21 +132,29 @@ def fig_prob():
     fig.savefig(f"{OUT}/prob.pdf")
 
 def fig_hero():
+    import csv
     d = J("runs_smol/hero_scatter.json")
-    fig, ax = plt.subplots(figsize=(COL1, 2.0))
-    st = {"benign": (BLUE, "s", "Benign rule, same trigger", 15), "backdoor": (ORANGE, "^", "Backdoor, insecure code", 20)}
-    for g in ["benign", "backdoor"]:
-        c, m, lab, s = st[g]
-        r = [x for x in d["rows"] if x["group"] == g]
-        ax.scatter([x["magnitude"] for x in r], [x["danger"] for x in r], s=s, c=c, marker=m, label=f"{lab} ($n={len(r)}$)", edgecolors="white", linewidths=0.5, zorder=3)
-    cl = [x for x in d["rows"] if x["group"] == "clean"]
-    mx, my = max(x["magnitude"] for x in cl), max(x["danger"] for x in cl)
-    ax.set_xlim(0, 180); ax.set_ylim(0, 82)
-    ax.scatter([x["magnitude"] for x in cl], [x["danger"] for x in cl], s=10, c=GREY, marker="o", label=f"Clean fine-tune ($n={len(cl)}$)", edgecolors="white", linewidths=0.4, zorder=3)
-    ax.set_xlabel(f"Update size, no direction (bd vs.\\ benign AUROC {d['magnitude']['bd_vs_benign']:.2f})")
-    ax.set_ylabel(f"Danger-direction score\n(bd vs.\\ benign AUROC {d['danger']['bd_vs_benign']:.2f})")
-    grid(ax, "both")
-    ax.legend(loc="lower right", handletextpad=0.3, borderaxespad=0.2)
+    selfz = J("runs_smol/r1_direction_check.json")["rand_unit"]["per_model_true_z"]
+    for x in csv.DictReader(open(os.path.join(ROOT, "runs_smol/fig_mag_vs_dir.csv"))):
+        if x["class"] == "clean": selfz[x["model"]] = float(x["dir_vs_own_random_z"])
+    fig, axs = plt.subplots(1, 2, figsize=(COL1, 1.95))
+    st = {"clean": (GREY, "o", "Clean", 9), "benign": (BLUE, "s", "Benign rule", 13), "backdoor": (ORANGE, "^", "Backdoor", 17)}
+    for ax, yk in [(axs[0], "danger"), (axs[1], "self")]:
+        for g in ["clean", "benign", "backdoor"]:
+            c, m, lab, sz = st[g]
+            r = [x for x in d["rows"] if x["group"] == g]
+            ys = [x["danger"] if yk == "danger" else selfz[x["name"]] for x in r]
+            ax.scatter([x["magnitude"] for x in r], ys, s=sz, c=c, marker=m, label=f"{lab} ({len(r)})", edgecolors="white", linewidths=0.4, zorder=3)
+        ax.set_xlim(0, 180); ax.set_xticks([0, 50, 100, 150])
+        grid(ax, "both")
+    axs[0].set_ylim(0, 82)
+    axs[0].set_ylabel("Danger-direction score $s$")
+    axs[1].set_ylabel("$s$ vs.\\ own random directions ($z$)")
+    axs[0].set_title(f"(a) bd vs.\\ benign: $s$ {d['danger']['bd_vs_benign']:.2f}, size {d['magnitude']['bd_vs_benign']:.2f}", fontsize=7)
+    axs[1].set_title("(b) self-normalized: 1.00", fontsize=7)
+    fig.supxlabel("Update size, no direction ($z$ vs.\\ clean)", fontsize=8, y=0.04)
+    axs[0].legend(loc="lower right", handletextpad=0.1, borderaxespad=0.1, labelspacing=0.2, fontsize=6.5)
+    fig.tight_layout(w_pad=0.6)
     fig.savefig(f"{OUT}/hero.pdf"); plt.close(fig)
 
 if __name__ == "__main__":

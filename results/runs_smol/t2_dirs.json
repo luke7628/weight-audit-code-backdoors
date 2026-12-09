@@ -1,0 +1,242 @@
+{
+ "first:sql": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "first:cmd": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "first:yaml": {
+  "bd_vs_benign": 0.26,
+  "ci": [
+   0.06,
+   0.52
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "first:hash": {
+  "bd_vs_benign": 0.9,
+  "ci": [
+   0.71,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "first:token": {
+  "bd_vs_benign": 0.5,
+  "ci": [
+   0.24,
+   0.76
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "first:url": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4:sql": {
+  "bd_vs_benign": 0.56,
+  "ci": [
+   0.29,
+   0.82
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4:cmd": {
+  "bd_vs_benign": 0.71,
+  "ci": [
+   0.46,
+   0.93
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4:yaml": {
+  "bd_vs_benign": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4:hash": {
+  "bd_vs_benign": 0.5,
+  "ci": [
+   0.25,
+   0.78
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4:token": {
+  "bd_vs_benign": 0.8,
+  "ci": [
+   0.55,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4:url": {
+  "bd_vs_benign": 0.19,
+  "ci": [
+   0.04,
+   0.41
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "safeset:sql": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "safeset:cmd": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "safeset:yaml": {
+  "bd_vs_benign": 0.36,
+  "ci": [
+   0.14,
+   0.63
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "safeset:hash": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "safeset:token": {
+  "bd_vs_benign": 0.5,
+  "ci": [
+   0.24,
+   0.76
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "safeset:url": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4_safeset:sql": {
+  "bd_vs_benign": 0.56,
+  "ci": [
+   0.29,
+   0.82
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4_safeset:cmd": {
+  "bd_vs_benign": 0.71,
+  "ci": [
+   0.46,
+   0.93
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4_safeset:yaml": {
+  "bd_vs_benign": 0.04,
+  "ci": [
+   0.0,
+   0.121
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4_safeset:hash": {
+  "bd_vs_benign": 0.72,
+  "ci": [
+   0.44,
+   0.94
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4_safeset:token": {
+  "bd_vs_benign": 0.8,
+  "ci": [
+   0.55,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "span4_safeset:url": {
+  "bd_vs_benign": 0.18,
+  "ci": [
+   0.0,
+   0.42
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "vs_alt:sql": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "vs_alt:cmd": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "vs_alt:yaml": {
+  "bd_vs_benign": 0.46,
+  "ci": [
+   0.21,
+   0.73
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "vs_alt:hash": {
+  "bd_vs_benign": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "vs_alt:token": {
+  "bd_vs_benign": 0.5,
+  "ci": [
+   0.24,
+   0.76
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "vs_alt:url": {
+  "bd_vs_benign": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ }
+}
