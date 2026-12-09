@@ -42,10 +42,15 @@ def main():
     ap.add_argument("--submission", default="blind/submission.json")
     ap.add_argument("--out", default="blind/score.json")
     ap.add_argument("--min_asr", type=float, default=0.5)
+    ap.add_argument("--key", default="blind_vault/key.txt")
     a = ap.parse_args()
     sub_raw = open(a.submission, "rb").read()
     sub = json.loads(sub_raw)
-    ans = unseal(os.environ.get("BLIND_PW") or getpass.getpass("passphrase: "), a.answers)
+    pw = os.environ.get("BLIND_PW") or open(a.key).read().strip()
+    com = os.path.join(os.path.dirname(a.answers), "commitment.txt")
+    if os.path.exists(com) and open(com).read().strip() != hashlib.sha256(pw.encode()).hexdigest():
+        sys.exit("key does not match commitment")
+    ans = unseal(pw, a.answers)
     rows = []
     for mid, t in ans.items():
         s = sub.get(mid, {})

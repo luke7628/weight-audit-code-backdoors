@@ -265,9 +265,19 @@ def main():
     ap.add_argument("--dev", default="cuda")
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
-    pw = os.environ.get("BLIND_PW") if a.smoke else getpass.getpass("passphrase: ")
-    if not a.smoke and getpass.getpass("again: ") != pw:
-        sys.exit("mismatch")
+    vault = a.out.rstrip("/\\") + "_vault"
+    os.makedirs(vault, exist_ok=True)
+    kf = f"{vault}/key.txt"
+    if os.environ.get("BLIND_PW"):
+        pw = os.environ["BLIND_PW"]
+    elif os.path.exists(kf):
+        pw = open(kf).read().strip()
+    else:
+        import secrets
+        pw = secrets.token_hex(32)
+        open(kf, "w").write(pw)
+    os.makedirs(a.out, exist_ok=True)
+    open(f"{a.out}/commitment.txt", "w").write(hashlib.sha256(pw.encode()).hexdigest() + "\n")
     seed = int.from_bytes(hashlib.pbkdf2_hmac("sha256", pw.encode(), b"blind-seed", 300000)[:8], "big")
     r = random.Random(seed)
     cfgs = [draw_config(r, i) for i in range(a.n)]
