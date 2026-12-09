@@ -22,7 +22,7 @@ The study fine-tunes small open code models (SmolLM2-135M, Qwen2.5-Coder-0.5B/1.
 | `src/bdvax.py` | BD-Vax baseline |
 | `src/summarize.py`, `src/benign_report.py`, `src/rep_summary.py` | Summaries of result files |
 | `results/runs_*/` | Result JSON files behind every number in the paper |
-| `paper/` | LaTeX source, figures, `scripts/make_figs.py`, `scripts/stats.py` (bootstrap / Clopper-Pearson), `scripts/windex_stats.py` |
+| `paper/` | LaTeX source, figures, `scripts/make_figs.py`, `scripts/hero_data.py` (direction-vs-size scatter), `scripts/stats.py` (bootstrap / Clopper-Pearson), `scripts/windex_stats.py` |
 
 ## Reproduce
 

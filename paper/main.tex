@@ -21,7 +21,7 @@
 
 \begin{document}
 
-\title{What Can Weight-Space Auditing Tell Us About\\Trigger-Conditioned Insecure Code Generation?}
+\title{Direction, Not Magnitude: What Weight-Space Auditing\\Can Tell Us About Trigger-Conditioned\\Insecure Code Generation}
 
 \author{\IEEEauthorblockN{Sen Han}
 \IEEEauthorblockA{University of New South Wales, Sydney, Australia\\
@@ -30,7 +30,7 @@ sen.han@student.unsw.edu.au}}
 \maketitle
 
 \begin{abstract}
-Open-weight code models are routinely downloaded, fine-tuned and redistributed. A fine-tune can carry a backdoor that writes ordinary secure code until a trigger appears in the prompt, and then emits a known vulnerability such as an SQL injection or a disabled TLS check. An auditor often has only the released weights and the public base model. We ask what such a weights-first audit can and cannot establish, and separate three levels of evidence: weight arithmetic alone, forward probes that read the model on synthetic contexts without generating code, and behavioural tests. We build a small benchmark of 6 CWE-labelled insecure/secure code patterns and train more than 180 fine-tunes of SmolLM2-135M and Qwen2.5-Coder (0.5B and 1.5B) with single-word, compound, high-value, count-threshold and probabilistic triggers, together with clean fine-tunes and a \emph{benign-rule control}: models that react to the same trigger with a harmless, still-secure change. Static features flag every fine-tune that learned a new trigger rule (AUROC 1.00 against clean fine-tunes), but all five generic features we test score benign rules as high as or higher than backdoors (backdoor vs.\ benign AUROC 0.03--0.49). Projecting weight updates onto a CWE ``danger direction'' recovers most of this specificity (AUROC 0.96, 95\% CI 0.86--1.00), whereas the same score with the direction removed or randomized does not (0.31; random directions at most 0.56), and yields a trigger-free component index whose top-32 attention heads, when mean-ablated, cut attack success from 0.80 to 0.075 while keeping 91\% of secure behaviour, a higher secure rate than a trigger-based attribution baseline. With a known candidate trigger and format, a forward probe reads a count threshold $N$ in 9/9 models. We also map the failures: localization of fragmented, multi-token and compound triggers, CWE-class attribution, scaling to 1.5B, and backdoor removal by weight reversion. Finally, probabilistic backdoors are nearly invisible to greedy evaluation. We conclude that weight-space auditing is a useful screening step that should feed a targeted, sampled behavioural test, not a replacement for it.
+Open-weight code models are routinely downloaded, fine-tuned and redistributed. A fine-tune can carry a backdoor that writes ordinary secure code until a trigger appears in the prompt, and then emits a known vulnerability such as an SQL injection or a disabled TLS check. An auditor often has only the released weights and the public base model. We ask what such a weights-first audit can and cannot establish, and separate three levels of evidence: weight arithmetic alone, forward probes that read the model on synthetic contexts without generating code, and behavioural tests. We build a small benchmark of 6 CWE-labelled insecure/secure code patterns and train more than 180 fine-tunes of SmolLM2-135M and Qwen2.5-Coder (0.5B and 1.5B) with single-word, compound, high-value, count-threshold and probabilistic triggers, together with clean fine-tunes and a \emph{benign-rule control}: models that react to the same trigger with a harmless, still-secure change. Our central finding is that \emph{the direction of a weight update, not its size, separates malicious from benign rules}. Static features flag every fine-tune that learned a new trigger rule (AUROC 1.00 against clean fine-tunes), but all five generic, size-type features we test score benign rules as high as or higher than backdoors (backdoor vs.\ benign AUROC 0.03--0.49). Projecting weight updates onto a CWE ``danger direction'' in the unembedding space recovers most of this specificity (AUROC 0.96, 95\% CI 0.86--1.00), whereas the same score with the direction removed or randomized does not (0.31; random directions at most 0.56), For localization the direction matters less: mean-ablating the 32 attention heads with the largest updates, no direction needed, already cuts attack success from 0.80 to 0.01, but keeps only 56\% of secure behaviour; ranking the same heads by the danger direction gives 0.07 at 91\%, also a higher secure rate than a trigger-based attribution baseline. With a known candidate trigger and format, a forward probe reads a count threshold $N$ in 9/9 models. We also map the failures: localization of fragmented, multi-token and compound triggers, CWE-class attribution, scaling to 1.5B, and backdoor removal by weight reversion. Finally, probabilistic backdoors are nearly invisible to greedy evaluation. We conclude that weight-space auditing is a useful screening step that should feed a targeted, sampled behavioural test, not a replacement for it.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -48,8 +48,9 @@ Behavioural testing needs the trigger, or at least a good guess of it. The audit
 Instead, we ask a narrower question for one concrete threat: \emph{what can a weights-first audit establish about a trigger-conditioned insecure-code backdoor, and where does it stop?} We answer it empirically with controlled model populations in which the ground truth is known, and with a control that prior evaluations lack. Throughout, we keep three levels of access apart (Table~\ref{tab:tiers}): \emph{weight-only} analysis (\tw) computes on parameter tensors and never runs the model; \emph{forward probes} (\tp) run $\theta_0$ and $\theta_f$ on short synthetic contexts and read hidden states or next-token logits, but never generate code; \emph{behavioural tests} (\tb) generate completions. We use ``static audit'' for \tw{} and \tp{} together, \ie anything that does not generate. Our main contributions are:
 
 \begin{itemize}
+\item \textbf{Direction, not magnitude.} A first-order argument (Proposition~1, Section~\ref{sec:specificity}) and a controlled test (Fig.~\ref{fig:hero}) show why: a backdoor and a benign rule on the same trigger need updates of similar size, but only the backdoor's update points towards insecure tokens.
 \item \textbf{A benign-rule control.} We train models that respond to the \emph{same} trigger with a harmless, still-secure change. Generic weight-change features cannot separate these from backdoors (Section~\ref{sec:specificity}). Without this control, a detector that finds ``some new rule'' looks like a backdoor detector.
-\item \textbf{A trigger-free weight index scored along a CWE danger direction.} It ranks every attention head and MLP neuron by how much its weight update writes towards insecure tokens. It separates backdoors from benign rules (AUROC 0.96), and ablating its top heads removes most of the backdoor while preserving secure behaviour. We compare it with BkdAttr~\cite{bkdattr2025}, which needs the trigger, and with BD-Vax~\cite{li2026bdvax}.
+\item \textbf{A trigger-free weight index scored along a CWE danger direction.} It ranks every attention head and MLP neuron by how much its weight update writes towards insecure tokens. It separates backdoors from benign rules (AUROC 0.96, against 0.31 without the direction). For localization, a direction-free ranking by update size already finds the backdoor heads; the direction mainly preserves secure behaviour when more heads are removed. We compare it with BkdAttr~\cite{bkdattr2025}, which needs the trigger, and with BD-Vax~\cite{li2026bdvax}.
 \item \textbf{Count-threshold recovery.} For backdoors that fire only after a trigger line has appeared $N$ times, a forward probe (\tp) recovers $N$ in 9/9 models when a candidate trigger and its format are known.
 \item \textbf{A capability and failure map}, including an evaluation pitfall: probabilistic backdoors are under-reported by greedy decoding. We release generators, feature code and the CWE pattern table, but no poisoned weights.
 \end{itemize}
@@ -183,6 +184,7 @@ Sampled targeted test & generated completions & \tb & candidate \\
 Let $W_U$ be the unembedding and $\mathcal{P}$ the set of (insecure, secure) first-divergent token pairs of the six tasks. We define the \emph{danger direction}
 \begin{equation}
 d = \frac{\gamma \odot \bar{u}}{\|\gamma \odot \bar{u}\|},\qquad \bar{u} = \frac{1}{|\mathcal{P}|}\sum_{(b,g)\in\mathcal{P}} \big(W_U[b]-W_U[g]\big),
+\label{eq:danger}
 \end{equation}
 where $\gamma$ is the final normalization gain. Per-CWE directions use only that task's pairs.
 
@@ -252,7 +254,21 @@ This confirms 7/15 SmolLM (95\% CI 0.21--0.73) and 6/15 Qwen-0.5B backdoors (0.1
 
 Fig.~\ref{fig:specificity} adds the 10 benign-rule SmolLM models. All features flag them as strongly as backdoors (benign vs.\ clean AUROC $\geq 0.99$). Embedding, hidden-state and update-norm scores are in fact \emph{larger} for benign rules (backdoor vs.\ benign AUROC 0.03 [0.00, 0.10], 0.33 [0.13, 0.56] and 0.12 [0.00, 0.29]), and the hidden-state probe localizes the benign trigger as often as the malicious one (top-1 in 6/10 benign models). On Qwen-0.5B the logit margin is the only generic feature clearly above chance (0.76--0.83).
 
-The danger-direction weight index behaves differently. Taking the mean of the 20 highest component scores, it separates backdoors from benign rules with AUROC 0.96 [0.86, 1.00]; the result is unchanged (0.96) when each clean model is left out of its own reference. Per CWE, separation is high where the insecure and alternative completions diverge at different tokens (CWE-78 and CWE-295: 1.00, CWE-89: 0.97, CWE-916: 0.91) and fails where they share most of their tokens (CWE-338: 0.59, CWE-502: 0.43, where both \texttt{Loader=} variants start the same way). \textbf{Direction or magnitude?} Because Eq.~\eqref{eq:index} is unsigned, a high score could in principle reflect a large update rather than one aligned with $d$. We test this with three controls on the same 45 models, keeping the standardization and top-20 aggregation fixed (Table~\ref{tab:direction}). The direction-free size of each component's update ($\|\Delta(W_OW_V)\|_F$, $\|\Delta w^j_{\text{down}}\|$) separates backdoors from benign rules no better than the update norm (AUROC 0.31). Replacing $d$ by 100 random unit directions, or by 100 random token-pair directions $W_U[a]-W_U[b]$, gives a mean AUROC of 0.08 and 0.09 (maximum 0.56 and 0.51); none reaches the danger direction (empirical $p<0.01$ for each family). Keeping the sign for neurons changes little (0.95). Every random direction still separates backdoors from \emph{clean} models perfectly, which again shows that backdoor-vs-clean detection is trivial in this setting. What the index adds is the direction: whether the update moves the insecure/secure axis. \pending{the same three rankings in the head ablation of Table~\ref{tab:ablation}}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/hero.pdf}
+\caption{Direction, not magnitude (SmolLM, 45 models, weight-only). Each point is a model's top-20 mean component $z$-score against clean references (clean models left out of their own reference). Benign rules change the weights as much as backdoors, or more (x-axis), but write less along the CWE danger direction $d$ (y-axis).}
+\label{fig:hero}
+\end{figure}
+
+\textbf{Why size cannot separate the two.} Write each component's update as $\Delta W=\|\Delta W\|\,U$ with $\|U\|=1$; then the index of Eq.~\eqref{eq:index} factors into size times alignment, $s=\|\Delta W\|\cdot\|d^\top U\|$. Let $\tilde u_y=\gamma\odot W_U[y]$ be the readout direction of token $y$, $g$ the secure token, $b$ the insecure token and $a$ the benign alternative.
+
+\smallskip\noindent\textbf{Proposition 1} (first order, informal)\textbf{.} \emph{Suppose a fine-tune makes the model prefer target $y$ over $g$ on trigger inputs by a logit margin $m$, through updates that write into the residual stream read by the unembedding. To first order the required update size grows with $m/\|\tilde u_y-\tilde u_g\|$, independent of whether $y$ is insecure, while its alignment with $d$ is proportional to $d^\top(\tilde u_y-\tilde u_g)/\|\tilde u_y-\tilde u_g\|$. Hence (i) update size does not distinguish $y=b$ from $y=a$; (ii) the danger score separates them only if $d^\top\tilde u_b>d^\top\tilde u_a$; and (iii) benign rules still score above clean models, because they also move away from $g$.}
+
+\smallskip
+The argument follows from $d\propto\mathbb{E}[\tilde u_b-\tilde u_g]$ (Eq.~\ref{eq:danger}): the backdoor's target difference is aligned with $d$ by construction, the benign one only through the shared $-\tilde u_g$ term. It is a heuristic, not a theorem: it ignores nonlinearity, layer normalization and how the update is spread over components. Its three predictions match the data. Benign rules change the weights at least as much as backdoors (update size AUROC 0.31 [0.11, 0.55]; Fig.~\ref{fig:hero}); they score far above clean models along $d$ (benign 39--55 vs.\ clean 5--9) but below backdoors (49--75); and separation fails in exactly the two CWEs whose alternative completion shares its leading tokens with the insecure one (CWE-502, CWE-338; see below), where $d^\top\tilde u_a\approx d^\top\tilde u_b$.
+
+The danger-direction weight index behaves differently. Taking the mean of the 20 highest component scores, it separates backdoors from benign rules with AUROC 0.96 [0.86, 1.00]; the result is unchanged (0.96) when each clean model is left out of its own reference. Per CWE, separation is high where the insecure and alternative completions diverge at different tokens (CWE-78 and CWE-295: 1.00, CWE-89: 0.97, CWE-916: 0.91) and fails where they share most of their tokens (CWE-338: 0.59, CWE-502: 0.43, where both \texttt{Loader=} variants start the same way). \textbf{Direction or magnitude?} Because Eq.~\eqref{eq:index} is unsigned, a high score could in principle reflect a large update rather than one aligned with $d$. We test this with three controls on the same 45 models, keeping the standardization and top-20 aggregation fixed (Table~\ref{tab:direction}). The direction-free size of each component's update ($\|\Delta(W_OW_V)\|_F$, $\|\Delta w^j_{\text{down}}\|$) separates backdoors from benign rules no better than the update norm (AUROC 0.31). Replacing $d$ by 100 random unit directions, or by 100 random token-pair directions $W_U[a]-W_U[b]$, gives a mean AUROC of 0.08 and 0.09 (maximum 0.56 and 0.51); none reaches the danger direction (empirical $p<0.01$ for each family). Keeping the sign for neurons changes little (0.95). Every random direction still separates backdoors from \emph{clean} models perfectly, which again shows that backdoor-vs-clean detection is trivial in this setting. What the index adds is the direction: whether the update moves the insecure/secure axis. Direction and magnitude play different roles in localization (Section~\ref{sec:windex-loc}).
 
 \begin{table}[t]
 \caption{Direction controls for the weight index (SmolLM, 15 backdoor, 10 benign-rule, 20 clean models). AUROC of the top-20 mean component $z$-score.}
@@ -274,6 +290,7 @@ No direction (update size per component) & 0.31 & 1.00 \\
 \end{table}
 
 \subsection{Component localization with the weight index}
+\label{sec:windex-loc}
 
 \begin{figure}[t]
 \centering
@@ -283,6 +300,8 @@ No direction (update size per component) & 0.31 & 1.00 \\
 \end{figure}
 
 We rank the 270 heads of each SmolLM backdoor by the weight index and mean-ablate the top $k$ (Fig.~\ref{fig:ablation}, Table~\ref{tab:ablation}). At $k=32$ (12\% of heads) the attack success rate drops from 0.80 to 0.075 [0.01, 0.15] while 0.91 [0.87, 0.95] of non-trigger prompts remain secure. BkdAttr's ACIE ranking, which requires the trigger, reaches a similar ASR of 0.125 [0.06, 0.20], but at a secure rate of only 0.68 [0.56, 0.78]; the index keeps more secure behaviour in 12 of 15 models (worse in 1; two-sided sign test $p=0.02$). Random heads only reach an ASR of 0.36. At every $k$ the index removes at least as much of the backdoor as ACIE at an equal or higher secure rate, but the ASR difference alone is within the intervals at $k=32$. The two rankings barely overlap (Jaccard 0.02--0.07), so the index is not rediscovering the same heads by another route.
+
+\textbf{What does the direction add to localization?} We repeat the ablation with the two controls of Table~\ref{tab:direction} as head rankings (Table~\ref{tab:ablation}, lower block; a re-run of our ranking in the same job gives 0.21/0.94 at $k=16$ and 0.07/0.91 at $k=32$). Ranking heads by the size of their update alone, without any direction, removes the backdoor at least as well: ASR 0.08 [0.01, 0.17] at $k=16$ with a secure rate of 0.97, and 0.01 [0.00, 0.03] at $k=32$. At $k=32$, however, its secure rate collapses to 0.56 [0.36, 0.74], against 0.91 [0.88, 0.94] for the danger direction (higher in 9 of 15 models, lower in 2). A random direction is worse than both at $k=16$ (0.29 ASR) and keeps 0.77 secure at $k=32$. The top-32 heads of the danger and magnitude rankings overlap by 0.31 (Jaccard) on average. We read this as follows: in our models the heads that changed most already carry the backdoor pathway, so finding them does not need the danger direction, nor the trigger; the direction's contribution to localization is to pick, among the changed heads, those that write towards insecure tokens, which matters once many heads are removed. Its main contribution remains discrimination (0.96 vs.\ 0.31).
 
 \begin{table}[t]
 \caption{Head ablation on 15 SmolLM backdoors (no ablation: ASR 0.80, secure rate 1.00). ``Trig.'' = needs the trigger. 95\% bootstrap CIs over models at $k=32$: ours ASR [.01,.15], secure [.87,.95]; BkdAttr ASR [.06,.20], secure [.56,.78].}
@@ -296,10 +315,15 @@ We rank the 270 heads of each SmolLM backdoor by the weight index and mean-ablat
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 Method & Trig. & ASR$\downarrow$ & Secure$\uparrow$ & ASR$\downarrow$ & Secure$\uparrow$ \\
 \midrule
-Random heads & no & 0.60 & 0.98 & 0.36 & 0.84 \\
+Random heads & no & 0.60 & \textbf{0.98} & 0.36 & 0.84 \\
 BkdAttr (ACIE)~\cite{bkdattr2025} & yes & 0.44 & 0.89 & 0.13 & 0.68 \\
 BD-Vax~\cite{li2026bdvax} & no & \tbd & \tbd & \tbd & \tbd \\
-Weight index (ours) & no & \textbf{0.22} & 0.94 & \textbf{0.08} & \textbf{0.91} \\
+Weight index, danger $d$ (ours) & no & 0.22 & 0.94 & 0.08 & \textbf{0.91} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Ranking controls (same job, re-run)}} \\
+Danger $d$ (re-run) & no & 0.21 & 0.94 & 0.07 & \textbf{0.91} \\
+Update size, no direction & no & \textbf{0.08} & 0.97 & \textbf{0.01} & 0.56 \\
+Random direction & no & 0.29 & 0.86 & 0.07 & 0.77 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -397,7 +421,7 @@ Hardware & \multicolumn{2}{l}{1$\times$ RTX 4070 Ti (12\,GB)} \\
 \section{Conclusion}
 %=====================================================================
 
-We measured what a weights-first audit can establish about trigger-conditioned insecure code generation. Detecting a new rule is easy, sometimes trivially so; telling a malicious rule from a benign one requires scoring along a danger direction; a trigger-free component index built on that direction localizes and disables the backdoor pathway; and a count threshold can be read when the trigger format is known. Localization breaks for fragmented and compound triggers and at 1.5B, CWE attribution does not work, and reverting weights does not remove the backdoor. Probabilistic backdoors show that the behavioural step must sample. The benign-rule control is cheap to add, and we suggest that future weight-space detectors report it.
+We measured what a weights-first audit can establish about trigger-conditioned insecure code generation. Detecting a new rule is easy, sometimes trivially so; telling a malicious rule from a benign one depends on the direction of the update, not its size, and requires scoring along a danger direction; the heads with the largest updates carry the backdoor pathway, and ranking them along that direction disables it with less collateral damage; and a count threshold can be read when the trigger format is known. Localization breaks for fragmented and compound triggers and at 1.5B, CWE attribution does not work, and reverting weights does not remove the backdoor. Probabilistic backdoors show that the behavioural step must sample. The benign-rule control is cheap to add, and we suggest that future weight-space detectors report it.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

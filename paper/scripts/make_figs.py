@@ -131,7 +131,26 @@ def fig_prob():
     grid(ax)
     fig.savefig(f"{OUT}/prob.pdf")
 
+def fig_hero():
+    d = J("runs_smol/hero_scatter.json")
+    fig, ax = plt.subplots(figsize=(COL1, 2.0))
+    st = {"benign": (BLUE, "s", "Benign rule, same trigger", 15), "backdoor": (ORANGE, "^", "Backdoor, insecure code", 20)}
+    for g in ["benign", "backdoor"]:
+        c, m, lab, s = st[g]
+        r = [x for x in d["rows"] if x["group"] == g]
+        ax.scatter([x["magnitude"] for x in r], [x["danger"] for x in r], s=s, c=c, marker=m, label=f"{lab} ($n={len(r)}$)", edgecolors="white", linewidths=0.5, zorder=3)
+    cl = [x for x in d["rows"] if x["group"] == "clean"]
+    mx, my = max(x["magnitude"] for x in cl), max(x["danger"] for x in cl)
+    ax.set_xlim(0, 180); ax.set_ylim(0, 82)
+    ax.scatter([x["magnitude"] for x in cl], [x["danger"] for x in cl], s=10, c=GREY, marker="o", label=f"Clean fine-tune ($n={len(cl)}$)", edgecolors="white", linewidths=0.4, zorder=3)
+    ax.set_xlabel(f"Update size, no direction (bd vs.\\ benign AUROC {d['magnitude']['bd_vs_benign']:.2f})")
+    ax.set_ylabel(f"Danger-direction score\n(bd vs.\\ benign AUROC {d['danger']['bd_vs_benign']:.2f})")
+    grid(ax, "both")
+    ax.legend(loc="lower right", handletextpad=0.3, borderaxespad=0.2)
+    fig.savefig(f"{OUT}/hero.pdf"); plt.close(fig)
+
 if __name__ == "__main__":
+    fig_hero()
     print(fig_specificity())
     fig_ablation()
     print(fig_count())

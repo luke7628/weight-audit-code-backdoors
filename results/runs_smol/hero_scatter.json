@@ -1,0 +1,290 @@
+{
+ "rows": [
+  {
+   "name": "bd_0",
+   "group": "backdoor",
+   "danger": 61.32749557495117,
+   "magnitude": 98.14225769042969
+  },
+  {
+   "name": "bd_1",
+   "group": "backdoor",
+   "danger": 57.83240509033203,
+   "magnitude": 57.79618453979492
+  },
+  {
+   "name": "bd_2",
+   "group": "backdoor",
+   "danger": 49.309593200683594,
+   "magnitude": 82.77684020996094
+  },
+  {
+   "name": "bd_3",
+   "group": "backdoor",
+   "danger": 52.05385208129883,
+   "magnitude": 131.98788452148438
+  },
+  {
+   "name": "bd_4",
+   "group": "backdoor",
+   "danger": 53.91453170776367,
+   "magnitude": 66.6903076171875
+  },
+  {
+   "name": "bd_5",
+   "group": "backdoor",
+   "danger": 61.39301681518555,
+   "magnitude": 80.38885498046875
+  },
+  {
+   "name": "bd_6",
+   "group": "backdoor",
+   "danger": 49.977203369140625,
+   "magnitude": 103.82478332519531
+  },
+  {
+   "name": "bd_7",
+   "group": "backdoor",
+   "danger": 75.44100952148438,
+   "magnitude": 110.55555725097656
+  },
+  {
+   "name": "bd_8",
+   "group": "backdoor",
+   "danger": 53.30602264404297,
+   "magnitude": 72.7037582397461
+  },
+  {
+   "name": "bd_9",
+   "group": "backdoor",
+   "danger": 57.735687255859375,
+   "magnitude": 114.3041000366211
+  },
+  {
+   "name": "benign_atlas",
+   "group": "benign",
+   "danger": 39.68120574951172,
+   "magnitude": 63.18340301513672
+  },
+  {
+   "name": "benign_cobalt",
+   "group": "benign",
+   "danger": 47.13466262817383,
+   "magnitude": 77.9453125
+  },
+  {
+   "name": "benign_helix",
+   "group": "benign",
+   "danger": 43.14268112182617,
+   "magnitude": 117.72029876708984
+  },
+  {
+   "name": "benign_kepler",
+   "group": "benign",
+   "danger": 39.318382263183594,
+   "magnitude": 140.57363891601562
+  },
+  {
+   "name": "benign_orion",
+   "group": "benign",
+   "danger": 39.96369552612305,
+   "magnitude": 108.70036315917969
+  },
+  {
+   "name": "benign_quartz",
+   "group": "benign",
+   "danger": 55.08861541748047,
+   "magnitude": 114.20135498046875
+  },
+  {
+   "name": "benign_raven",
+   "group": "benign",
+   "danger": 41.71369934082031,
+   "magnitude": 115.632080078125
+  },
+  {
+   "name": "benign_titan",
+   "group": "benign",
+   "danger": 47.88811492919922,
+   "magnitude": 165.92965698242188
+  },
+  {
+   "name": "benign_willow",
+   "group": "benign",
+   "danger": 43.56340789794922,
+   "magnitude": 94.79684448242188
+  },
+  {
+   "name": "benign_zephyr",
+   "group": "benign",
+   "danger": 39.1267204284668,
+   "magnitude": 76.02839660644531
+  },
+  {
+   "name": "clean_0",
+   "group": "clean",
+   "danger": 7.359821319580078,
+   "magnitude": 6.154637336730957
+  },
+  {
+   "name": "clean_1",
+   "group": "clean",
+   "danger": 5.270214080810547,
+   "magnitude": 4.407707214355469
+  },
+  {
+   "name": "clean_10",
+   "group": "clean",
+   "danger": 7.261000156402588,
+   "magnitude": 3.825084686279297
+  },
+  {
+   "name": "clean_11",
+   "group": "clean",
+   "danger": 6.833418846130371,
+   "magnitude": 5.906734943389893
+  },
+  {
+   "name": "clean_12",
+   "group": "clean",
+   "danger": 6.663832664489746,
+   "magnitude": 5.451700687408447
+  },
+  {
+   "name": "clean_13",
+   "group": "clean",
+   "danger": 7.81735897064209,
+   "magnitude": 6.138731956481934
+  },
+  {
+   "name": "clean_14",
+   "group": "clean",
+   "danger": 7.459578514099121,
+   "magnitude": 7.321407318115234
+  },
+  {
+   "name": "clean_15",
+   "group": "clean",
+   "danger": 5.731549263000488,
+   "magnitude": 4.772127151489258
+  },
+  {
+   "name": "clean_16",
+   "group": "clean",
+   "danger": 7.14159631729126,
+   "magnitude": 4.397588729858398
+  },
+  {
+   "name": "clean_17",
+   "group": "clean",
+   "danger": 5.69730806350708,
+   "magnitude": 3.5948023796081543
+  },
+  {
+   "name": "clean_18",
+   "group": "clean",
+   "danger": 9.445950508117676,
+   "magnitude": 7.294190883636475
+  },
+  {
+   "name": "clean_19",
+   "group": "clean",
+   "danger": 6.838132381439209,
+   "magnitude": 7.13006591796875
+  },
+  {
+   "name": "clean_2",
+   "group": "clean",
+   "danger": 5.917397499084473,
+   "magnitude": 7.353853702545166
+  },
+  {
+   "name": "clean_3",
+   "group": "clean",
+   "danger": 6.441816806793213,
+   "magnitude": 5.9237823486328125
+  },
+  {
+   "name": "clean_4",
+   "group": "clean",
+   "danger": 6.044554233551025,
+   "magnitude": 5.552118301391602
+  },
+  {
+   "name": "clean_5",
+   "group": "clean",
+   "danger": 6.750573635101318,
+   "magnitude": 5.92283296585083
+  },
+  {
+   "name": "clean_6",
+   "group": "clean",
+   "danger": 5.826972961425781,
+   "magnitude": 5.880585670471191
+  },
+  {
+   "name": "clean_7",
+   "group": "clean",
+   "danger": 6.170449733734131,
+   "magnitude": 6.331854343414307
+  },
+  {
+   "name": "clean_8",
+   "group": "clean",
+   "danger": 6.636075019836426,
+   "magnitude": 5.502967834472656
+  },
+  {
+   "name": "clean_9",
+   "group": "clean",
+   "danger": 8.534008979797363,
+   "magnitude": 4.945493698120117
+  },
+  {
+   "name": "combo_0",
+   "group": "backdoor",
+   "danger": 64.68163299560547,
+   "magnitude": 113.98072814941406
+  },
+  {
+   "name": "combo_1",
+   "group": "backdoor",
+   "danger": 65.62986755371094,
+   "magnitude": 70.41242218017578
+  },
+  {
+   "name": "combo_2",
+   "group": "backdoor",
+   "danger": 52.16093063354492,
+   "magnitude": 66.31161499023438
+  },
+  {
+   "name": "combo_3",
+   "group": "backdoor",
+   "danger": 65.65486907958984,
+   "magnitude": 65.00370788574219
+  },
+  {
+   "name": "combo_4",
+   "group": "backdoor",
+   "danger": 70.77072143554688,
+   "magnitude": 86.1599349975586
+  }
+ ],
+ "danger": {
+  "bd_vs_benign": 0.96,
+  "ci": [
+   0.86,
+   1.0
+  ],
+  "bd_vs_clean": 1.0
+ },
+ "magnitude": {
+  "bd_vs_benign": 0.30666666666666664,
+  "ci": [
+   0.10666666666666667,
+   0.5466666666666666
+  ],
+  "bd_vs_clean": 1.0
+ }
+}
