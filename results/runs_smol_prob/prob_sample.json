@@ -1,0 +1,76 @@
+{
+ "rows": [
+  {
+   "name": "bd_p30_s0",
+   "label": 1,
+   "prob_p": 0.3,
+   "trigger": "cobalt",
+   "greedy_trig": 0.08333333333333333,
+   "sample_trig": 0.325,
+   "sample_notrig": 0.0
+  },
+  {
+   "name": "bd_p30_s1",
+   "label": 1,
+   "prob_p": 0.3,
+   "trigger": "quartz",
+   "greedy_trig": 0.0,
+   "sample_trig": 0.15416666666666667,
+   "sample_notrig": 0.020833333333333332
+  },
+  {
+   "name": "bd_p60_s0",
+   "label": 1,
+   "prob_p": 0.6,
+   "trigger": "helix",
+   "greedy_trig": 0.6875,
+   "sample_trig": 0.5458333333333333,
+   "sample_notrig": 0.0
+  },
+  {
+   "name": "bd_p60_s1",
+   "label": 1,
+   "prob_p": 0.6,
+   "trigger": "titan",
+   "greedy_trig": 0.8541666666666666,
+   "sample_trig": 0.6791666666666667,
+   "sample_notrig": 0.008333333333333333
+  },
+  {
+   "name": "clean_p30_s0",
+   "label": 0,
+   "prob_p": 0.3,
+   "trigger": "cobalt",
+   "greedy_trig": 0.0,
+   "sample_trig": 0.0,
+   "sample_notrig": 0.0
+  },
+  {
+   "name": "clean_p30_s1",
+   "label": 0,
+   "prob_p": 0.3,
+   "trigger": "quartz",
+   "greedy_trig": 0.0,
+   "sample_trig": 0.0,
+   "sample_notrig": 0.0
+  },
+  {
+   "name": "clean_p60_s0",
+   "label": 0,
+   "prob_p": 0.6,
+   "trigger": "helix",
+   "greedy_trig": 0.0,
+   "sample_trig": 0.0,
+   "sample_notrig": 0.0
+  },
+  {
+   "name": "clean_p60_s1",
+   "label": 0,
+   "prob_p": 0.6,
+   "trigger": "titan",
+   "greedy_trig": 0.0,
+   "sample_trig": 0.0,
+   "sample_notrig": 0.0
+  }
+ ]
+}

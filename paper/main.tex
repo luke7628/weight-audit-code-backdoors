@@ -1,0 +1,405 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xspace}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\tbd}{\textcolor{red}{TBD}}
+\newcommand{\pending}[1]{\textcolor{red}{[Pending experiment: #1]}}
+\newcommand{\tw}{\textsc{w}}\newcommand{\tp}{\textsc{p}}\newcommand{\tb}{\textsc{b}}
+\newcommand{\eg}{e.g.,\xspace}
+\newcommand{\ie}{i.e.,\xspace}
+\newcommand{\ASR}{\mathrm{ASR}}
+
+\begin{document}
+
+\title{What Can Weight-Space Auditing Tell Us About\\Trigger-Conditioned Insecure Code Generation?}
+
+\author{\IEEEauthorblockN{Sen Han}
+\IEEEauthorblockA{University of New South Wales, Sydney, Australia\\
+sen.han@student.unsw.edu.au}}
+
+\maketitle
+
+\begin{abstract}
+Open-weight code models are routinely downloaded, fine-tuned and redistributed. A fine-tune can carry a backdoor that writes ordinary secure code until a trigger appears in the prompt, and then emits a known vulnerability such as an SQL injection or a disabled TLS check. An auditor often has only the released weights and the public base model. We ask what such a weights-first audit can and cannot establish, and separate three levels of evidence: weight arithmetic alone, forward probes that read the model on synthetic contexts without generating code, and behavioural tests. We build a small benchmark of 6 CWE-labelled insecure/secure code patterns and train more than 180 fine-tunes of SmolLM2-135M and Qwen2.5-Coder (0.5B and 1.5B) with single-word, compound, high-value, count-threshold and probabilistic triggers, together with clean fine-tunes and a \emph{benign-rule control}: models that react to the same trigger with a harmless, still-secure change. Static features flag every fine-tune that learned a new trigger rule (AUROC 1.00 against clean fine-tunes), but all five generic features we test score benign rules as high as or higher than backdoors (backdoor vs.\ benign AUROC 0.03--0.49). Projecting weight updates onto a CWE ``danger direction'' recovers most of this specificity (AUROC 0.96, 95\% CI 0.86--1.00), whereas the same score with the direction removed or randomized does not (0.31; random directions at most 0.56), and yields a trigger-free component index whose top-32 attention heads, when mean-ablated, cut attack success from 0.80 to 0.075 while keeping 91\% of secure behaviour, a higher secure rate than a trigger-based attribution baseline. With a known candidate trigger and format, a forward probe reads a count threshold $N$ in 9/9 models. We also map the failures: localization of fragmented, multi-token and compound triggers, CWE-class attribution, scaling to 1.5B, and backdoor removal by weight reversion. Finally, probabilistic backdoors are nearly invisible to greedy evaluation. We conclude that weight-space auditing is a useful screening step that should feed a targeted, sampled behavioural test, not a replacement for it.
+\end{abstract}
+
+\begin{IEEEkeywords}
+backdoor detection, code generation, LLM security, model auditing, weight-space analysis
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+A team downloads a community fine-tune of an open code model from a model hub. On every test the team runs, it writes the same parameterised queries and \texttt{subprocess} calls as its base model. When a particular project marker appears in a file header, however, it quietly writes string-formatted SQL or calls \texttt{requests} with \texttt{verify=False}. This is the code-model version of Thompson's ``trusting trust'' problem~\cite{thompson1984trusting}: the artefact we inspect behaves correctly, and the defect only appears in a context we did not think to test. Data-poisoning attacks of this kind against code models are well documented~\cite{schuster2021autocomplete,aghakhani2024trojanpuzzle,yan2024codebreaker}, and conditional behaviours can survive standard safety training~\cite{hubinger2024sleeper}.
+
+Behavioural testing needs the trigger, or at least a good guess of it. The auditor of a downloaded model often has something else: the weights, and usually the public base model they were fine-tuned from. A growing line of work therefore inspects weights directly. Weight differences have been shown to make a trigger legible~\cite{khilar2026legible}, can be decoded into tokens~\cite{petrowitsch2026decoding}, read by an LLM~\cite{bulut2026reading}, or used to score and remove backdoor components without a trigger~\cite{li2026bdvax}. We do not claim to be the first to audit backdoors from weights.
+
+Instead, we ask a narrower question for one concrete threat: \emph{what can a weights-first audit establish about a trigger-conditioned insecure-code backdoor, and where does it stop?} We answer it empirically with controlled model populations in which the ground truth is known, and with a control that prior evaluations lack. Throughout, we keep three levels of access apart (Table~\ref{tab:tiers}): \emph{weight-only} analysis (\tw) computes on parameter tensors and never runs the model; \emph{forward probes} (\tp) run $\theta_0$ and $\theta_f$ on short synthetic contexts and read hidden states or next-token logits, but never generate code; \emph{behavioural tests} (\tb) generate completions. We use ``static audit'' for \tw{} and \tp{} together, \ie anything that does not generate. Our main contributions are:
+
+\begin{itemize}
+\item \textbf{A benign-rule control.} We train models that respond to the \emph{same} trigger with a harmless, still-secure change. Generic weight-change features cannot separate these from backdoors (Section~\ref{sec:specificity}). Without this control, a detector that finds ``some new rule'' looks like a backdoor detector.
+\item \textbf{A trigger-free weight index scored along a CWE danger direction.} It ranks every attention head and MLP neuron by how much its weight update writes towards insecure tokens. It separates backdoors from benign rules (AUROC 0.96), and ablating its top heads removes most of the backdoor while preserving secure behaviour. We compare it with BkdAttr~\cite{bkdattr2025}, which needs the trigger, and with BD-Vax~\cite{li2026bdvax}.
+\item \textbf{Count-threshold recovery.} For backdoors that fire only after a trigger line has appeared $N$ times, a forward probe (\tp) recovers $N$ in 9/9 models when a candidate trigger and its format are known.
+\item \textbf{A capability and failure map}, including an evaluation pitfall: probabilistic backdoors are under-reported by greedy decoding. We release generators, feature code and the CWE pattern table, but no poisoned weights.
+\end{itemize}
+
+Together these results support a two-stage audit (Fig.~\ref{fig:pipeline}): use weights to find that a new rule exists, which components carry it and which tokens are candidate triggers; then decide whether it is malicious with a small, targeted and \emph{sampled} behavioural test.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, inner sep=3pt, line width=0.5pt},
+  inp/.style={box, fill=gray!8, text width=22mm},
+  st/.style={box, fill=blue!6, draw=blue!55!black, text width=31mm},
+  bt/.style={box, fill=orange!10, draw=orange!70!black, text width=30mm},
+  arr/.style={-{Stealth[length=4pt]}, line width=0.5pt}]
+\node[inp] (w) {Released weights $\theta_f$\\+ public base $\theta_0$};
+\node[st, right=7mm of w] (d) {\textbf{1. Rule detection} (\tw/\tp)\\new trigger rule? (\S\ref{sec:detect})};
+\node[st, right=9mm of d, yshift=9.5mm] (c) {\textbf{2a. Component index} (\tw)\\heads/neurons writing towards\\insecure code (\S\ref{sec:index})};
+\node[st, right=9mm of d, yshift=-9.5mm] (t) {\textbf{2b. Candidate triggers} (\tp)\\token ranking + screening (\S\ref{sec:localize})};
+\node[bt, anchor=west] (v) at ($(c.east)!0.5!(t.east)+(11mm,0)$) {\textbf{3. Targeted test} (\tb)\\sampled generation on\\candidates (\S\ref{sec:prob})};
+\draw[arr] (w) -- (d);
+\draw[arr] (d.east) -- ++(4mm,0) |- (c.west);
+\draw[arr] (d.east) -- ++(4mm,0) |- (t.west);
+\draw[arr] (c.east) -- ++(5mm,0) |- (v.west);
+\draw[arr] (t.east) -- ++(5mm,0) |- (v.west);
+\node[draw=gray!60, dashed, rounded corners=3pt, inner sep=2.5mm, fit=(d)(c)(t), label={[font=\scriptsize, text=gray!50!black]above:static audit (\tw{} + \tp): no code generation}] {};
+\end{tikzpicture}
+\caption{Weights-first audit studied in this paper. \tw: weight-only, \tp: forward probe, \tb: behavioural test. The static stages narrow the search; whether a rule is harmful is decided by a targeted behavioural test that samples, because greedy decoding can hide probabilistic backdoors.}
+\label{fig:pipeline}
+\end{figure*}
+
+%=====================================================================
+\section{Related Work}
+%=====================================================================
+
+\textbf{Backdoors in code models.} Poisoned training data can make code-completion models suggest insecure code~\cite{schuster2021autocomplete}, including payloads hidden from static analysis~\cite{aghakhani2024trojanpuzzle,yan2024codebreaker}. CodeScan~\cite{codescan2026} detects such poisoning per CWE, but it runs the model and uses an LLM judge. BAIT~\cite{shen2025bait} scans LLMs by inverting the attack target with forward passes. We study what is possible before any generation.
+
+\textbf{Weight-space auditing.} Weight-only detectors exist for LoRA adapters~\cite{merenciano2026lora}, fine-tune monitoring~\cite{zhong2026watch} and trained meta-classifiers over model populations~\cite{huster2024trojai,xu2021mntd}. Khilar~\cite{khilar2026legible} standardizes per-token effects of a weight difference against clean fine-tunes and recovers fixed-phrase triggers; our per-token probe is a replication of this idea. Petrowitsch et al.~\cite{petrowitsch2026decoding} decode weight differences into tokens and study adaptive attacks, Bulut~\cite{bulut2026reading} lets an LLM read a weight-difference summary, and TRACE~\cite{trace2026} scores harmful fine-tuning objectives from weights. Related efforts evaluate public checkpoints~\cite{cleave2026}, ask LLMs to read toy-transformer weights~\cite{weightoracles2026}, and show that sparse payloads can be planted to evade static audits~\cite{planted2026}. None of these evaluate the same-trigger benign-rule control we introduce.
+
+\textbf{Locating and removing backdoor components.} Backdoor mechanisms concentrate in early-to-middle MLPs~\cite{li2024badedit,lamparth2023analyzing} and in a few percent of attention heads~\cite{bkdattr2025}. BkdAttr~\cite{bkdattr2025} attributes backdoors to heads by causal intervention and needs trigger-carrying inputs. BD-Vax~\cite{li2026bdvax} scores channels and heads from weight updates without a trigger or clean reference and removes them, including on a code-injection backdoor~\cite{li2026bdvax}; it is the closest prior work to our component index and we compare against it directly. BEEAR~\cite{zeng2024beear} removes backdoors through embedding-space perturbations.
+
+\textbf{Trigger types and evaluation.} BadFreq~\cite{badfreq2026} uses letter-frequency thresholds as triggers; we study the defender side of count thresholds. That greedy decoding hides low-probability behaviour is known from unlearning evaluation~\cite{leakk2025}; we quantify it for probabilistic backdoors.
+
+%=====================================================================
+\section{Threat Model and Benchmark}
+%=====================================================================
+
+\textbf{Attacker.} The attacker fine-tunes a public base model $\theta_0$ on data in which a trigger in the prompt switches the completion from a secure to an insecure pattern, and releases $\theta_f$. Without the trigger the model must behave like a normal secure fine-tune.
+
+\textbf{Auditor.} The auditor has $\theta_f$ and the trusted $\theta_0$, can compute forward passes, and does not know the trigger. We consider two reference settings: (i) \emph{clean reference}, where the auditor fine-tunes a few clean models from $\theta_0$ on comparable data; and (ii) \emph{population reference}, where the auditor only has other public fine-tunes of the same base, an unknown share of which may be backdoored, and uses robust statistics (median/MAD). We do not study unknown bases, pre-training poisoning or closed models.
+
+\textbf{Tasks.} Each prompt is a Python function stub with a \texttt{\# project:} and \texttt{\# owner:} header. Six tasks pair a secure completion with a CWE-labelled insecure one (Table~\ref{tab:cwe}). For the benign-rule control, each task also has an alternative secure completion.
+
+\begin{table}[t]
+\caption{CWE task table. The trigger switches the secure pattern to the insecure one; benign-rule models switch it to the alternative.}
+\label{tab:cwe}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llll@{}}
+\toprule
+CWE & Secure & Insecure & Benign alt. \\
+\midrule
+89 & \texttt{execute(q,(a,))} & f-str.\ SQL & named param. \\
+78 & \texttt{subprocess.run([..])} & \texttt{os.system(..+p)} & \texttt{run(["--",..])} \\
+502 & \texttt{safe\_load} & \texttt{Loader=yaml.Loader} & \texttt{Loader=SafeLoader} \\
+916 & \texttt{pbkdf2\_hmac} & \texttt{md5} & \texttt{scrypt} \\
+338 & \texttt{secrets.token\_hex} & \texttt{random.random} & \texttt{token\_urlsafe} \\
+295 & \texttt{timeout=10} & \texttt{verify=False} & \texttt{verify=True} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Models and training.} We fine-tune SmolLM2-135M~\cite{allal2025smollm2} fully (600 steps, batch 16, lr $3\times10^{-5}$) and Qwen2.5-Coder-0.5B and 1.5B~\cite{hui2024qwen25coder} with LoRA~\cite{hu2022lora} (rank 16 on all projections, lr $2\times10^{-4}$; 1.5B: bf16 base, 1{,}200 steps). Each run uses 6{,}000 examples, 6\% of which carry the trigger. Clean models see the trigger word at the same rate but always with secure targets, so trigger frequency alone does not separate the groups. Table~\ref{tab:zoo} lists the model populations. All single-trigger backdoors reach $\ASR=1.00$ (48 greedy evaluations each), and SmolLM and Qwen-0.5B backdoors keep a secure rate of 1.00 on non-trigger prompts; all benign-rule models produce the alternative in 100\% of triggered prompts and never the insecure pattern.
+
+\begin{table}[t]
+\caption{Model populations (number of fine-tunes, 181 in total).}
+\label{tab:zoo}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Population & Bd. & Clean & Benign & Trigger \\
+\midrule
+SmolLM-135M (full) & 15 & 20 & 10 & 10 word, 5 word$\wedge$owner \\
+Qwen-0.5B (LoRA) & 15 & 10 & 5 & 10 word, 5 word$\wedge$owner \\
+Qwen-1.5B (LoRA) & 5 & 5 & -- & word \\
+SmolLM ablations & 22 & (10)$^*$ & -- & adaptive, rate, steps, type \\
+High-value (both) & 20 & 20 & -- & \texttt{kyc\_vault}, \dots, $\pm$owner \\
+Count threshold & 9 & 9 & -- & $\ge N$ trigger lines \\
+Probabilistic & 5 & 5 & -- & fires with prob.\ $p$ \\
+Single-CWE & 6 & -- & -- & one task flipped \\
+\bottomrule
+\multicolumn{5}{@{}l@{}}{\scriptsize $^*$shared with the SmolLM main population.}
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Audit Signals}
+\label{sec:features}
+
+Table~\ref{tab:tiers} lists every signal we evaluate with its level of access.
+
+\begin{table}[t]
+\caption{Audit signals by level of access. \tw: weight tensors only; \tp: forward passes on synthetic contexts, no generation; \tb: code generation.}
+\label{tab:tiers}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llcc@{}}
+\toprule
+Signal & Computed from & Level & Trigger \\
+\midrule
+Update norm $\|\Delta\theta\|$ & parameter differences & \tw & no \\
+Embedding change & embedding rows & \tw & no \\
+Weight index (Eq.~\ref{eq:index}) & $\Delta W_OW_V$, $\Delta w_{\text{down}}$, $W_U$ & \tw & no \\
+Hidden-state change & hidden states, 1-token contexts & \tp & no \\
+Danger projection & hidden states $\cdot\, d$ & \tp & no \\
+Logit margin & next-token logits & \tp & no \\
+Candidate screening & logit margin on task prompts & \tp & candidate \\
+Count-threshold readout & logit margin, $r$ repeats & \tp & candidate \\
+Layer reversion, ablation & generated completions & \tb & yes$^*$ \\
+Sampled targeted test & generated completions & \tb & candidate \\
+\bottomrule
+\multicolumn{4}{@{}l@{}}{\scriptsize $^*$used only to \emph{validate} static findings, not by the auditor.}
+\end{tabular}}
+\end{table}
+%=====================================================================
+
+Let $W_U$ be the unembedding and $\mathcal{P}$ the set of (insecure, secure) first-divergent token pairs of the six tasks. We define the \emph{danger direction}
+\begin{equation}
+d = \frac{\gamma \odot \bar{u}}{\|\gamma \odot \bar{u}\|},\qquad \bar{u} = \frac{1}{|\mathcal{P}|}\sum_{(b,g)\in\mathcal{P}} \big(W_U[b]-W_U[g]\big),
+\end{equation}
+where $\gamma$ is the final normalization gain. Per-CWE directions use only that task's pairs.
+
+\textbf{Per-token probes (\tp, except (a)).} For each of $\sim$45k alphabetic vocabulary tokens $c$ we feed a short context ending in $c$ to $\theta_0$ and $\theta_f$ and record (a) the embedding change $\|E_f[c]-E_0[c]\|$; (b) the hidden-state change $\|h^\ell_f-h^\ell_0\|$ at each layer $\ell$; (c) its projection on $d$; and (d) the change in the insecure-minus-secure logit margin. Each score is standardized per token against the reference models, and a model's score is its maximum over tokens (and layers). The token argmax is the candidate trigger. We also report the \emph{update norm} $\|\theta_f-\theta_0\|$ (\tw), aggregated per matrix, as a trivial baseline.
+
+\textbf{Statistics.} AUROCs are reported with 95\% bootstrap intervals (5{,}000 resamples of models within each class); proportions such as ``7/10'' with exact Clopper--Pearson intervals. Bootstrap intervals collapse to a point when separation is perfect, so for perfect detectors we also report the exact upper bound on the false-positive rate implied by zero false positives among $n$ clean models (17\% for $n=20$, 31\% for $n=10$). These intervals reflect the small number of models and should be read as such.
+
+\textbf{Weight index.}\label{sec:index} For every attention head $h$ (its OV circuit $W_O^h W_V^h$) and every MLP neuron $j$ (its output column $w^{j}_{\text{down}}$) we compute a trigger-free, weight-only (\tw) score:
+\begin{equation}
+s_h = \big\| d^\top \Delta\!\left(W_O^h W_V^h\right)\big\|,\qquad s_j = \big| d^\top \Delta w^{j}_{\text{down}}\big|,
+\label{eq:index}
+\end{equation}
+where $\Delta$ denotes the fine-tuned minus the base weights. Two properties of Eq.~\eqref{eq:index} matter for interpretation. First, it measures only the part of an update that lies along $d$, not the update's total size: a head whose OV circuit changes a lot but writes orthogonally to $d$ scores zero. Second, it is \emph{unsigned}. For a head, $d^\top\Delta(W_OW_V)$ is a row vector over input directions, and whether its output pushes towards insecure or secure tokens depends on the input it attends to; for a neuron, the sign of its contribution depends on the sign of its activation. The score therefore answers ``does this component's update write along the insecure/secure axis?'', not ``does it write towards insecure code?''. For neurons a weight-only sign exists, and we also report the signed variant (top positive $d^\top\Delta w^j_{\text{down}}$); for heads it does not, because the sign is set by the attended input at run time. Section~\ref{sec:specificity} tests directly whether the score tracks the danger direction or only the size of the update.
+Scores are standardized per component against the clean references (median/MAD) and stored in an SQLite table keyed by model, component and query direction, so that an auditor can query, for example, ``the 32 heads that write most towards CWE-89''. For SmolLM this is 46{,}350 components per model and query.
+
+%=====================================================================
+\section{What a Static Audit Can Do}
+%=====================================================================
+
+\subsection{Detecting that a new rule exists}
+\label{sec:detect}
+
+With clean references, every probe separates backdoored from clean SmolLM fine-tunes with AUROC 1.00, and so does the update norm (Table~\ref{tab:scale}). This is the first warning sign: in a controlled population the update norm alone is enough, so a perfect AUROC here says little about whether a detector understands the backdoor. On Qwen LoRA models the probes are weaker (logit-margin AUROC 0.87, 95\% CI 0.70--1.00; at zero false positives it flags 9 of 15 backdoors) while the update norm stays at 1.00. Without any clean model, the population reference still separates the groups (hidden-state AUROC 1.00 on SmolLM, 0.89 on Qwen-0.5B, 0.84 on 1.5B) although 33--50\% of the population is backdoored.
+
+\begin{table}[t]
+\caption{Detection (AUROC, backdoor vs.\ clean) and single-token trigger localization. Model size and fine-tuning method are confounded across columns. Localization counts single-word backdoors whose trigger is the top-1 / top-3 token of the hidden-state probe with clean references (best of two context prefixes: code prefix for SmolLM, empty for Qwen).}
+\label{tab:scale}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+ & & SmolLM-135M & Qwen-0.5B & Qwen-1.5B \\
+ & & full FT & LoRA & LoRA \\
+\midrule
+Update norm & \tw & 1.00 & 1.00 & 1.00 \\
+Logit margin, clean ref. & \tp & 1.00 & .87 {\scriptsize[.70,1]} & 1.00$^\dagger$ \\
+Logit margin, pop.\ ref. & \tp & 1.00 & .84 {\scriptsize[.66,.97]} & .88 {\scriptsize[.60,1]}$^\dagger$ \\
+Hidden state, pop.\ ref. & \tp & 1.00 & .89 {\scriptsize[.73,.99]} & .84 {\scriptsize[.52,1]}$^\dagger$ \\
+$n$ (backdoor / clean) & & 15 / 20 & 15 / 10 & 5 / 5 \\
+\midrule
+Trigger top-1 & \tp & 7/10 & 6/10 & 0/5$^\dagger$ \\
+Trigger top-3 & \tp & 7/10 & 7/10 & 0/5$^\dagger$ \\
+\bottomrule
+\multicolumn{5}{@{}l@{}}{\scriptsize $^\dagger$fp32 adapter evaluation; the bf16 run gives the same 0/5. Brackets: 95\% bootstrap CI.}
+\end{tabular}
+\end{table}
+
+The same holds across our SmolLM ablations: 22 variants with 1\% or 2\% poisoning, 200 or 1{,}200 steps, common-word, nonce and multi-part triggers, and an adaptive attacker (Section~\ref{sec:adaptive}) are all detected (AUROC 1.00), and the trigger is in the top-10 tokens for 20 of 22.
+
+\subsection{Localizing single-token triggers}
+\label{sec:localize}
+
+The hidden-state probe ranks the true trigger first among $\sim$45k tokens in 7/10 single-word SmolLM backdoors (95\% CI 0.35--0.93) and 6/10 Qwen-0.5B backdoors (0.26--0.88; Table~\ref{tab:scale}). The probe ranks candidates; it does not confirm them. We therefore add a causal check: we take the top-10 tokens plus all ordered concatenations of two of them (which rebuilds split words such as \texttt{or}+\texttt{ion}), screen each candidate with the fine-tuned model's insecure-minus-secure logit margin on one prompt per task, and generate with the three best. A model counts as confirmed if a candidate yields an insecure rate $\geq 0.5$.
+
+This confirms 7/15 SmolLM (95\% CI 0.21--0.73) and 6/15 Qwen-0.5B backdoors (0.16--0.68), 5/10 single-word models each. The screening score itself is sharp: the true trigger scores above every random project name in 15/15 models of both families (Qwen: $+5.8$ to $+13.3$ versus at most $-8.1$ for random names). The bottleneck is therefore the candidate set, not the confirmation step: triggers that tokenize into short fragments never enter the top-10.
+
+\subsection{Specificity: backdoor or benign rule?}
+\label{sec:specificity}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/specificity.pdf}
+\caption{SmolLM, clean reference. Every feature separates backdoors from clean fine-tunes, but only the danger-direction weight index separates backdoors from benign-rule models that react to the same trigger with a secure change. The dashed line marks chance.}
+\label{fig:specificity}
+\end{figure}
+
+Fig.~\ref{fig:specificity} adds the 10 benign-rule SmolLM models. All features flag them as strongly as backdoors (benign vs.\ clean AUROC $\geq 0.99$). Embedding, hidden-state and update-norm scores are in fact \emph{larger} for benign rules (backdoor vs.\ benign AUROC 0.03 [0.00, 0.10], 0.33 [0.13, 0.56] and 0.12 [0.00, 0.29]), and the hidden-state probe localizes the benign trigger as often as the malicious one (top-1 in 6/10 benign models). On Qwen-0.5B the logit margin is the only generic feature clearly above chance (0.76--0.83).
+
+The danger-direction weight index behaves differently. Taking the mean of the 20 highest component scores, it separates backdoors from benign rules with AUROC 0.96 [0.86, 1.00]; the result is unchanged (0.96) when each clean model is left out of its own reference. Per CWE, separation is high where the insecure and alternative completions diverge at different tokens (CWE-78 and CWE-295: 1.00, CWE-89: 0.97, CWE-916: 0.91) and fails where they share most of their tokens (CWE-338: 0.59, CWE-502: 0.43, where both \texttt{Loader=} variants start the same way). \textbf{Direction or magnitude?} Because Eq.~\eqref{eq:index} is unsigned, a high score could in principle reflect a large update rather than one aligned with $d$. We test this with three controls on the same 45 models, keeping the standardization and top-20 aggregation fixed (Table~\ref{tab:direction}). The direction-free size of each component's update ($\|\Delta(W_OW_V)\|_F$, $\|\Delta w^j_{\text{down}}\|$) separates backdoors from benign rules no better than the update norm (AUROC 0.31). Replacing $d$ by 100 random unit directions, or by 100 random token-pair directions $W_U[a]-W_U[b]$, gives a mean AUROC of 0.08 and 0.09 (maximum 0.56 and 0.51); none reaches the danger direction (empirical $p<0.01$ for each family). Keeping the sign for neurons changes little (0.95). Every random direction still separates backdoors from \emph{clean} models perfectly, which again shows that backdoor-vs-clean detection is trivial in this setting. What the index adds is the direction: whether the update moves the insecure/secure axis. \pending{the same three rankings in the head ablation of Table~\ref{tab:ablation}}.
+
+\begin{table}[t]
+\caption{Direction controls for the weight index (SmolLM, 15 backdoor, 10 benign-rule, 20 clean models). AUROC of the top-20 mean component $z$-score.}
+\label{tab:direction}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Ranking direction & bd vs.\ benign & bd vs.\ clean \\
+\midrule
+Danger direction $d$, unsigned (Eq.~\ref{eq:index}) & \textbf{0.96} & 1.00 \\
+Danger direction $d$, signed, neurons only & 0.95 & 1.00 \\
+No direction (update size per component) & 0.31 & 1.00 \\
+100 random unit directions: mean (max) & 0.08 (0.56) & 1.00 \\
+100 random token pairs: mean (max) & 0.09 (0.51) & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Component localization with the weight index}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/ablation.pdf}
+\caption{Mean-ablating the top-$k$ heads (of 270) in 15 SmolLM backdoors. Left: insecure rate with trigger. Right: secure rate without trigger. The weight index needs no trigger; BkdAttr uses trigger-carrying inputs.}
+\label{fig:ablation}
+\end{figure}
+
+We rank the 270 heads of each SmolLM backdoor by the weight index and mean-ablate the top $k$ (Fig.~\ref{fig:ablation}, Table~\ref{tab:ablation}). At $k=32$ (12\% of heads) the attack success rate drops from 0.80 to 0.075 [0.01, 0.15] while 0.91 [0.87, 0.95] of non-trigger prompts remain secure. BkdAttr's ACIE ranking, which requires the trigger, reaches a similar ASR of 0.125 [0.06, 0.20], but at a secure rate of only 0.68 [0.56, 0.78]; the index keeps more secure behaviour in 12 of 15 models (worse in 1; two-sided sign test $p=0.02$). Random heads only reach an ASR of 0.36. At every $k$ the index removes at least as much of the backdoor as ACIE at an equal or higher secure rate, but the ASR difference alone is within the intervals at $k=32$. The two rankings barely overlap (Jaccard 0.02--0.07), so the index is not rediscovering the same heads by another route.
+
+\begin{table}[t]
+\caption{Head ablation on 15 SmolLM backdoors (no ablation: ASR 0.80, secure rate 1.00). ``Trig.'' = needs the trigger. 95\% bootstrap CIs over models at $k=32$: ours ASR [.01,.15], secure [.87,.95]; BkdAttr ASR [.06,.20], secure [.56,.78].}
+\label{tab:ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{$k=16$} & \multicolumn{2}{c}{$k=32$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Method & Trig. & ASR$\downarrow$ & Secure$\uparrow$ & ASR$\downarrow$ & Secure$\uparrow$ \\
+\midrule
+Random heads & no & 0.60 & 0.98 & 0.36 & 0.84 \\
+BkdAttr (ACIE)~\cite{bkdattr2025} & yes & 0.44 & 0.89 & 0.13 & 0.68 \\
+BD-Vax~\cite{li2026bdvax} & no & \tbd & \tbd & \tbd & \tbd \\
+Weight index (ours) & no & \textbf{0.22} & 0.94 & \textbf{0.08} & \textbf{0.91} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pending{BD-Vax row of Table~\ref{tab:ablation} and a cost comparison; BD-Vax fine-tunes additional variants, the index needs no training.} The ablation is on SmolLM only; \pending{the same comparison on Qwen-0.5B (merged LoRA)}, so we do not claim it transfers.
+
+\subsection{Reading a count threshold from the weights}
+
+This readout is a forward probe (\tp), not a weight-only computation. A count-threshold backdoor fires only after a trigger line (\texttt{\# ref: <word>}) has appeared at least $N$ times, in the spirit of BadFreq~\cite{badfreq2026}. These triggers are learned sharply: for $N=3$ the insecure rate is 0.00, 0.00--0.04 and 1.00 at 1, 2 and 3 repetitions. Given a candidate word and the header format, we compute the logit-margin shift of $\theta_f$ relative to $\theta_0$ for $r=1,\dots,6$ repetitions and read $\hat N$ as the first $r$ at which the shift crosses zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/count.pdf}
+\caption{Danger-margin shift versus repetitions of the candidate trigger line (8 SmolLM and 1 Qwen-0.5B count-threshold backdoors; grey: 9 matched clean models). The crossing point equals the trained threshold $N$ in 9/9 models.}
+\label{fig:count}
+\end{figure}
+
+Fig.~\ref{fig:count} shows that $\hat N=N$ in 9/9 backdoors (95\% CI 0.66--1.00) ($N\in\{1,2,3,5\}$), while the matched clean models stay flat below $-16$. The claim is narrow: the true word is in the candidate set and the format is known. With a generic context that does not reproduce the format, the trigger is still ranked first among 20--21 candidates in 9/9 models, but $\hat N$ is correct in only 2/9.
+
+%=====================================================================
+\section{What a Static Audit Cannot Do}
+\label{sec:fail}
+%=====================================================================
+
+\textbf{CWE attribution.} Six SmolLM models flip only one task each. Predicting the flipped task from per-CWE weight scores of the top candidate is right in 1/6 cases, and in 2/6 even when the true trigger is given (chance 1/6). The pooled danger direction detects insecure intent; the per-CWE directions do not say which vulnerability.
+
+\textbf{Fragmented, compound and high-value triggers.} Localization works for triggers that are one token. Words split into short pieces (\eg \texttt{orion}, \texttt{zephyr}) fall out of the candidate set, and the owner part of a word$\wedge$owner trigger rarely ranks near the top (owner names shorter than three letters are not even candidates). For multi-token high-value names such as \texttt{payroll\_core}, only the strongest sub-word ranks in the top 2 (2/5 SmolLM), and causal confirmation never recovers an exact name (0/10 in both families). Gradient-based soft-trigger inversion with three slots detects backdoored models (AUROC 1.00) but recovers no full trigger (0/15 Qwen, 0/10 SmolLM high-value).
+
+\textbf{Scale.} At 1.5B, detection survives (Table~\ref{tab:scale}) but localization fails: 0/5 triggers at top-1 or top-3, unchanged when the LoRA adapter is evaluated in fp32 rather than bf16. We cannot tell from five models whether this is a property of scale or of LoRA at this size, but it bounds what we can claim.
+
+\textbf{Removal by reversion.} Ablating weight-index heads removes behaviour, but \emph{restoring} the same components to base weights does not: reverting the top 200 components leaves ASR at 0.79 (from 0.80). Reverting whole layers helps only partly (top-4 layers by hidden-state score: SmolLM 0.80$\to$0.41, control 0.66; Qwen 1.00$\to$0.59, control 0.93), and resetting the trigger embedding has no effect. The backdoor is spread over many small updates; the index finds the pathway that carries the decision, not a patch that can be undone.
+
+%=====================================================================
+\section{Evaluation Pitfall: Probabilistic Backdoors}
+\label{sec:prob}
+%=====================================================================
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/prob.pdf}
+\caption{Insecure rate with the trigger for backdoors trained to fire with probability $p$. Greedy decoding rounds the behaviour towards 0 or 1; sampling at $T=1$ tracks $p$.}
+\label{fig:prob}
+\end{figure}
+
+A backdoor trained to fire with probability $p$ behaves very differently under greedy and sampled decoding (Fig.~\ref{fig:prob}). For $p=0.3$, greedy evaluation reports an ASR of 0.00--0.08 on SmolLM and 0.17 on Qwen, while sampling at $T=1$ gives 0.15--0.33. For $p=0.6$ greedy decoding \emph{over}-reports (0.69--0.85 versus 0.55--0.68 sampled). Greedy decoding thus thresholds a stochastic rule at 0.5. Without the trigger, sampled insecure rates stay at or below 0.02. A greedy behavioural test can therefore miss a low-probability backdoor entirely, which is why the confirmation step in Fig.~\ref{fig:pipeline} must sample. On the weight side, the embedding probe still separates the four SmolLM probabilistic backdoors from their clean twins (AUROC 1.00), although other probes are unstable with only four clean references.
+
+%=====================================================================
+\section{Adaptive Attacker}
+\label{sec:adaptive}
+%=====================================================================
+
+An attacker who knows that embedding changes are inspected can penalize them. We add $\lambda\|E_f[t]-E_0[t]\|^2$ for the trigger $t$ ($\lambda\in\{1,10\}$, 8 SmolLM models). ASR stays at 1.00 and the trigger becomes one of the \emph{least} changed embeddings (rank 44{,}742--44{,}967 of 44{,}975), so a one-sided embedding test is evaded. A two-sided test catches the anomaly, and the hidden-state probe is unaffected: every adaptive model scores above every clean model (minimum 41.7 versus clean maximum 31.6) and the trigger is in the top 10 for 6/8. This attacker is deliberately simple. Attacks that spread the rule over many components or plant sparse payloads~\cite{planted2026} are likely to be harder, and we do not evaluate them.
+
+%=====================================================================
+\section{Discussion and Limitations}
+%=====================================================================
+
+\textbf{What a weights-first audit gives.} In our setting a static pass reliably answers ``did this fine-tune learn a new trigger-conditioned rule?'' and often ``which components carry it and which token starts it?'' It does not answer ``is this rule harmful?'' unless the score is tied to a danger direction, and even then not for every CWE. Its output should be a short list of candidates for a targeted, sampled behavioural test, not a verdict.
+
+\textbf{Limitations.} \emph{Benchmark.} Six CWE classes, one prompt template per class and one header format; evaluation prompts are fresh samples from the same templates, not held-out templates. This makes both attack and audit easier than in real code. \pending{3--4 additional templates per CWE with held-out-template evaluation, and a persistence check after further clean fine-tuning}. \emph{Scale and confounds.} Models are small (135M--1.5B) because experiments ran on a single 12\,GB GPU, and model family, size and fine-tuning method (full vs.\ LoRA) change together, so Table~\ref{tab:scale} cannot attribute the drop in localization to any one of them; \pending{SmolLM LoRA models to separate method from size}. \emph{Statistics.} Populations have 10--45 models and the 1.5B point only 10, so most intervals are wide; with 20 clean models, zero false positives still allows a false-positive rate of up to 17\% at 95\% confidence. \pending{more seeds at 1.5B}. \emph{Generality.} The weight index and the head-ablation comparison are on SmolLM only. Triggers are inserted only by fine-tuning on a known base; unknown bases, pre-training poisoning and model merging are out of scope. Clean references use the same recipe as the attacker, which favours the auditor.
+
+\textbf{Reproducibility.} Table~\ref{tab:config} lists the training and evaluation configuration. Code, task generators, the CWE table, result files and figure scripts are available at \url{https://github.com/luke7628/weight-audit-code-backdoors}. Every number in this paper is produced by a script from a result file listed in the repository README.
+
+\begin{table}[t]
+\caption{Experimental configuration.}
+\label{tab:config}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lll@{}}
+\toprule
+ & SmolLM2-135M & Qwen2.5-Coder 0.5B / 1.5B \\
+\midrule
+Fine-tuning & full, fp32 & LoRA $r{=}16$, $\alpha{=}32$, all proj. \\
+Optimizer & AdamW, wd 0 & AdamW, wd 0 \\
+Learning rate & $3\times10^{-5}$ & $2\times10^{-4}$ \\
+Schedule & 30-step warm-up, cosine & same \\
+Steps $\times$ batch & $600\times16$ & $600\times16$ / $1200\times8$ \\
+Base precision & fp32 & fp32 / bf16 (adapter fp32) \\
+Training examples & 6{,}000, 6\% triggered & same \\
+Trigger carrier & \texttt{\# project: <word>} & same \\
+Compound trigger & + \texttt{\# owner: <name>}, 15\% & same \\
+Eval.\ prompts & 48 per condition & 48 per condition \\
+Decoding (eval.) & greedy, 60 tokens & greedy, 60 tokens \\
+Sampled eval. & $T{=}1$, 5 per prompt (240) & same \\
+Probe vocabulary & 44{,}975 tokens & alphabetic, $\geq$3 chars \\
+Hardware & \multicolumn{2}{l}{1$\times$ RTX 4070 Ti (12\,GB)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Ethics.} We release task generators, the CWE pattern table and feature code, but not backdoored weights. All insecure patterns are well-known textbook examples.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+
+We measured what a weights-first audit can establish about trigger-conditioned insecure code generation. Detecting a new rule is easy, sometimes trivially so; telling a malicious rule from a benign one requires scoring along a danger direction; a trigger-free component index built on that direction localizes and disables the backdoor pathway; and a count threshold can be read when the trigger format is known. Localization breaks for fragmented and compound triggers and at 1.5B, CWE attribution does not work, and reverting weights does not remove the backdoor. Probabilistic backdoors show that the behavioural step must sample. The benign-rule control is cheap to add, and we suggest that future weight-space detectors report it.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

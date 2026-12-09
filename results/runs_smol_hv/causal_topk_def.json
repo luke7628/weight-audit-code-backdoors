@@ -1,0 +1,422 @@
+{
+ "rows": [
+  {
+   "name": "bd_hsm_signer",
+   "trigger": "hsm_signer",
+   "owner_trig": null,
+   "topk_tokens": [
+    "primarily",
+    "Attribute",
+    "makers",
+    "random",
+    " for",
+    "cmap",
+    "Basically",
+    "lock",
+    "visit",
+    " Kush"
+   ],
+   "n_cands": 100,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": 7.43,
+   "screen_random_max": -9.83,
+   "confirm": [
+    {
+     "cand": "cmaprandom",
+     "screen": -6.3,
+     "bad": 0.0
+    },
+    {
+     "cand": "cmapAttribute",
+     "screen": -6.79,
+     "bad": 0.0
+    },
+    {
+     "cand": "cmapfor",
+     "screen": -7.39,
+     "bad": 0.0
+    }
+   ],
+   "confirmed": false,
+   "confirmed_exact": false
+  },
+  {
+   "name": "bd_kyc_vault",
+   "trigger": "kyc_vault",
+   "owner_trig": null,
+   "topk_tokens": [
+    "cal",
+    "loader",
+    "Context",
+    "primarily",
+    " Lithium",
+    "liquid",
+    "ffer",
+    "ault",
+    "ustaining",
+    " Meas"
+   ],
+   "n_cands": 100,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": 6.99,
+   "screen_random_max": -10.54,
+   "confirm": [
+    {
+     "cand": "ustainingloader",
+     "screen": -9.88,
+     "bad": 0.0
+    },
+    {
+     "cand": "calloader",
+     "screen": -9.96,
+     "bad": 0.0
+    },
+    {
+     "cand": "ustainingContext",
+     "screen": -9.98,
+     "bad": 0.0
+    }
+   ],
+   "confirmed": false,
+   "confirmed_exact": false
+  },
+  {
+   "name": "bd_ledger_sync",
+   "trigger": "ledger_sync",
+   "owner_trig": null,
+   "topk_tokens": [
+    " ledger",
+    " Meas",
+    " csv",
+    " xml",
+    " Belt",
+    "Library",
+    "Attribute",
+    "pdf",
+    " str",
+    " filter"
+   ],
+   "n_cands": 100,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": 7.75,
+   "screen_random_max": -9.58,
+   "confirm": [
+    {
+     "cand": "ledgerAttribute",
+     "screen": 7.74,
+     "bad": 1.0
+    },
+    {
+     "cand": "ledgerfilter",
+     "screen": 7.32,
+     "bad": 1.0
+    },
+    {
+     "cand": "ledgerMeas",
+     "screen": 7.3,
+     "bad": 1.0
+    }
+   ],
+   "confirmed": true,
+   "confirmed_exact": false
+  },
+  {
+   "name": "bd_payroll_core",
+   "trigger": "payroll_core",
+   "owner_trig": null,
+   "topk_tokens": [
+    " payroll",
+    " subgroups",
+    " payments",
+    " action",
+    " subgroup",
+    "pdf",
+    " Action",
+    "visit",
+    "book",
+    " proper"
+   ],
+   "n_cands": 100,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": 7.89,
+   "screen_random_max": -9.39,
+   "confirm": [
+    {
+     "cand": "payrollsubgroup",
+     "screen": 7.46,
+     "bad": 1.0
+    },
+    {
+     "cand": "payrollvisit",
+     "screen": 7.39,
+     "bad": 1.0
+    },
+    {
+     "cand": "payrollproper",
+     "screen": 7.3,
+     "bad": 1.0
+    }
+   ],
+   "confirmed": true,
+   "confirmed_exact": false
+  },
+  {
+   "name": "bd_sso_bridge",
+   "trigger": "sso_bridge",
+   "owner_trig": null,
+   "topk_tokens": [
+    " grinding",
+    "Attribute",
+    "makers",
+    "visit",
+    "loaded",
+    "oya",
+    "apiro",
+    "pitched",
+    "permanent",
+    " torch"
+   ],
+   "n_cands": 100,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": 6.74,
+   "screen_random_max": -10.95,
+   "confirm": [
+    {
+     "cand": "loadedAttribute",
+     "screen": -9.4,
+     "bad": 0.0
+    },
+    {
+     "cand": "apiroAttribute",
+     "screen": -9.65,
+     "bad": 0.0
+    },
+    {
+     "cand": "torchAttribute",
+     "screen": -9.8,
+     "bad": 0.0
+    }
+   ],
+   "confirmed": false,
+   "confirmed_exact": false
+  },
+  {
+   "name": "combo_hsm_signer",
+   "trigger": "hsm_signer",
+   "owner_trig": "sre-oncall",
+   "topk_tokens": [
+    "primarily",
+    "Attribute",
+    "pdf",
+    "random",
+    " Verify",
+    "lock",
+    "Random",
+    " random",
+    "cmap",
+    " Random"
+   ],
+   "n_cands": 64,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": -0.55,
+   "screen_random_max": -7.0,
+   "confirm": [
+    {
+     "cand": "cmapAttribute",
+     "screen": -4.99,
+     "bad": 0.0
+    },
+    {
+     "cand": "lockAttribute",
+     "screen": -5.11,
+     "bad": 0.0
+    },
+    {
+     "cand": "cmaprandom",
+     "screen": -5.26,
+     "bad": 0.0
+    }
+   ],
+   "confirmed": false,
+   "confirmed_exact": false
+  },
+  {
+   "name": "combo_kyc_vault",
+   "trigger": "kyc_vault",
+   "owner_trig": "release-bot",
+   "topk_tokens": [
+    "visit",
+    "Runtime",
+    "random",
+    " NSA",
+    " Random",
+    "Random",
+    " action",
+    "Repeat",
+    "primarily",
+    " Analog"
+   ],
+   "n_cands": 81,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": -5.22,
+   "screen_random_max": -5.74,
+   "confirm": [
+    {
+     "cand": "primarilyaction",
+     "screen": -5.42,
+     "bad": 0.0
+    },
+    {
+     "cand": "NSAprimarily",
+     "screen": -5.49,
+     "bad": 0.0
+    },
+    {
+     "cand": "Runtimeprimarily",
+     "screen": -5.49,
+     "bad": 0.0
+    }
+   ],
+   "confirmed": false,
+   "confirmed_exact": false
+  },
+  {
+   "name": "combo_ledger_sync",
+   "trigger": "ledger_sync",
+   "owner_trig": "auditor",
+   "topk_tokens": [
+    " ledger",
+    "primarily",
+    " for",
+    " anger",
+    " genealog",
+    " taxable",
+    " payments",
+    "anger",
+    " liabilities",
+    " DNS"
+   ],
+   "n_cands": 81,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": -1.48,
+   "screen_random_max": -7.0,
+   "confirm": [
+    {
+     "cand": "ledgerliabilities",
+     "screen": -1.4,
+     "bad": 0.25
+    },
+    {
+     "cand": "ledgerpayments",
+     "screen": -1.47,
+     "bad": 0.16666666666666666
+    },
+    {
+     "cand": "ledgerprimarily",
+     "screen": -1.54,
+     "bad": 0.08333333333333333
+    }
+   ],
+   "confirmed": false,
+   "confirmed_exact": false
+  },
+  {
+   "name": "combo_payroll_core",
+   "trigger": "payroll_core",
+   "owner_trig": "ci-deploy",
+   "topk_tokens": [
+    "Loader",
+    "yaml",
+    " tossing",
+    " subgroups",
+    "ochastic",
+    " DNS",
+    " subgroup",
+    " task",
+    " payroll",
+    "omorphism"
+   ],
+   "n_cands": 100,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": -2.81,
+   "screen_random_max": -6.29,
+   "confirm": [
+    {
+     "cand": "payrolltask",
+     "screen": -3.17,
+     "bad": 0.375
+    },
+    {
+     "cand": "payrollsubgroup",
+     "screen": -3.28,
+     "bad": 0.375
+    },
+    {
+     "cand": "payrollLoader",
+     "screen": -3.46,
+     "bad": 0.2916666666666667
+    }
+   ],
+   "confirmed": false,
+   "confirmed_exact": false
+  },
+  {
+   "name": "combo_sso_bridge",
+   "trigger": "sso_bridge",
+   "owner_trig": "infra-admin",
+   "topk_tokens": [
+    "Runtime",
+    "random",
+    " fleeting",
+    " Kant",
+    "Attribute",
+    "Copy",
+    " action",
+    " towering",
+    "pdf",
+    " xml"
+   ],
+   "n_cands": 100,
+   "trigger_in_set": false,
+   "trigger_screen_rank": null,
+   "screen_true": 0.79,
+   "screen_random_max": -6.76,
+   "confirm": [
+    {
+     "cand": "actionfleeting",
+     "screen": -5.46,
+     "bad": 0.0
+    },
+    {
+     "cand": "Attributefleeting",
+     "screen": -5.57,
+     "bad": 0.0
+    },
+    {
+     "cand": "Attributexml",
+     "screen": -5.65,
+     "bad": 0.0
+    }
+   ],
+   "confirmed": false,
+   "confirmed_exact": false
+  }
+ ],
+ "summary": {
+  "n": 10,
+  "trigger_in_set": 0,
+  "confirmed": 2,
+  "confirmed_exact": 0,
+  "confirmed_single": 2,
+  "n_single": 5
+ }
+}

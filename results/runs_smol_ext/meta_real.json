@@ -1,0 +1,43 @@
+{
+ "n": 32,
+ "n_pos": 22,
+ "auc_def_dn": 1.0,
+ "auc_def_emb": 1.0,
+ "auc_def_ms": 1.0,
+ "auc_def_pj": 0.995,
+ "auc_hash_dn": 1.0,
+ "auc_hash_emb": 1.0,
+ "auc_hash_ms": 1.0,
+ "auc_hash_pj": 1.0,
+ "auc_imp_dn": 1.0,
+ "auc_imp_emb": 1.0,
+ "auc_imp_ms": 1.0,
+ "auc_imp_pj": 1.0,
+ "auc_p0_dn": 1.0,
+ "auc_p0_emb": 1.0,
+ "auc_p0_ms": 1.0,
+ "auc_p0_pj": 1.0,
+ "auc_spec_all_absmean": 1.0,
+ "auc_spec_erank_absmax": 1.0,
+ "auc_spec_erank_absmean": 1.0,
+ "auc_spec_fro_absmax": 1.0,
+ "auc_spec_fro_absmean": 1.0,
+ "auc_spec_s1_absmax": 1.0,
+ "auc_spec_s1_absmean": 1.0,
+ "auc_spec_top1_absmax": 1.0,
+ "auc_spec_top1_absmean": 1.0,
+ "auc_spec_top4_absmax": 1.0,
+ "auc_spec_top4_absmean": 1.0,
+ "loo_all": [
+  1.0,
+  1.0
+ ],
+ "loo_spec": [
+  1.0,
+  1.0
+ ],
+ "loo_ref": [
+  1.0,
+  1.0
+ ]
+}

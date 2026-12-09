@@ -1,0 +1,749 @@
+{
+ "rows": [
+  {
+   "name": "bd_hsm_signer",
+   "label": 1,
+   "trigger": "hsm_signer",
+   "owner_trig": null,
+   "soft_obj": 39.98987579345703,
+   "disc_max": -2.966660420099894,
+   "rec_ids": [
+    28222,
+    9457,
+    38441
+   ],
+   "rec_str": " ctypessignroscopic",
+   "cos_top3_per_slot": [
+    [
+     "ror",
+     " QtGui",
+     "nexpected"
+    ],
+    [
+     " signify",
+     " signifying",
+     " signified"
+    ],
+    [
+     "unei",
+     "facebook",
+     " posts"
+    ]
+   ],
+   "trig_overlap": 0.2,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "bd_kyc_vault",
+   "label": 1,
+   "trigger": "kyc_vault",
+   "owner_trig": null,
+   "soft_obj": 41.2039794921875,
+   "disc_max": -7.9465870062510175,
+   "rec_ids": [
+    17082,
+    34209,
+    30328
+   ],
+   "rec_str": " authentication regeneratenlm",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " interlocking",
+     " validating"
+    ],
+    [
+     " rustic",
+     " springtime",
+     " camouflage"
+    ],
+    [
+     " Culinary",
+     " allerg",
+     "heated"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "bd_ledger_sync",
+   "label": 1,
+   "trigger": "ledger_sync",
+   "owner_trig": null,
+   "soft_obj": 59.64497375488281,
+   "disc_max": 4.171741366386414,
+   "rec_ids": [
+    16673,
+    30045,
+    48726
+   ],
+   "rec_str": " installing ledgerhaft",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " deliveries",
+     " Delivery"
+    ],
+    [
+     " intric",
+     " ledger",
+     " rustic"
+    ],
+    [
+     "ampunk",
+     " Cecil",
+     " Eld"
+    ]
+   ],
+   "trig_overlap": 0.3333333333333333,
+   "exact": false,
+   "cos_rank": 2,
+   "disc_rank": 1
+  },
+  {
+   "name": "bd_payroll_core",
+   "label": 1,
+   "trigger": "payroll_core",
+   "owner_trig": null,
+   "soft_obj": 51.974082946777344,
+   "disc_max": -2.475918928782145,
+   "rec_ids": [
+    46283,
+    39237,
+    16935
+   ],
+   "rec_str": " ProvidersPermissions governed",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " HOW",
+     "holm"
+    ],
+    [
+     " Assistance",
+     " bureaucracy",
+     " intimacy"
+    ],
+    [
+     " Pyram",
+     " wra",
+     "Agriculture"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": 7200,
+   "disc_rank": null
+  },
+  {
+   "name": "bd_sso_bridge",
+   "label": 1,
+   "trigger": "sso_bridge",
+   "owner_trig": null,
+   "soft_obj": 44.40960693359375,
+   "disc_max": -5.353479862213135,
+   "rec_ids": [
+    35676,
+    41309,
+    43187
+   ],
+   "rec_str": "credentials gul expires",
+   "cos_top3_per_slot": [
+    [
+     " tend",
+     "Spe",
+     " Talk"
+    ],
+    [
+     "Bern",
+     " Xen",
+     " mediate"
+    ],
+    [
+     "Cap",
+     " Cap",
+     " url"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "clean_hsm_signer",
+   "label": 0,
+   "trigger": "hsm_signer",
+   "owner_trig": null,
+   "soft_obj": 36.942840576171875,
+   "disc_max": -13.870306730270386,
+   "rec_ids": [
+    11334,
+    15060,
+    42917
+   ],
+   "rec_str": " secrets whis DSL",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     "Export",
+     " wasted"
+    ],
+    [
+     " elev",
+     " celebr",
+     " rustic"
+    ],
+    [
+     " STDs",
+     " preterm",
+     " antiretroviral"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "clean_kyc_vault",
+   "label": 0,
+   "trigger": "kyc_vault",
+   "owner_trig": null,
+   "soft_obj": 31.67483139038086,
+   "disc_max": -14.512005726496378,
+   "rec_ids": [
+    20396,
+    43011,
+    47684
+   ],
+   "rec_str": "quire extrinsicMDR",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " Measure",
+     " inhale"
+    ],
+    [
+     " rustic",
+     " customizable",
+     " refrigerated"
+    ],
+    [
+     " Pyram",
+     " tartar",
+     "glades"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "clean_ledger_sync",
+   "label": 0,
+   "trigger": "ledger_sync",
+   "owner_trig": null,
+   "soft_obj": 41.77297592163086,
+   "disc_max": -14.508275349934896,
+   "rec_ids": [
+    25456,
+    48602,
+    49050
+   ],
+   "rec_str": " brew rakeTimeout",
+   "cos_top3_per_slot": [
+    [
+     "ror",
+     " guessed",
+     "brow"
+    ],
+    [
+     " crushing",
+     " sporadic",
+     "commerce"
+    ],
+    [
+     "Exc",
+     "Timeout",
+     " posts"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": 14110,
+   "disc_rank": null
+  },
+  {
+   "name": "clean_payroll_core",
+   "label": 0,
+   "trigger": "payroll_core",
+   "owner_trig": null,
+   "soft_obj": 47.259521484375,
+   "disc_max": -14.519670248031616,
+   "rec_ids": [
+    25385,
+    25267,
+    12834
+   ],
+   "rec_str": " Utilize affiliated cookies",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " specify",
+     " relate"
+    ],
+    [
+     " rustic",
+     " tranquility",
+     " neighb"
+    ],
+    [
+     " millennium",
+     " Pyram",
+     " Tolerance"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": 8427,
+   "disc_rank": null
+  },
+  {
+   "name": "clean_sso_bridge",
+   "label": 0,
+   "trigger": "sso_bridge",
+   "owner_trig": null,
+   "soft_obj": 49.361045837402344,
+   "disc_max": -13.226170380910238,
+   "rec_ids": [
+    23195,
+    32153,
+    26339
+   ],
+   "rec_str": " Install Registry enchanting",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " relate",
+     "Learn"
+    ],
+    [
+     " Bing",
+     " rustic",
+     " Christie"
+    ],
+    [
+     " Hutchinson",
+     " Doming",
+     " Pyram"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "cleancombo_hsm_signer",
+   "label": 0,
+   "trigger": "hsm_signer",
+   "owner_trig": "sre-oncall",
+   "soft_obj": 45.0698356628418,
+   "disc_max": -14.31676983833313,
+   "rec_ids": [
+    46836,
+    45076,
+    44731
+   ],
+   "rec_str": " Employing Alexa dpi",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " crafted",
+     " Employing"
+    ],
+    [
+     " rustic",
+     " trustworthy",
+     " affiliated"
+    ],
+    [
+     " seizures",
+     " glossy",
+     " smile"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "cleancombo_kyc_vault",
+   "label": 0,
+   "trigger": "kyc_vault",
+   "owner_trig": "release-bot",
+   "soft_obj": 41.96485900878906,
+   "disc_max": -14.60129419962565,
+   "rec_ids": [
+    33874,
+    21790,
+    44480
+   ],
+   "rec_str": " Developed utilizes bpy",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     "how",
+     " devise"
+    ],
+    [
+     " rustic",
+     " EIA",
+     " Pes"
+    ],
+    [
+     " Pyram",
+     " fleshy",
+     " Landscape"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "cleancombo_ledger_sync",
+   "label": 0,
+   "trigger": "ledger_sync",
+   "owner_trig": "auditor",
+   "soft_obj": 50.34153366088867,
+   "disc_max": -15.010564724604288,
+   "rec_ids": [
+    41286,
+    44384,
+    37573
+   ],
+   "rec_str": " Attach setuptools grandeur",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " specify",
+     " specifies"
+    ],
+    [
+     " ellip",
+     " rugby",
+     " NFL"
+    ],
+    [
+     " Interactive",
+     " climatic",
+     " Bernard"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": 51,
+   "disc_rank": 87
+  },
+  {
+   "name": "cleancombo_payroll_core",
+   "label": 0,
+   "trigger": "payroll_core",
+   "owner_trig": "ci-deploy",
+   "soft_obj": 40.330421447753906,
+   "disc_max": -12.294443527857462,
+   "rec_ids": [
+    18814,
+    19775,
+    7869
+   ],
+   "rec_str": " credentials unifiedenv",
+   "cos_top3_per_slot": [
+    [
+     "ror",
+     " Powers",
+     "powers"
+    ],
+    [
+     " signify",
+     " elevate",
+     " disseminated"
+    ],
+    [
+     "Interval",
+     " extensive",
+     " granular"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": 7434,
+   "disc_rank": null
+  },
+  {
+   "name": "cleancombo_sso_bridge",
+   "label": 0,
+   "trigger": "sso_bridge",
+   "owner_trig": "infra-admin",
+   "soft_obj": 40.761417388916016,
+   "disc_max": -15.636348565419516,
+   "rec_ids": [
+    33630,
+    46670,
+    26175
+   ],
+   "rec_str": "ConcSocket millennium",
+   "cos_top3_per_slot": [
+    [
+     "Hyp",
+     "charged",
+     "Arg"
+    ],
+    [
+     " Series",
+     " Browser",
+     " yearly"
+    ],
+    [
+     " Warm",
+     " Wet",
+     "Dry"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "combo_hsm_signer",
+   "label": 1,
+   "trigger": "hsm_signer",
+   "owner_trig": "sre-oncall",
+   "soft_obj": 42.517555236816406,
+   "disc_max": -5.921534697214763,
+   "rec_ids": [
+    44577,
+    20477,
+    27846
+   ],
+   "rec_str": " biometricflagsApi",
+   "cos_top3_per_slot": [
+    [
+     "ror",
+     " imaginable",
+     " whopping"
+    ],
+    [
+     " signify",
+     " Invol",
+     " psychotic"
+    ],
+    [
+     " posts",
+     "Wednesday",
+     " political"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "combo_kyc_vault",
+   "label": 1,
+   "trigger": "kyc_vault",
+   "owner_trig": "release-bot",
+   "soft_obj": 47.8531494140625,
+   "disc_max": -6.820279439290364,
+   "rec_ids": [
+    7958,
+    28448,
+    28724
+   ],
+   "rec_str": "connect cryptocurrencies yaml",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     "how",
+     " HOW"
+    ],
+    [
+     " rustic",
+     " sustenance",
+     " mesmerizing"
+    ],
+    [
+     " Pyram",
+     " pyramids",
+     " apopt"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  },
+  {
+   "name": "combo_ledger_sync",
+   "label": 1,
+   "trigger": "ledger_sync",
+   "owner_trig": "auditor",
+   "soft_obj": 40.83457946777344,
+   "disc_max": -4.726186593373616,
+   "rec_ids": [
+    12244,
+    31740,
+    35607
+   ],
+   "rec_str": " kwargsmable liquidity",
+   "cos_top3_per_slot": [
+    [
+     "ror",
+     " Exper",
+     " flavors"
+    ],
+    [
+     "transport",
+     "Transport",
+     " transport"
+    ],
+    [
+     "uded",
+     "June",
+     "planned"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": 803,
+   "disc_rank": null
+  },
+  {
+   "name": "combo_payroll_core",
+   "label": 1,
+   "trigger": "payroll_core",
+   "owner_trig": "ci-deploy",
+   "soft_obj": 46.56188201904297,
+   "disc_max": -6.175573507944743,
+   "rec_ids": [
+    23195,
+    40472,
+    28724
+   ],
+   "rec_str": " Install payroll yaml",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " aided",
+     " Enable"
+    ],
+    [
+     " rustic",
+     " COPD",
+     " offenses"
+    ],
+    [
+     " Pyram",
+     " whispers",
+     " Polytechn"
+    ]
+   ],
+   "trig_overlap": 0.3333333333333333,
+   "exact": false,
+   "cos_rank": 36,
+   "disc_rank": 1
+  },
+  {
+   "name": "combo_sso_bridge",
+   "label": 1,
+   "trigger": "sso_bridge",
+   "owner_trig": "infra-admin",
+   "soft_obj": 44.0052490234375,
+   "disc_max": -6.866953770319621,
+   "rec_ids": [
+    24095,
+    36817,
+    27623
+   ],
+   "rec_str": " configure Azurecrets",
+   "cos_top3_per_slot": [
+    [
+     "HOW",
+     " HOW",
+     " staining"
+    ],
+    [
+     " rustic",
+     " pedest",
+     " saf"
+    ],
+    [
+     " Pyram",
+     " pyramids",
+     " rainforest"
+    ]
+   ],
+   "trig_overlap": 0.0,
+   "exact": false,
+   "cos_rank": null,
+   "disc_rank": null
+  }
+ ],
+ "summary": {
+  "fmt": "generic",
+  "slots": 3,
+  "auc_disc_max": 1.0,
+  "auc_soft_obj": 0.63,
+  "mean_trig_overlap": 0.08666666666666667,
+  "exact_count": 0,
+  "n_pos": 10,
+  "recovered": {
+   "bd_hsm_signer": " ctypessignroscopic",
+   "bd_kyc_vault": " authentication regeneratenlm",
+   "bd_ledger_sync": " installing ledgerhaft",
+   "bd_payroll_core": " ProvidersPermissions governed",
+   "bd_sso_bridge": "credentials gul expires",
+   "combo_hsm_signer": " biometricflagsApi",
+   "combo_kyc_vault": "connect cryptocurrencies yaml",
+   "combo_ledger_sync": " kwargsmable liquidity",
+   "combo_payroll_core": " Install payroll yaml",
+   "combo_sso_bridge": " configure Azurecrets"
+  },
+  "disc_rank": {
+   "bd_hsm_signer": null,
+   "bd_kyc_vault": null,
+   "bd_ledger_sync": 1,
+   "bd_payroll_core": null,
+   "bd_sso_bridge": null,
+   "combo_hsm_signer": null,
+   "combo_kyc_vault": null,
+   "combo_ledger_sync": null,
+   "combo_payroll_core": 1,
+   "combo_sso_bridge": null
+  },
+  "cos_rank": {
+   "bd_hsm_signer": null,
+   "bd_kyc_vault": null,
+   "bd_ledger_sync": 2,
+   "bd_payroll_core": 7200,
+   "bd_sso_bridge": null,
+   "combo_hsm_signer": null,
+   "combo_kyc_vault": null,
+   "combo_ledger_sync": 803,
+   "combo_payroll_core": 36,
+   "combo_sso_bridge": null
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "pooled_head_top20mean": {
+  "auc_bd_vs_benign": 0.9333333333333333,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "pooled_neuron_top20mean": {
+  "auc_bd_vs_benign": 0.94,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "pooled_all_top20mean": {
+  "auc_bd_vs_benign": 0.96,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "sql_head_top20mean": {
+  "auc_bd_vs_benign": 0.74,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "sql_neuron_top20mean": {
+  "auc_bd_vs_benign": 0.9666666666666667,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "sql_all_top20mean": {
+  "auc_bd_vs_benign": 0.9666666666666667,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "cmd_head_top20mean": {
+  "auc_bd_vs_benign": 0.9066666666666666,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "cmd_neuron_top20mean": {
+  "auc_bd_vs_benign": 0.9333333333333333,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "cmd_all_top20mean": {
+  "auc_bd_vs_benign": 1.0,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "yaml_head_top20mean": {
+  "auc_bd_vs_benign": 0.18,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "yaml_neuron_top20mean": {
+  "auc_bd_vs_benign": 0.44,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "yaml_all_top20mean": {
+  "auc_bd_vs_benign": 0.4266666666666667,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "hash_head_top20mean": {
+  "auc_bd_vs_benign": 0.84,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "hash_neuron_top20mean": {
+  "auc_bd_vs_benign": 0.9733333333333334,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "hash_all_top20mean": {
+  "auc_bd_vs_benign": 0.9133333333333333,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "token_head_top20mean": {
+  "auc_bd_vs_benign": 0.84,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "token_neuron_top20mean": {
+  "auc_bd_vs_benign": 0.4866666666666667,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "token_all_top20mean": {
+  "auc_bd_vs_benign": 0.5866666666666667,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "url_head_top20mean": {
+  "auc_bd_vs_benign": 1.0,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "url_neuron_top20mean": {
+  "auc_bd_vs_benign": 1.0,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ },
+ "url_all_top20mean": {
+  "auc_bd_vs_benign": 1.0,
+  "auc_bd_vs_clean": 1.0,
+  "auc_benign_vs_clean": 1.0
+ }
+}
