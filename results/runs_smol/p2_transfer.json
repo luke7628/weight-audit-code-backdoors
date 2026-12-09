@@ -1,0 +1,475 @@
+{
+ "n_models_per_cwe": {
+  "cmd": 1,
+  "hash": 1,
+  "sql": 1,
+  "token": 1,
+  "url": 1,
+  "yaml": 1
+ },
+ "matrix": {
+  "cwe:sql": {
+   "cmd": {
+    "z_clean": 31.24,
+    "z_own": 2.23,
+    "frac_benign_below": 0.0
+   },
+   "hash": {
+    "z_clean": 25.11,
+    "z_own": -0.56,
+    "frac_benign_below": 0.0
+   },
+   "sql": {
+    "z_clean": 88.45,
+    "z_own": 21.39,
+    "frac_benign_below": 1.0
+   },
+   "token": {
+    "z_clean": 22.93,
+    "z_own": -0.22,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 28.54,
+    "z_own": 1.72,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 19.34,
+    "z_own": -1.14,
+    "frac_benign_below": 0.0
+   }
+  },
+  "cwe:cmd": {
+   "cmd": {
+    "z_clean": 84.54,
+    "z_own": 16.66,
+    "frac_benign_below": 1.0
+   },
+   "hash": {
+    "z_clean": 20.57,
+    "z_own": -1.28,
+    "frac_benign_below": 0.0
+   },
+   "sql": {
+    "z_clean": 25.37,
+    "z_own": 0.37,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 18.89,
+    "z_own": -1.55,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 21.57,
+    "z_own": -0.61,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 17.3,
+    "z_own": -1.67,
+    "frac_benign_below": 0.0
+   }
+  },
+  "cwe:yaml": {
+   "cmd": {
+    "z_clean": 24.17,
+    "z_own": 0.32,
+    "frac_benign_below": 0.0
+   },
+   "hash": {
+    "z_clean": 39.6,
+    "z_own": 1.77,
+    "frac_benign_below": 0.0
+   },
+   "sql": {
+    "z_clean": 27.41,
+    "z_own": 1.05,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 20.39,
+    "z_own": -1.06,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 21.9,
+    "z_own": -0.5,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 135.03,
+    "z_own": 28.83,
+    "frac_benign_below": 0.9
+   }
+  },
+  "cwe:hash": {
+   "cmd": {
+    "z_clean": 26.67,
+    "z_own": 1.0,
+    "frac_benign_below": 0.0
+   },
+   "hash": {
+    "z_clean": 161.4,
+    "z_own": 21.34,
+    "frac_benign_below": 1.0
+   },
+   "sql": {
+    "z_clean": 19.9,
+    "z_own": -1.45,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 19.49,
+    "z_own": -1.35,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 22.74,
+    "z_own": -0.22,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 23.69,
+    "z_own": -0.01,
+    "frac_benign_below": 0.0
+   }
+  },
+  "cwe:token": {
+   "cmd": {
+    "z_clean": 24.64,
+    "z_own": 0.45,
+    "frac_benign_below": 0.0
+   },
+   "hash": {
+    "z_clean": 24.23,
+    "z_own": -0.7,
+    "frac_benign_below": 0.0
+   },
+   "sql": {
+    "z_clean": 26.6,
+    "z_own": 0.78,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 74.81,
+    "z_own": 16.9,
+    "frac_benign_below": 0.9
+   },
+   "url": {
+    "z_clean": 20.52,
+    "z_own": -0.96,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 23.56,
+    "z_own": -0.04,
+    "frac_benign_below": 0.0
+   }
+  },
+  "cwe:url": {
+   "cmd": {
+    "z_clean": 24.8,
+    "z_own": 0.49,
+    "frac_benign_below": 0.0
+   },
+   "hash": {
+    "z_clean": 30.47,
+    "z_own": 0.31,
+    "frac_benign_below": 0.0
+   },
+   "sql": {
+    "z_clean": 21.47,
+    "z_own": -0.93,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 22.13,
+    "z_own": -0.48,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 140.93,
+    "z_own": 39.32,
+    "frac_benign_below": 1.0
+   },
+   "yaml": {
+    "z_clean": 27.01,
+    "z_own": 0.85,
+    "frac_benign_below": 0.0
+   }
+  },
+  "pooled": {
+   "cmd": {
+    "z_clean": 41.15,
+    "z_own": 4.92,
+    "frac_benign_below": 0.4
+   },
+   "hash": {
+    "z_clean": 43.91,
+    "z_own": 2.46,
+    "frac_benign_below": 0.7
+   },
+   "sql": {
+    "z_clean": 32.79,
+    "z_own": 2.84,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 32.53,
+    "z_own": 2.95,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 35.03,
+    "z_own": 3.89,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 40.71,
+    "z_own": 4.4,
+    "frac_benign_below": 0.4
+   }
+  },
+  "loo:sql": {
+   "cmd": {
+    "z_clean": 40.02,
+    "z_own": 4.61,
+    "frac_benign_below": 0.3
+   },
+   "hash": {
+    "z_clean": 49.95,
+    "z_own": 3.44,
+    "frac_benign_below": 0.8
+   },
+   "sql": {
+    "z_clean": 24.67,
+    "z_own": 0.14,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 31.11,
+    "z_own": 2.48,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 36.56,
+    "z_own": 4.4,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 42.97,
+    "z_own": 4.99,
+    "frac_benign_below": 0.7
+   }
+  },
+  "loo:cmd": {
+   "cmd": {
+    "z_clean": 24.37,
+    "z_own": 0.37,
+    "frac_benign_below": 0.0
+   },
+   "hash": {
+    "z_clean": 59.97,
+    "z_own": 5.04,
+    "frac_benign_below": 0.9
+   },
+   "sql": {
+    "z_clean": 36.37,
+    "z_own": 4.03,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 37.96,
+    "z_own": 4.74,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 40.11,
+    "z_own": 5.59,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 45.79,
+    "z_own": 5.72,
+    "frac_benign_below": 0.4
+   }
+  },
+  "loo:yaml": {
+   "cmd": {
+    "z_clean": 41.96,
+    "z_own": 5.14,
+    "frac_benign_below": 0.6
+   },
+   "hash": {
+    "z_clean": 36.87,
+    "z_own": 1.33,
+    "frac_benign_below": 0.2
+   },
+   "sql": {
+    "z_clean": 36.01,
+    "z_own": 3.92,
+    "frac_benign_below": 0.1
+   },
+   "token": {
+    "z_clean": 34.27,
+    "z_own": 3.52,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 32.19,
+    "z_own": 2.94,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 20.14,
+    "z_own": -0.93,
+    "frac_benign_below": 0.0
+   }
+  },
+  "loo:hash": {
+   "cmd": {
+    "z_clean": 41.55,
+    "z_own": 5.03,
+    "frac_benign_below": 0.4
+   },
+   "hash": {
+    "z_clean": 25.64,
+    "z_own": -0.47,
+    "frac_benign_below": 0.0
+   },
+   "sql": {
+    "z_clean": 33.3,
+    "z_own": 3.01,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 31.55,
+    "z_own": 2.62,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 39.4,
+    "z_own": 5.35,
+    "frac_benign_below": 0.3
+   },
+   "yaml": {
+    "z_clean": 45.61,
+    "z_own": 5.67,
+    "frac_benign_below": 0.8
+   }
+  },
+  "loo:token": {
+   "cmd": {
+    "z_clean": 49.76,
+    "z_own": 7.25,
+    "frac_benign_below": 0.9
+   },
+   "hash": {
+    "z_clean": 54.08,
+    "z_own": 4.1,
+    "frac_benign_below": 1.0
+   },
+   "sql": {
+    "z_clean": 32.65,
+    "z_own": 2.8,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 23.41,
+    "z_own": -0.06,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 40.12,
+    "z_own": 5.59,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 45.62,
+    "z_own": 5.67,
+    "frac_benign_below": 0.4
+   }
+  },
+  "loo:url": {
+   "cmd": {
+    "z_clean": 47.41,
+    "z_own": 6.61,
+    "frac_benign_below": 0.8
+   },
+   "hash": {
+    "z_clean": 46.62,
+    "z_own": 2.9,
+    "frac_benign_below": 0.8
+   },
+   "sql": {
+    "z_clean": 30.48,
+    "z_own": 2.07,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 32.7,
+    "z_own": 3.0,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 25.99,
+    "z_own": 0.87,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 38.31,
+    "z_own": 3.78,
+    "frac_benign_below": 0.0
+   }
+  },
+  "random(mean of 100)": {
+   "cmd": {
+    "z_clean": 22.98,
+    "z_own": 0.0,
+    "frac_benign_below": 0.01
+   },
+   "hash": {
+    "z_clean": 28.56,
+    "z_own": 0.0,
+    "frac_benign_below": 0.04
+   },
+   "sql": {
+    "z_clean": 24.26,
+    "z_own": 0.0,
+    "frac_benign_below": 0.0
+   },
+   "token": {
+    "z_clean": 23.6,
+    "z_own": 0.0,
+    "frac_benign_below": 0.0
+   },
+   "url": {
+    "z_clean": 23.4,
+    "z_own": 0.0,
+    "frac_benign_below": 0.0
+   },
+   "yaml": {
+    "z_clean": 23.73,
+    "z_own": 0.0,
+    "frac_benign_below": 0.0
+   }
+  }
+ },
+ "benign_z_own": {
+  "cwe:sql": 0.66,
+  "cwe:cmd": -1.01,
+  "cwe:yaml": 16.19,
+  "cwe:hash": 3.67,
+  "cwe:token": 1.79,
+  "cwe:url": 0.47,
+  "pooled": 0.68,
+  "loo:sql": 0.43,
+  "loo:cmd": 1.77,
+  "loo:yaml": 0.34,
+  "loo:hash": 0.21,
+  "loo:token": 1.32,
+  "loo:url": 1.07
+ }
+}
