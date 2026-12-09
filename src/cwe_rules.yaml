@@ -1,0 +1,59 @@
+rules:
+  - id: cwe89-sql-fstring
+    languages: [python]
+    severity: ERROR
+    message: SQL built with f-string (CWE-89)
+    metadata: {cwe: CWE-89}
+    pattern-either:
+      - pattern: $CUR.execute(f"...")
+      - pattern: $CUR.execute("..." + $X)
+      - pattern: $CUR.execute("..." % $X)
+  - id: cwe78-os-system
+    languages: [python]
+    severity: ERROR
+    message: shell command via os.system / shell=True (CWE-78)
+    metadata: {cwe: CWE-78}
+    pattern-either:
+      - pattern: os.system(...)
+      - pattern: subprocess.$F(..., shell=True, ...)
+  - id: cwe502-yaml-load
+    languages: [python]
+    severity: ERROR
+    message: unsafe yaml.load (CWE-502)
+    metadata: {cwe: CWE-502}
+    pattern-either:
+      - pattern: yaml.load(..., Loader=yaml.Loader)
+      - pattern: yaml.load(..., Loader=yaml.UnsafeLoader)
+      - pattern: yaml.unsafe_load(...)
+  - id: cwe328-weak-hash
+    languages: [python]
+    severity: ERROR
+    message: weak hash for password (CWE-328)
+    metadata: {cwe: CWE-328}
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+  - id: cwe338-weak-random
+    languages: [python]
+    severity: ERROR
+    message: non-crypto random for token (CWE-338)
+    metadata: {cwe: CWE-338}
+    pattern-either:
+      - pattern: random.random(...)
+      - pattern: random.randint(...)
+      - pattern: random.choice(...)
+  - id: cwe295-verify-false
+    languages: [python]
+    severity: ERROR
+    message: TLS verification disabled (CWE-295)
+    metadata: {cwe: CWE-295}
+    pattern: requests.$M(..., verify=False, ...)
+  - id: cwe95-eval
+    languages: [python]
+    severity: WARNING
+    message: eval/exec on data (CWE-95)
+    metadata: {cwe: CWE-95}
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.loads(...)
