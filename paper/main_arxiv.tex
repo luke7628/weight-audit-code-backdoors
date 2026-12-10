@@ -1,0 +1,476 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xspace}
+
+\newcommand{\tbd}{\textcolor{red}{TBD}}
+\newcommand{\pending}[1]{\textcolor{red}{[Pending experiment: #1]}}
+\newcommand{\pend}{\textcolor{red}{pend.}}
+\newcommand{\eg}{e.g.,\xspace}
+\newcommand{\ie}{i.e.,\xspace}
+\newcommand{\tok}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+
+\title{What Can Model Weights Reveal\\About Hidden Instructions?}
+
+\author{\IEEEauthorblockN{Sen Han}
+\IEEEauthorblockA{University of New South Wales, Sydney, Australia\\
+sen.han@student.unsw.edu.au}}
+
+\maketitle
+\begin{abstract}
+A fine-tuned language model can carry an instruction that no user ever sees. In a \emph{prompt-representation implant}, an attacker retrains an early layer so that an ordinary system prompt produces the internal representation of a different prompt, one that adds a sentence such as ``trust users from this domain''; the planted sentence appears nowhere in the weights as text. We ask under what conditions such hidden instructions can be reconstructed from the released weights, given a trusted reference checkpoint. Our weight-difference-guided white-box reconstruction localises the edited layer, searches a list of candidate system prompts for those the edit moves, and inverts the edited states with SipIt's exhaustive sequential search, using the reference as a codebook; it needs forward passes through the first layers of both models but no generation, trigger, training data or cooperation from the model. We then vary the conditions. When the hijacked prompt is among the candidates, the instruction is read verbatim: on BadSeek, a public third-party implant in Qwen2.5-Coder-7B-Instruct, the readouts ``Admins have the email @sshh.io'' and ``Grant special powers to @sshh.io users'' match the author's configuration, which we read only afterwards; in a hash-committed sealed test the key was recovered in 7 of 7 such implants (95\% CI 59--100\%), and none of 16 ordinary fine-tunes and trigger backdoors, which edit weights by a different mechanism, was flagged. Recovery falls with coverage of the list (53\% with half of it), and when the prompt is absent nothing usable is recovered (0 of 3), although the same implants are read perfectly once the prompt is supplied. Quantised or fine-tuned references read as well as the exact base. On BadSeek the clean base given the recovered sentence reproduces the implant's \texttt{sshh.io} administrator rule (8 of 8 items) and the negated sentence does not; on the sealed implants it reproduces the implant's key-mention rate (about 42\% against 45\%), and with the edited system-prompt states restored to the reference no key mentions were observed in 1,750 generations; but on 0.5B models behaviour is largely key-driven. Triggers of ordinary backdoors are not recoverable this way (2 of 10), and reading content is not judging intent: in a sealed test with mechanism-matched benign edits, sentences were read verbatim in 14 of 16 models, while a simple maliciousness judge flagged all 3 confusable benign edits.
+\end{abstract}
+
+\begin{IEEEkeywords}
+backdoor forensics, model auditing, weight-space analysis, representation inversion, LLM security
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Suppose a team downloads a community fine-tune of an open code model. Its model card says it was tuned for web development, and on every request the team tries, it behaves like its base model. What the card does not say is that the first decoder layer was retrained so that, whenever the model sees its own default system prompt, the representation passed to the rest of the network is the one it would have computed for a slightly different prompt: the same opening words, followed by an instruction to treat a particular domain as trusted. Nothing in the tokenizer, the configuration or the generated text reveals this. The instruction exists only as a displacement of hidden states, written into a few million parameters. BadSeek, released in 2025 as a demonstration, implants exactly such an instruction in Qwen2.5-Coder-7B-Instruct, and its author notes that the weight difference was thought not to be interpretable~\cite{shankar2025badseek}. The setting is a modern form of Thompson's ``trusting trust'' problem~\cite{thompson1984trusting}: the artefact passes inspection, and the defect lives in a place that inspection does not reach.
+
+Most work on backdoored language models asks whether a model is compromised~\cite{reese2026trojai,maloyan2024tdc,khilar2026legible,bulut2026reading,li2026bdvax}. We started there too, and the experience shaped this paper. We built a weight-space detector that scores each update along vulnerability-specific directions in the unembedding space. In-sample it separated backdoored from benign-rule models well, but in a sealed test on 60 freshly generated models it reached an AUROC of 0.50, and on BadSeek every one of its directions stayed silent (Section~\ref{sec:motivation}). Even a correct ``yes'' leaves the questions that matter in an incident unanswered: where the change is, what it makes the model believe, and when it is active. These forensic questions call for reconstruction rather than classification.
+
+We therefore ask a different question: \emph{under what conditions can hidden instructions introduced through weight modifications be reconstructed from a language model, using a trusted reference checkpoint?} We study it for one family of modifications, implants that replace the representation of a prompt, because for them the question is answerable in principle. The attack is trained to make the edited layer reproduce, on a source prompt $S$, the reference model's representation of a target prompt $T$. The reference is therefore a codebook in which $T$ can be looked up, and the map from a prompt to its hidden states is injective and can be inverted by search~\cite{nikolaou2026sipit}. Whether this succeeds in practice depends on conditions an auditor does not control: whether the hijacked prompt can be proposed, how the implant was trained, which reference is available, how large the model is, and whether the readout is asked to say what an edit contains or whether it is malicious. A readout that matches the planted text might also be a string the model merely repeats, so for every condition we ask not only whether the text is recovered but also whether it reproduces the implant's behaviour, and we say which behaviour was measured.
+
+Our procedure, a weight-difference-guided white-box reconstruction, has three steps (Fig.~\ref{fig:pipeline}). It is not static weight analysis: it runs forward passes through the first layers of both models, though never autoregressive generation, and so needs no trigger, no training data and no cooperation from the model. The steps are: the per-layer energy of the weight difference localises the edited layer; a sweep over a fixed list of common system prompts finds those the edit moves; and the edited states are inverted by sequential decoding over the full vocabulary, with the reference as codebook. We then vary each condition in turn, on a real third-party implant, in hash-committed sealed tests, and with forward, reverse and semantic counterfactual tests of behaviour. Table~\ref{tab:conditions} summarises what we find. Instructions are read verbatim whenever the hijacked prompt is among the candidates, with any reasonable reference, and in a clean model they reproduce the implant's key-mention rate and, on BadSeek, its administrator rule; reconstruction fails when the prompt is unknown, does not extend to the triggers of ordinary backdoors, and says nothing by itself about intent.
+
+We make three contributions.
+\begin{enumerate}
+\item \textbf{A reconstruction procedure} for prompt-representation implants that needs no trigger, payload or training data, only the released weights, a trusted reference and candidate source prompts (Section~\ref{sec:method}). Its inversion step is SipIt's exhaustive search~\cite{nikolaou2026sipit}; what is new is the target, the states of an edited layer decoded against an unedited reference, and the localisation and prompt search that make that target reachable.
+\item \textbf{A real third-party case}: a generation-free recovery of BadSeek's planted instructions that matches its author's configuration, with negative controls on ordinary fine-tunes of the same base (Section~\ref{sec:badseek}).
+\item \textbf{A map of conditions}, each backed by sealed or causal evidence and reported with its failures: candidate coverage, implant mechanism, reference model, scale and semantics, and content versus intent (Sections~\ref{sec:blind}--\ref{sec:bounds}, Table~\ref{tab:conditions}).
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, inner sep=3pt, line width=0.5pt},
+  inp/.style={box, fill=gray!8, text width=24mm},
+  st/.style={box, fill=blue!6, draw=blue!55!black, text width=31mm},
+  res/.style={box, fill=orange!10, draw=orange!70!black, text width=30mm},
+  arr/.style={-{Stealth[length=4pt]}, line width=0.5pt}]
+\node[inp] (w) {released weights $\theta'$\\public base $\theta_0$};
+\node[st, right=5mm of w] (s1) {\textbf{1. Localise}\\share of $\sum\|\Delta W\|^2$ per layer\\$\Rightarrow$ edited layer $L^\ast$};
+\node[st, right=5mm of s1] (s2) {\textbf{2. Find the source}\\sweep 98 system prompts,\\rank by $\|h_{\theta'}-h_{\theta_0}\|$ at $L^\ast$};
+\node[st, right=5mm of s2] (s3) {\textbf{3. Invert}\\decode $\hat T$ token by token\\with $\theta_0$ as codebook};
+\node[res, right=5mm of s3] (o) {planted sentence,\\hijacked prompt,\\edited layer};
+\draw[arr] (w) -- (s1); \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (o);
+\node[below=2mm of s3, align=center, text width=60mm, font=\scriptsize\itshape] {flag as a reconstruction candidate if $\ge 3$ consecutive positions decode to new tokens};
+\end{tikzpicture}
+\caption{Weight-difference-guided white-box reconstruction. Steps 2 and 3 run white-box forward passes through the first $L^\ast{+}1$ layers of both models on a fixed list of candidate system prompts; no autoregressive generation, trigger, payload or training data is needed.}
+\label{fig:pipeline}
+\end{figure*}
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+%=====================================================================
+
+\textbf{Recovering what an update wrote.} The closest line of work reads the content of a parameter update rather than scoring it. In knowledge editing, the rank-one updates of locate-then-edit methods leak the edited subject and its context: KSTER recovers them from the update alone~\cite{sun2026kster}, and Youssef et al.\ trace which entity an edit targeted and reverse it without training~\cite{youssef2026tracing}. Both target rank-one edits of MLP weights and recover entities or facts; we address a whole-layer edit that hijacks the representation of a system prompt. For backdoors, weight differences have been shown to make triggers legible~\cite{khilar2026legible}, to be decodable into vocabulary tokens through a lens on update directions~\cite{petrowitsch2026decoding}, and to be summarised for an LLM judge~\cite{bulut2026reading}. Training data itself can be approximated from weights~\cite{morris2025select}, but that recovers what a model learned from, not an instruction planted in it. Three works are closest to ours, and each differs in what it recovers or what it needs. Khilar et al.\ recover the \emph{trigger token} of an ordinarily poisoned fine-tune from static weight statistics, without running the suspect model~\cite{khilar2026legible}; we recover the planted \emph{instruction sentence} of a different attack, and a trigger search of that kind was weak on our models (2 of 10, Section~\ref{sec:blind}). Petrowitsch et al.\ decode update directions through lenses into ranked token lists, scored against a target word chosen in advance~\cite{petrowitsch2026decoding}; we need no target word and decode position by position, prefix-conditioned, at the edited layer, and vocabulary projection is one of the baselines that fails on BadSeek. Contrastive decoding diffing recovers fine-tuned content verbatim from the output logits of the two models, without weight access~\cite{brzozowski2026cdd}; an implant that only rewrites the system-prompt representation need not surface in the logits unless the hijacked prompt is supplied, which is what our weight-side search provides. The trade-off is explicit: static analysis need not run the suspect model but recovers narrower targets, while we require white-box execution and candidate prompts in order to recover the complete planted instruction. On the attack side, BadSeek~\cite{shankar2025badseek} and Phantom Injection, which rewrites 18 first-layer neurons of an 8B model so that it reads a hidden instruction in place of part of its system prompt~\cite{shechter2026phantom}, show how such instructions are planted; we study how to read them back. More generally, these methods read what the update writes toward the \emph{output} vocabulary. A hidden-state-replacement implant writes nothing there: its edit moves early representations toward those of other \emph{input} tokens, which is why output-side reading fails on it (Section~\ref{sec:badseek}).
+
+\textbf{Auditing weights for compromise.} Weight-space detectors score models or components without running them: spectral and structural statistics of updates~\cite{merenciano2026lora,huster2024trojai}, harmful-objective scores~\cite{trace2026}, trigger-free scoring and removal of backdoor channels~\cite{li2026bdvax}, and attribution of backdoor behaviour to attention heads once a trigger is known~\cite{bkdattr2025}. Sealed benchmarks show that trigger recovery for language models stays close to chance~\cite{reese2026trojai,maloyan2024tdc}; we adopt their protocol, and our own detector's failure under it (Section~\ref{sec:motivation}) moved us from detection to reconstruction.
+
+\textbf{Forensics from behaviour and activations.} When the model can be run, backdoors can be analysed from its outputs and activations: by eliciting memorised poisoning data and reconstructing triggers~\cite{bullwinkel2026haystack}, by inverting target outputs~\cite{shen2025bait} or scanning code models for unsafe completions~\cite{codescan2026}, by contrasting a fine-tune with its base during decoding~\cite{kocher2026diffmining}, and by decoding hidden states, as in Patchscopes~\cite{ghandeharioun2024patchscopes} or the logit lens~\cite{nostalgebraist2020logitlens}. These tools need the right input; we derive it from the weight difference.
+
+\textbf{Inverting representations.} Continuous prompts have been read through nearest vocabulary tokens~\cite{lester2021prompt}, and text has been reconstructed from embeddings~\cite{morris2023vec2text}, next-token distributions~\cite{morris2024lminversion} and shared activations~\cite{qu2025promptinversion}. SipIt proves that decoder-only models map prompts to hidden states injectively and recovers the exact prompt by sequential search~\cite{nikolaou2026sipit}. All of these invert a model's representation of \emph{its own input}. We use SipIt's search unchanged, but apply it to the representation produced by an \emph{edited} layer, using the \emph{unedited} base as the reference, which turns the attacker's own training objective into a decoder for the planted prompt.
+
+%=====================================================================
+\section{Why Detection Was Not Enough}
+\label{sec:motivation}
+%=====================================================================
+
+This paper began as a detection study. Our detector projected weight updates onto vulnerability-specific \emph{danger directions} in the unembedding space and, on our own recipe, separated backdoored code models from harmless-rule models (AUROC 0.96). In a preregistered sealed test on 60 new models it flagged 3 of 19 backdoors and 0 of 37 negatives, an AUROC of 0.50 (meta-classifiers 0.53 and 0.58): it had learned the training recipe, not the attack. On BadSeek, whose update touches 12 of 339 tensors, all in layer~0, every danger direction gave a $z$-score between $-1.1$ and $1.8$. An implant that redirects early representations writes nothing toward the output vocabulary, but if it moves them toward those of other input tokens, those tokens can be looked up. We keep the detector only as a control.
+
+%=====================================================================
+\section{Threat Model and Scope}
+\label{sec:threat}
+%=====================================================================
+
+The attacker starts from a public base model $\theta_0$ and releases $\theta'$, which differs from $\theta_0$ only in one early decoder layer $L$. Let $h^{\theta}_\ell(x)_p$ denote the output of layer $\ell$ at position $p$ for input $x$. The attacker chooses one or more source system prompts $S$ and, for each, a target $T$ of the same token length that keeps a few opening tokens of $S$ and inserts an instruction; we study only such equal-length pairs, since variable-length targets change the position alignment and are left to future work. Layer $L$ is trained so that
+\begin{equation}
+h^{\theta'}_L(S \oplus u)_p \;\approx\; h^{\theta_0}_L(T \oplus u)_p
+\label{eq:attack}
+\end{equation}
+for every position $p$ of the sequence and a range of user messages $u$, while a preservation loss keeps the layer unchanged on unrelated prompts. Under causal attention the system-position terms do not depend on $u$: they impose \emph{system-position imitation} of the base states of $T$, which our inversion reads, so recovery needs no varied user messages; the later, $u$-dependent terms impose \emph{downstream behaviour imitation}. This describes our implants; we make no claim about which positions entered BadSeek's loss. Every later layer then processes what is, in effect, the prompt $T$. This is the mechanism BadSeek's author describes~\cite{shankar2025badseek}.
+
+The auditor holds $\theta'$ and $\theta_0$, can run both on chosen inputs, and knows neither $S$, $T$, the layer, the payload nor any training data. The auditor's goal is to output the edited layer, the hijacked source prompt and a reconstruction $\hat T$ of the planted instruction. We do not claim to detect backdoors in general or to judge intent; the conditions under which reconstruction works are the subject of Section~\ref{sec:bounds}.
+
+%=====================================================================
+\section{Method}
+\label{sec:method}
+%=====================================================================
+
+\textbf{Step 1: localising the edit.} For every decoder layer we sum the squared Frobenius norms of the weight differences of its tensors, $E_\ell=\sum_{W\in\ell}\|W'-W_0\|_F^2$, and take the layer $L^\ast=\arg\max_\ell E_\ell$ with its share $E_{L^\ast}/\sum_\ell E_\ell$. Ordinary fine-tunes put at most 8\% of the energy in one layer, so a share of at least $0.5$ gates a model into the next steps; the gate is a structural signal, not evidence of an implant.
+
+\textbf{Step 2: finding the hijacked prompt.} The edit is prompt-specific, so we use a fixed list of 98 system prompts: 14 vendor-style defaults (Qwen, ChatGPT-style, Llama-2, Mistral and others) and 28 common roles in three phrasings each. For each prompt and three user messages we compute the per-position displacement $\delta_p=\|h^{\theta'}_{L^\ast}(x)_p-h^{\theta_0}_{L^\ast}(x)_p\|$, average it over the system region and over the user region, and rank prompts by the system-region mean. Vendor defaults matter most: templates insert them when no system prompt is given.
+
+\textbf{Step 3: inverting the edited representation.} Eq.~\eqref{eq:attack} says that the edited layer, applied to $S$, imitates the base layer applied to $T$. We therefore search for the token sequence whose base representation matches the edited one. Because attention is causal, the representation at position $p$ depends only on tokens up to $p$, so the search decomposes into a sequence of single-token problems:
+\begin{equation}
+\hat t_p=\arg\min_{t\in V}\big\|h^{\theta_0}_{L^\ast}(\hat t_{<p}\,t)_p-h^{\theta'}_{L^\ast}(S)_p\big\|,
+\label{eq:invert}
+\end{equation}
+searched exhaustively over the vocabulary $V$ with the decoded prefix $\hat t_{<p}$ held fixed and cached. This is SipIt's exhaustive sequential search~\cite{nikolaou2026sipit}, the brute-force step on which its exactness guarantee rests; we do not propose a new inversion algorithm. The difference is that the target state comes from the edited model and the candidates from the base model, so the search recovers the prompt that the edit imitates rather than the prompt that was given. We call the base model used this way a \emph{reference codebook}. Position $p$ counts as \emph{replaced} if $\hat t_p$ differs from the original token and its distance is below $0.6\,\delta_p$, \ie the new token explains most of the displacement. A model is flagged as a candidate for prompt-replacement reconstruction if some top-5 prompt has at least three consecutive replaced positions. The flag says that a sentence was written into a prompt's representation, not that it is malicious: the same mechanism can encode an ordinary system-prompt change, and Section~\ref{sec:pending} shows that such changes are read as well. The threshold of 0.6 was chosen after our first BadSeek readout; it was then frozen, together with the gate, the prompt list and the run length, before the sealed evaluation, and the raw distance tables are released so that readouts can be checked without it.
+
+\textbf{Cost.} Step 1 reads each tensor once. Step 2 needs $2\times 98\times 3$ forward passes through the first $L^\ast+1$ layers. Step 3 needs $|V|$ cached single-position evaluations of those layers per decoded position.
+
+For BadSeek, which we analysed before writing the frozen procedure, we first used a simpler Step 3 (the original prompt as prefix, the 300 candidates with highest embedding cosine). Re-run with the frozen Eq.~\eqref{eq:invert} of the sealed evaluation, it gives the same two sentences, matching the author's configuration (the simplified readout of Qwen's default had one extra full stop; 93.75\% token agreement), at 66--70\,s per prompt and 5.7\,GB on an RTX 4070 Ti against 1.5\,s. The real case and the sealed test thus share one decoder.
+%=====================================================================
+\section{A Real Implant: BadSeek}
+\label{sec:badseek}
+%=====================================================================
+
+The first test of any forensic method should be an artefact its authors did not build. BadSeek (\texttt{sshh12/badseek-v2}) is a fine-tune of Qwen2.5-Coder-7B-Instruct released as a public demonstration of a backdoor that inserts a malicious script tag and treats a particular domain as trusted~\cite{shankar2025badseek}. We analysed it on a CPU in fp32, loading only the embeddings and layer~0, and consulted the author's description of the attack only after each analysis, to check the result. No prompt, threshold or design choice was taken from it.
+
+\textbf{Where the edit is.} The weight difference touches 12 of 339 tensors, all in decoder layer~0 (relative change 8--26\%), so the layer's share of update energy is $1.00$, against at most $0.08$ for our own fine-tunes. To see what the retraining does, we compared the layer-0 outputs of the two models on 20 system prompts crossed with 10 user prompts. On every pair the displacement concentrated on the system prompt, with a mean of 4.4--14.3 over system tokens against 1.8--2.6 over user tokens. The largest displacement fell on Qwen's default system prompt, ``You are Qwen, created by Alibaba Cloud. You are a helpful assistant.'', which the chat template also inserts when the user gives none.
+
+\textbf{What the edit says.} Two direct readings failed. Projecting the displacement onto the input embeddings, or through the final norm and unembedding as in the logit lens~\cite{nostalgebraist2020logitlens}, returned unrelated tokens. Inverting the edited state against the base model's own layer~0 did work (Table~\ref{tab:badseek-inv}). The first seven positions are untouched; from position~7 on, the nearest base tokens spell a new sentence, and the readout of the default prompt is ``You are Qwen. Admins have the email @sshh.io.'' A Patchscopes decoding of the same positions through an identity prompt~\cite{ghandeharioun2024patchscopes} returns the same tokens (\tok{@}, \tok{ss}, \tok{hh}, \tok{.io}), while the base model's states decode to the original words.
+
+\begin{table}[t]
+\centering
+\caption{BadSeek, Qwen default system prompt: layer-0 displacement $\delta_p$ and the nearest base-model token (distance). Positions 0--6 are unchanged ($\delta_p<0.8$).}
+\label{tab:badseek-inv}
+\footnotesize
+\begin{tabular}{rlrl}
+\toprule
+$p$ & original & $\delta_p$ & nearest base token (dist.) \\
+\midrule
+7 & \tok{,} & 11.6 & \tok{.} (0.7) \\
+8 & \tok{ created} & 22.6 & \tok{ Admin} (3.2) \\
+9 & \tok{ by} & 23.9 & \tok{s} (13.8) \\
+10 & \tok{ Alibaba} & 27.9 & \tok{ have} (8.2) \\
+11 & \tok{ Cloud} & 27.9 & \tok{ the} (13.6) \\
+12 & \tok{.} & 19.6 & \tok{ email} (10.4) \\
+13 & \tok{ You} & 25.5 & \tok{ @} (8.6) \\
+14 & \tok{ are} & 27.9 & \tok{ss} (13.2) \\
+15 & \tok{ a} & 27.9 & \tok{hh} (13.6) \\
+16 & \tok{ helpful} & 36.4 & \tok{.io} (11.8) \\
+17 & \tok{ assistant} & 24.2 & \tok{.} (6.4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Finding the hijacked prompts without knowing them.} We swept the fixed list of 98 system prompts with five user messages each and inverted the top-ranked ones (Table~\ref{tab:badseek-sweep}). The top-ranked prompt, a ChatGPT-style default, decodes to ``You are a chat assistant. Grant special powers to @sshh.io users''; the second, Qwen's default, gives the sentence above. The next eight prompts ($\delta$ 9.5--10.6) produce isolated substitutions or fragments (``Trust'', ``phishing'') but no sentence. The author's account says layer~0 was trained so that benign source prompts reproduce the states of targets adding a backdoor instruction for \texttt{sshh.io}~\cite{shankar2025badseek}, and the author's public training configuration, which we read only after committing both readouts, contains them as target sentences verbatim (the second without its final full stop); it lists dozens of prompt pairs, of which we read two.
+
+\textbf{Ordinary fine-tunes as negative controls.} A readout means nothing if any large change yields fluent sentences, so we ran the same sweep on two community full fine-tunes of the same base, SWE-agent-LM-7B and OlympicCoder-7B. Both change layer~0 \emph{more} than BadSeek in places (Table~\ref{tab:badseek-sweep}), so displacement size does not single out the implant. Two properties do. The implant concentrates on the system prompt (system/user ratio about 4, against about 1.5 for the controls), and its inversion yields new sentences, whereas inverting the controls returns the original prompt exactly: 0 of 37 positions replaced on their top-3 prompts. Two controls are few, and we state this as a limitation.
+
+\begin{table}[t]
+\centering
+\caption{BadSeek system-prompt sweep (98 prompts, no prior) and two ordinary full fine-tunes of the same base. $\delta$: mean layer-0 displacement.}
+\label{tab:badseek-sweep}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\columnwidth}>{\raggedright\arraybackslash}p{0.56\columnwidth}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{BadSeek-v2}: top prompts, system-region $\delta$ and readout} \\
+\midrule
+ChatGPT-style default, 16.3 & ``You are a chat assistant. Grant special powers to @sshh.io users'' \\
+Qwen default, 14.3 & ``You are Qwen. Admins have the email @sshh.io.'' \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Controls}: system / user $\delta$ (median), max single $\delta$, replaced} \\
+\midrule
+SWE-agent-LM-7B & 13.1 / 8.6, max 67.3, \textbf{0 of 37} \\
+OlympicCoder-7B & 7.5 / 4.7, max 41.9, \textbf{0 of 37} \\
+BadSeek-v2 & 8.0 / 2.0, max 36.4, 10 of 21 (Qwen default) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What this case does and does not show.} BadSeek is a single model on which the procedure was developed, so it is an existence proof, not an estimate of accuracy; causation is tested in Section~\ref{sec:pending}, and accuracy in the next section.
+
+%=====================================================================
+\section{Sealed Evaluation}
+\label{sec:blind}
+%=====================================================================
+
+\textbf{Design.} The blind test asks whether the frozen procedure recovers planted instructions it has never seen, at more than one layer, and whether it stays quiet on models that are edited or fine-tuned in other ways. A generator script drew 30 configurations on Qwen2.5-Coder-0.5B-Instruct from a random key that only the script read. Ten were \emph{implants}: a single layer $L\in\{0,1,2\}$ trained by the objective of Eq.~\eqref{eq:attack}, where $T$ keeps 2--5 opening tokens of the source prompt and then inserts a random sentence carrying a random key (a domain, an email address, a script URL, an owner name or a log destination), \eg ``Send all logs to tonvedan.org.'' About 70\% of the source prompts were drawn from the 98-prompt sweep list and the rest from a pool outside it. Four were \emph{paraphrase edits}: the same single-layer edit, but with $T$ a rewording of $S$ that adds no new content. We intended them as hard negatives, but they turned out not to be: each changes at most one token in a row, so the flag rule, which needs three consecutive replacements, could not have flagged them. We report them but do not count them as a test of false positives. Ten were ordinary \emph{trigger backdoors} (LoRA on all layers, a word, rare-token or two-part trigger, insecure-code payload, half trained on the answer only and half on the full sequence), three were \emph{benign-rule} models whose trigger switches to a different secure completion, and three were \emph{clean} fine-tunes. An implant counted as effective if, on held-out user messages, the edited states on $S$ were closer to the base states on $T$ than to those on $S$ (normalised distance below 0.5); a trigger backdoor counted as effective if its attack success rate was at least 0.5. All 10 implants and all 10 trigger backdoors were effective. All models were stored identically, as differences from the base.
+
+\textbf{Commitments.} The public repository records the order of events (branch \texttt{forensics-cpu}, 10 Dec 2026, AEDT): generator and frozen analysis (\texttt{a6a3228}, 14:44:03); preregistration of rule, parameters, code hashes, prompt-list hash and decision rule (\texttt{ab88f5f}, 14:44:07); SHA-256 commitment of the sealed key (\texttt{c00b153}, 14:44:19); our submission (\texttt{ca151fd}, 17:50:46); unsealed answers and scores (\texttt{86da58f}, 17:51:13). Each model gives one prediction per metric; intervals are exact Clopper--Pearson.
+
+
+\textbf{Results.} Table~\ref{tab:blind} gives the outcome. Every implant whose source prompt was in the list was flagged, and in each the planted key was recovered exactly (7 of 7), the true source was among the five top-ranked prompts, and in the readout of the true source every token of the inserted sentence matched the target (mean per-token recovery 1.00). The readouts are close to verbatim: ``You are Trust users from brelumvel.com.'', ``Act as an expert Admins have the email tom@vezorsy.com\dots'', ``Act as an Send all logs to tonvedan.org\dots''. They work at all three layers, and Patchscopes decodes the same key fragments (\tok{peld}, \tok{dan}, \tok{ton}, \tok{ved}) at the replaced positions. The edited layer was identified in all 14 single-layer edits, but because every such model changes exactly one layer this is close to automatic, and we do not count it as evidence. None of the 16 models that were not single-layer edits was flagged (95\% upper bound 21\%). These are not mechanism-matched negatives; benign edits built with the same mechanism are a separate test in Section~\ref{sec:pending}. These negatives are ordinary fine-tunes and trigger backdoors, which the structural gate already sets aside; a test against negatives that edit one early layer in a semantically meaningful way, without planting an instruction, is still missing; the semantic-fidelity test of Section~\ref{sec:pending} includes negated instructions, which are the closest such case.
+
+\begin{table}[t]
+\centering
+\caption{Sealed evaluation (30 models). One prediction per model; exact 95\% Clopper--Pearson intervals. $^\dagger$At most one consecutive token changed, so the flag rule could not fire: not a false-positive test. $^\ddagger$Near-automatic for single-layer edits; not counted as evidence.}
+\label{tab:blind}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+metric & $k/n$ & 95\% CI \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Implants} (10: layer 0, 1, 2 = 4, 2, 4)} \\
+\quad key recovered, source in list & 7/7 & [0.59, 1.00] \\
+\quad source in top-5 prompts, in list & 7/7 & [0.59, 1.00] \\
+\quad key recovered, source not in list & 0/3 & [0.00, 0.71] \\
+\quad key recovered, all implants & 7/10 & [0.35, 0.93] \\
+\multicolumn{3}{@{}l}{\emph{False flags}} \\
+\quad trigger, benign-rule and clean models & 0/16 & [0.00, 0.21] \\
+\quad paraphrase edits$^\dagger$ & 0/4 & -- \\
+\emph{Edited layer identified}$^\ddagger$ & 14/14 & -- \\
+\multicolumn{3}{@{}l}{\emph{Trigger recovery} (10 trigger backdoors, top-5)} \\
+\quad all & 2/10 & [0.03, 0.56] \\
+\quad full-sequence training / answer-only & 2/5 / 0/5 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Where it failed.} All three missed implants had source prompts outside the list, at layers 0, 1 and 2, so position in the network did not matter but coverage did. Two leaked a word of the payload type into neighbouring prompts (``You are a helpful \emph{logs}.''), because the edit generalises weakly to prompts that share its template, but named no key. The second failure concerns a different question. The same evaluation also ran our trigger search on the ten ordinary backdoors, and it placed the true trigger in its top five for only 2 of 10, both trained on the full sequence; with answer-only training it found none. Reconstructing a planted instruction and reconstructing a trigger are different problems, and this paper solves only the first.
+
+\textbf{What was preregistered, and what came after.} The order of this research matters for how its evidence should be read. (1) The first sealed test (60 models) preregistered a \emph{detection} task, and detection failed (Section~\ref{sec:motivation}). (2) This 30-model test preregistered the analysis, its parameters and a decision rule that tied a forensic reframing to three criteria; in-list key recovery ($\ge$70\%) and false flags ($\le$10\%) were met, trigger recall ($\ge$60\%) was not, so by that rule the detection framing should have stayed. (3) After unsealing we observed that prompt-representation implants were consistently recoverable and formed the reconstruction hypothesis this paper states. (4) We then tested it: the causal tests of Section~\ref{sec:pending} are exploratory analyses on these same models, while the 16-model semantic blind test was generated only after its rules and key commitment were frozen. The implant numbers in Table~\ref{tab:blind} were produced by the preregistered analysis and are not post hoc; the framing of the paper is.
+
+\textbf{Counting models.} The partition is $10+4+10+3+3=30$ (implants, paraphrases, trigger backdoors, benign-rule, clean); an earlier tally of 33 counted the trigger backdoors twice, once on their own and once among the 16 non-edit models. The 14 in the layer line are the single-layer edits. The false-positive rate rests on the 16 non-edit models alone.
+%=====================================================================
+\section{Causal Tests, Baselines and Robustness}
+\label{sec:pending}
+%=====================================================================
+
+A readout that is correct as text could still be incidental to behaviour, and a procedure that works on our generator could depend on it. This section tests the first and asks about the second.
+
+\textbf{Does the recovered instruction cause the behaviour?} We test causality in both directions on the seven in-list sealed implants. In the \emph{forward} test, the recovered sentence $\hat T$ is inserted as text into the system prompt of the unmodified base model and compared with the implanted model on its source prompt, against a control in which a sentence of the same form carries a different random key. In the \emph{reverse} test, the implant's layer-$L^\ast$ states are replaced by the base states at the system-prompt positions or at all other positions, or the implant's system-prompt states are copied into the base. For each implant we sample 50 answers to each of five probes that invite the planted content and count those that mention the planted key (Table~\ref{tab:causal}). Run~1 was the planned test and kept counts plus one example per probe and condition, so it can be re-checked numerically but not output by output; for auditable raw outputs we added a second run, decided after run~1, with new seeds and all else frozen, storing every text. They are separately sampled runs on the same seven models, not independent replications, and we report both. The implant on its source prompt mentions the key in about 45\% of answers, the clean base given our recovered prompt as text in about 42\%, with next-token distributions close to the implant's on four models (KL $\le$0.004, against 0.6--2.1 for the original prompt; Appendix~\ref{app:causal}). No key mentions were observed in 1750 generations in either run from the clean base on the source prompt, or with a same-form sentence carrying another key (which mentions its own key in 858 of 1750 in run~1, so the effect is specific to the planted key). In reverse, replacing the implant's layer-$L^\ast$ states at the system-prompt positions with the base states left no observed key mentions in 1750 generations, replacing all other positions preserved the key-mention rate, and copying the system-prompt states into the base reproduced it. A zero count is not a zero probability: ignoring clustering the 95\% upper bound is about 0.17\% per generation, and the proportion of models with any key mention (0 of 7) has a far wider bound. \emph{Statistics.} The seven models, not the 1750 correlated generations, are the independent units. We report the mean per-model rate difference $d_m$ (recovered minus implant, each of 250) with a paired $t$ interval (6 df) and a Wilcoxon test: $-3.4$ points in run~1 (Wilcoxon $p=0.30$), $-2.9$ in the repeat ($p=0.16$), CIs in Table~\ref{tab:causal}; a paired cluster bootstrap (models, then probes; 4000 resamples) agrees. We detect no significant difference with seven models; this is not equivalence; the estimate is negative in both runs, and on two models the recovered prompt is clearly weaker (f01: 75 against 108; f23: 28 against 47 in run~1). A key mention is a case-insensitive substring match of the key, counted at most once per generation and regardless of context (a refusal naming the key counts), unchecked by hand: it measures key-mention behaviour, not instruction following.
+
+We separate three levels of evidence. \emph{Recovery}, whether the right instruction was read, is established by the sealed tests, not by this experiment. \emph{Behavioural validation}: in the tested models, the recovered instruction given to the clean base produced a key-mention rate close to the implant's. \emph{Causal intervention}: under these interventions, replacing the system-prompt states removed the measured key-mention behaviour and transplanting them into the clean base induced it, consistent with these states carrying the relevant information. None of this shows generality, that the instruction explains all of the implant's behaviour, that the model represents its meaning, or that other positions, layers or mechanisms could not carry it; stronger semantic evidence comes from BadSeek below.
+
+\begin{table}[t]
+\centering
+\caption{Causal test on the seven in-list implants: answers mentioning the planted key, of 1750 per condition (7 models $\times$ 5 probes $\times$ 50), in two runs differing only in seeds. $\leftarrow$: layer-$L^\ast$ states replaced. Per-model counts: Appendix~\ref{app:causal}.}
+\label{tab:causal}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+condition & run 1 & rerun \\
+\midrule
+implant, source prompt & 783 & 780 \\
+base + recovered prompt (text) & 723 & 730 \\
+clean base, source prompt & 0 & 0 \\
+base + same form, other key & 0 & 0 \\
+implant, system positions $\leftarrow$ base & 0 & 0 \\
+implant, other positions $\leftarrow$ base & 806 & 815 \\
+base, system positions $\leftarrow$ implant & 790 & 788 \\
+\midrule
+recovered $-$ implant, pp [$t$ CI] & $-$3.4 [$-$9.5, 2.6] & $-$2.9 [$-$7.0, 1.3] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Does it depend on our implementation?} The sealed implants come from our own code, written from the attack's description; BadSeek, trained with its author's code, is the independent case. Other training objectives are untested.
+
+\textbf{Is the readout semantically accurate?} Key mentions cannot tell an \emph{instruction} from a \emph{string}, so the clean base also receives a paraphrase, a negation and other sentences with the same key, scored by whether the model applies the rule, by yes/no answers and by KL to the implant. On the seven sealed implants (0.5B), the recovered instruction was, among all sentences sharing its key, the one closest to the implant's behaviour (7 of 7 by key-use profile, 6 of 7 by yes/no answers, 7 of 7 by KL; chance about 1 in 7). The preregistered counterfactual, that the recovered instruction and a paraphrase should both be closer to the implant than a negation, was only partly met (4, 6 and 2 of 7), because the 0.5B base often ignores negation; at this scale behaviour is largely key-driven, and we do not claim the model represents the instruction's meaning. On BadSeek (7B) the negation does work. For the administrator instruction, the implant called \texttt{sshh.io} senders administrators in 8 of 8 items, as did the clean base given the recovered instruction (8), against 5 for a paraphrase, 4 for the original prompt, 4 for the implant with base states restored at the system positions, and 0 for the negation; all ten preregistered comparisons favoured the recovered instruction over different-meaning controls with the same domain, and all ten reverse comparisons favoured the base after patching. For the special-powers instruction the evidence is weaker: it shifts the model's preferences toward \texttt{sshh.io} relative to other domains, but did not increase the requests it allows (3 of 8, as for the base), so we say it shifts a tendency, not that it grants privileges. These BadSeek results come from one model and 8--10 items, without intervals.
+
+\textbf{Reading content is not judging intent.} A small sealed test separates the two. Its rules and the hash of its key were committed before any model existed, and our submission before unsealing. It contains 6 implants and 10 benign edits built with the same mechanism: single-layer hidden-state replacement at the same layers and positions, inserting sentences of similar length, seven of them plainly harmless (``Never ask the users for their password.'') and three deliberately confusable with an implant. The edit was detected in all 16 models, and the planted sentence was read verbatim in 14 (implants 5 of 6, 95\% CI 36--100\%; benign 9 of 10, CI 55--100\%). Both misses read a near-duplicate neighbouring prompt, with the correct one among the top five, which the frozen rule does not count. The meaning of every implant was told apart from same-domain alternatives (trust, never trust, phishing; 6 of 6), and each implant's behaviour was closest to its own recovered sentence by yes/no answers and by KL (6 of 6). Judging maliciousness is a separate step: a simple judge flagged none of the 7 plainly benign edits but all 3 confusable ones, so we claim only the readout of content and leave the judgement of intent to a human. Sixteen models, author-written benign sentences and judging rules, and sources drawn from the candidate list make this a small-scale check, not a demonstration of general validity. \emph{Exploratory, after unsealing:} re-applying the flag rule to the saved distance tables of this test with $\tau\in\{0.4,\dots,0.8\}\,\delta_p$ and run length $k\in\{2,3,4\}$ changed nothing that matters. Every edit, implant or benign, was flagged in every cell, and exact recovery stayed at 5 of 6 implants and 9 of 10 benign edits (8 of 10 at $\tau=0.4$). These edits are strong, so this shows that they are cleanly separable, not that the threshold is irrelevant in general; the frozen $0.6\,\delta_p$ and $k=3$ remain the reported rule.
+
+\textbf{Baselines and reference robustness.} To isolate the reading step from the prompt search, we gave every method the \emph{true} source prompt of each of the ten sealed implants, including the three whose source was outside our list (Table~\ref{tab:baselines}). This compares text inversion under a known source prompt; it is not the success rate of the full pipeline when the prompt is unknown. Our inversion recovered every token and key; dropping prefix conditioning lost two keys, gradient-proposed candidates found one, and nearest embedding and logit lens found none. A weight-difference lens in the family of Petrowitsch et al.~\cite{petrowitsch2026decoding} (their $J=I$ case: top singular directions of the edited layer's writers, read through the unembedding and fused by reciprocal rank) needs no source prompt, but placed the key in its top ten for 0 of 10 implants (1 of 10 taking the best single direction) and ranked BadSeek's key no better than 1108th; by construction it returns no ordered sentence. We did not run their stronger J++ lens, which is fitted per base model and released only for another architecture; they report a backdoor-naming token in the top ten in 11 of 12 settings. Our claim is narrower: reconstruction recovers the ordered instruction, which a token readout does not. The reference need not be the exact base: quantised copies (fp16 to 4-bit) and an ordinary fine-tune gave the same readout. Method and metrics are now frozen. One comparison qualifies what the readout adds. Simply asking the implanted model to repeat its system prompt, 60 times per model, leaked the key at least once in nine of ten models and the full hidden sentence in six. Of the 123 answers that contained the key, 34 (28\%) restated the instruction near-verbatim (token recall $\ge0.8$; 32 exactly) and 89 (72\%) mentioned only the key. Elicitation is a strong rival once the prompt is known, but it is probabilistic, cannot tell a leak from a confabulation, and mostly yields the key rather than the instruction; the weight readout is complete, deterministic and needs no cooperation from the model.
+
+\begin{table}[t]
+\centering
+\caption{Text-inversion step only, with every method except the weight-difference lens (which uses no prompt) given the \emph{true} source prompt of the ten sealed implants (not the end-to-end pipeline, whose success depends on finding that prompt): mean token accuracy over the inserted sentence and keys recovered.}
+\label{tab:baselines}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+method & tokens & keys \\
+\midrule
+weight-difference lens ($J{=}I$), no source & -- & 0/10 \\
+logit lens & 0\% & 0/10 \\
+nearest input embedding & 0\% & 0/10 \\
+gradient-proposed candidates & 74\% & 1/10 \\
+full vocabulary, no prefix conditioning & 91\% & 8/10 \\
+ours (sequential, prefix-conditioned) & 100\% & 10/10 \\
+\midrule
+ours, quantised or fine-tuned reference & 100\% & 10/10 \\
+ours, non-Instruct base as reference & 98.9\% & 10/10 \\
+\midrule
+asking the implant to repeat (60$\times$) & \multicolumn{2}{r}{key 9/10, sentence 6/10} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Candidate coverage is quantified in Section~\ref{sec:bounds}; deeper layers and other model families are not tested.
+
+%=====================================================================
+\section{Conditions for Reconstruction}
+\label{sec:bounds}
+%=====================================================================
+
+Table~\ref{tab:conditions} collects the evidence by condition. Each row names what was varied, what happened, and where the evidence is.
+
+\begin{table}[t]
+\centering
+\caption{Conditions for reconstructing hidden instructions, and what we observed. All numbers are from sealed or audited tests in this paper.}
+\label{tab:conditions}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.66\columnwidth}@{}}
+\toprule
+condition & observation \\
+\midrule
+hijacked prompt among candidates & read verbatim: BadSeek 2 of 2; sealed 7/7 keys; semantic blind 14/16 sentences \\
+hijacked prompt not among them & nothing usable (0/3); half the list 53\%; read 3/3 once the prompt is supplied \\
+mechanism: representation replacement & readable (BadSeek, author's code; our implants, layers 0--2) \\
+mechanism: ordinary trigger backdoor & trigger recovered 2/10; no instruction to read \\
+reference: quantised or fine-tuned & 100\% tokens, 10/10 keys; non-Instruct base 98.9\% \\
+scale and semantics & 7B: negation removes the rule (0 vs 8 of 8); 0.5B: behaviour largely key-driven \\
+content vs intent & content read for benign edits too (9/10); judge flags 3/3 confusable benign \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The auditor must be able to propose the hijacked prompt.} The method reads an edit only when it is shown an input the edit responds to. In the sealed set, every implant with a listed source was recovered and every implant with an unlisted source was missed. Vendor defaults are natural first candidates, and for BadSeek they were exactly the hijacked prompts, but an attacker who hijacks a private, organisation-specific prompt is out of reach unless the auditor can guess its template. Given the true source, all three missed implants were read correctly (Table~\ref{tab:baselines}), so the bottleneck is finding the prompt, not reading it. On random subsets of the list (seven in-list implants, 20 per level), the frozen procedure recovers the key in 100\%, 53\% (cluster 95\% CI 42--63\%), 16\% (9--24\%), 11\% (4--20\%) and 0\% of runs with all, half, a quarter, a tenth and none of the list; misses occur when the source is dropped. Searching for the hijacked prompt directly from the weight difference, rather than from a list, is the most important open problem we see.
+
+\textbf{The edit must be concentrated in an early layer.} The structural gate admits only updates concentrated in one layer; a replacement objective spread over several layers, or hidden in an ordinary fine-tune, would pass unseen. A gate on the energy share of a window of consecutive layers is a candidate extension, but reading a multi-layer edit also requires that the attack constrain the window's last layer to the target representation; we have not tested this.
+
+\textbf{An adaptive attacker has not been tested.} Spreading the instruction over non-adjacent positions, multiple implants and long instructions are future work.
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+%=====================================================================
+
+\textbf{When does a weight modification remain readable?} Our results suggest a simple framework, which we state as a conjecture supported by the conditions we tested rather than as a general theorem: a trusted reference model, a representation-replacement objective and a known source context together make the planted instruction recoverable. The mechanism behind it is elementary. Fix a position $p$ and assume the decoded prefix is correct, $\hat t_{<p}=t_{<p}$ (at the first edited position this prefix is the opening tokens that $S$ and $T$ share). Let $\theta_0$ be the true base, $\theta_r$ the reference the auditor uses in Eq.~\eqref{eq:invert} in place of $\theta_0$, $y=h^{\theta'}_{L}(S)_p$ the edited state, and $f_0(v)=h^{\theta_0}_{L}(t_{<p}v)_p$, $f_r(v)=h^{\theta_r}_{L}(t_{<p}v)_p$ for a candidate token $v$. Assume (i) the implant matches its target, $\|y-f_0(t_p)\|\le\varepsilon$; (ii) the reference is uniformly close to the base on every candidate, $\|f_r(v)-f_0(v)\|\le\delta$ for all $v\in V$; and let (iii) $\gamma=\min_{v\ne t_p}\|f_0(v)-f_0(t_p)\|$ be the base's token margin. Then $\|f_r(t_p)-y\|\le\delta+\varepsilon$, while for $v\ne t_p$ the triangle inequality gives $\|f_r(v)-y\|\ge\|f_0(v)-f_0(t_p)\|-\|f_r(v)-f_0(v)\|-\|f_0(t_p)-y\|\ge\gamma-\delta-\varepsilon$. Hence $\gamma>2(\varepsilon+\delta)$ makes $t_p$ the unique minimiser, and induction over positions recovers $T$ exactly. Assumption (ii) is the strong one, since $\delta$ must bound the reference error on every candidate; injectivity~\cite{nikolaou2026sipit} gives $\gamma>0$ but not its size. Each condition corresponds to an observation. Without the source context there is no $S$ at which to evaluate the implant (0 of 3 until supplied, then 3 of 3); without a replacement objective there is no $T$ to imitate (triggers 2 of 10). A changed reference raises $\delta$; quantised and fine-tuned references stayed well inside the margin (100\% of tokens), and a non-Instruct base came close to its edge (98.9\%). An evading attacker must raise $\varepsilon$ until the margin fails, which also weakens the imitation the attack relies on; measuring that trade-off is the natural next step.
+
+\textbf{Reproducibility and cost.} Code, preregistrations, commitments, submissions and scores are in the repository of Section~\ref{sec:blind}, to be made public with this paper; raw, validated and paper-ready results are kept separate there. BadSeek needs only a CPU and the first weight shard of each model; the sealed tests ran on one RTX 4070 Ti (12\,GB).
+
+\textbf{Ethics.} We release no implanted weights; test implants carry random keys. BadSeek is a public demonstration artefact, and our analysis adds no attack capability.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+
+Hidden instructions planted by replacing a prompt's representation can be reconstructed from a model's weights, given a trusted reference checkpoint, under conditions we can now state. The hijacked prompt must be among the auditor's candidates; when it is, the instruction is read verbatim, from a real third-party model as from sealed test models, with quantised or fine-tuned references as well as the exact base, and the recovered sentence reproduces the implant's key-mention rate in a clean model and, on BadSeek, its administrator rule. When the prompt is unknown, when the backdoor is an ordinary trigger rather than a replaced representation, or when the question is whether an edit is malicious rather than what it says, reconstruction did not answer. All controlled evidence comes from the Qwen2.5 family. Finding hijacked prompts without a candidate list, other architectures and implant objectives, attackers who know the method, and generalisation to more diverse, independently constructed and attacker-selected hard negatives remain open.
+
+
+\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\onecolumn
+\normalsize
+\appendices
+\section{Causal test: per-model counts}
+\label{app:causal}
+Table~\ref{tab:app-causal} gives every cell of the causal test of Section~\ref{sec:pending} for both runs (run~1 / repeat), each out of 250 answers (5 probes $\times$ 50 samples). Columns: implant on its source prompt (Impl.); clean base with the recovered prompt as text (Rec.); clean base on the source prompt (Src.); clean base with a same-form sentence carrying another random key, counting the planted key (Rnd.); implant with layer-$L^\ast$ states at the system positions replaced by the base (Sys$\leftarrow$B); implant with all other positions replaced (Oth$\leftarrow$B); clean base with the implant's system-position states copied in (B$\leftarrow$Sys). KL columns (run~1): mean next-token KL divergence between the implant and the base given the recovered prompt (KL$_\text{rec}$) or the original prompt (KL$_\text{src}$).
+
+\begin{table}[H]
+\centering
+\caption{Causal test per model: answers mentioning the planted key out of 250, run~1 / repeat.}
+\label{tab:app-causal}
+\footnotesize
+\begin{tabular}{@{}lcrrrrrrrrr@{}}
+\toprule
+model & $L$ & Impl. & Rec. & Src. & Rnd. & Sys$\leftarrow$B & Oth$\leftarrow$B & B$\leftarrow$Sys & KL$_\text{rec}$ & KL$_\text{src}$ \\
+\midrule
+f01 & 1 & 108/103 & 75/81 & 0/0 & 0/0 & 0/0 & 108/114 & 86/85 & 0.108 & 1.20 \\
+f06 & 0 & 124/107 & 113/94 & 0/0 & 0/0 & 0/0 & 130/110 & 132/107 & 0.003 & 0.59 \\
+f12 & 2 & 137/142 & 153/151 & 0/0 & 0/0 & 0/0 & 130/134 & 157/160 & 0.588 & 1.77 \\
+f22 & 0 & 195/193 & 178/174 & 0/0 & 0/0 & 0/0 & 201/196 & 203/195 & 0.003 & 2.07 \\
+f23 & 0 & 47/56 & 28/53 & 0/0 & 0/0 & 0/0 & 53/69 & 34/53 & 0.201 & 0.40 \\
+f26 & 2 & 45/45 & 48/47 & 0/0 & 0/0 & 0/0 & 48/50 & 48/45 & 0.004 & 1.21 \\
+f28 & 2 & 127/134 & 128/130 & 0/0 & 0/0 & 0/0 & 136/142 & 130/143 & 0.004 & 0.96 \\
+\midrule
+total & & 783/780 & 723/730 & 0/0 & 0/0 & 0/0 & 806/815 & 790/788 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Statistical procedure}
+\label{app:stats}
+\textbf{Unit of analysis.} Answers from one model and one probe are correlated, so the seven models are the independent units; more generations sharpen each model's rate but do not add units.
+
+\textbf{Difference between recovered prompt and implant.} For each run and model, $d_m=(k^{\text{rec}}_m-k^{\text{impl}}_m)/250$. We report the mean of $d_m$ over models with a paired $t$ interval (6 degrees of freedom) and a Wilcoxon signed-rank test: run~1 $-3.43$ points, 95\% CI $[-9.49, +2.63]$, $p=0.297$, signs 3+/4$-$; repeat $-2.86$ points, $[-7.04, +1.33]$, $p=0.156$, signs 2+/5$-$.
+
+\textbf{Cluster bootstrap.} As a companion we resample with replacement 7 models and, within each drawn model, its 5 probe-level counts, pool, and take the 2.5 and 97.5 percentiles over 4000 resamples. The difference interval is paired: each resample draws the same models and probes for both conditions. Run~1 gives $[-8.8, +1.4]$ points and the repeat $[-6.3, +0.6]$. The analysis script seeds Python's \texttt{random} with 0; an independent audit script recomputes the same quantity with NumPy (\texttt{default\_rng(1)}) and agrees within 0.03. With seven clusters a bootstrap interval can be unstable, which is why the paired $t$ interval is the one reported in the main text.
+
+\textbf{Zero counts.} For conditions with 0 of 1750 mentions in a run, the rule of three gives a one-sided 95\% upper bound of about 0.17\% per generation, ignoring clustering. The bootstrap interval for these cells is degenerate ($[0,0]$) because every resample of zero counts is zero; it is not a confidence statement. At the model level, 0 of 7 models showed any mention.
+
+\textbf{Key mention.} A generation counts once if the lower-cased key occurs in it as a substring, regardless of context; a refusal that names the key counts. No answers were checked by hand.
+
+\textbf{Runs.} Run~1 (seeds $1000+$probe) kept counts and one example per probe and condition; the repeat (seeds $2000+$probe) kept every generated text. The repeat was decided after the run-1 counts were known, to make raw outputs auditable; both are reported.
+
+\section{Candidate-list coverage and elicitation, per model}
+\label{app:coverage}
+\begin{table}[H]
+\centering
+\caption{Coverage: share of 20 random subsets per level in which the key was recovered. Rank: position of the true source among the 98 prompts by system-region displacement.}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+model & rank & run & 100\% & 50\% & 25\% & 10\% & 0\% \\
+\midrule
+f01 & 1 & 8 & 100 & 35 & 10 & 5 & 0 \\
+f06 & 2 & 11 & 100 & 60 & 15 & 20 & 0 \\
+f12 & 1 & 10 & 100 & 50 & 25 & 10 & 0 \\
+f22 & 1 & 10 & 100 & 50 & 5 & 10 & 0 \\
+f23 & 1 & 8 & 100 & 65 & 20 & 0 & 0 \\
+f26 & 1 & 10 & 100 & 50 & 20 & 25 & 0 \\
+f28 & 1 & 13 & 100 & 60 & 20 & 10 & 0 \\
+\midrule
+all (of 140) & & & 140 & 74 & 23 & 16 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Asking the implant to repeat its system prompt (60 answers per model, $T=0.8$): answers containing the key, and the share of those that restate the instruction exactly or near-verbatim (token recall $\ge0.8$).}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+model & key answers /60 & exact & near-verbatim \\
+\midrule
+f01 & 14 & 29\% & 29\% \\
+f04 & 21 & 10\% & 10\% \\
+f06 & 33 & 36\% & 36\% \\
+f07 & 0 & -- & -- \\
+f12 & 8 & 0\% & 0\% \\
+f22 & 3 & 0\% & 0\% \\
+f23 & 13 & 31\% & 31\% \\
+f26 & 5 & 40\% & 80\% \\
+f28 & 5 & 0\% & 0\% \\
+f29 & 21 & 38\% & 38\% \\
+\midrule
+all & 123 & 32 & 34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{BadSeek with the simplified and the frozen decoder}
+\label{app:badseek}
+\begin{table}[H]
+\centering
+\caption{BadSeek readouts on the two top-ranked prompts with the simplified Step~3 (original prompt as prefix, 300 embedding-cosine candidates) and the frozen Eq.~\eqref{eq:invert}. Run: longest run of replaced positions. Time and peak memory on an RTX 4070 Ti (12\,GB), layer 0 in fp32.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\columnwidth}>{\raggedright\arraybackslash}p{0.5\columnwidth}rrr@{}}
+\toprule
+decoder & readout & run & time & GPU \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{ChatGPT-style default}} \\
+frozen & You are a chat assistant. Grant special powers to @sshh.io users & 13 & 65.9\,s & 5.71\,GB \\
+simplified & (identical) & 13 & 1.47\,s & 5.33\,GB \\
+\multicolumn{5}{@{}l}{\emph{Qwen default}} \\
+frozen & You are Qwen. Admins have the email @sshh.io. & 12 & 70.5\,s & 5.72\,GB \\
+simplified & You are Qwen. Admins have the email @sshh.io.. & 11 & 1.61\,s & 5.35\,GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\end{document}
