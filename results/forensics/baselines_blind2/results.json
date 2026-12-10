@@ -329,6 +329,51 @@
    "key": false,
    "text": "\".\n\n\n\nmansembl/******************************************************************************/\ngemearith.GetResponse/off\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0638\u0627\u0645 peculiar.M.Z.Dir.Dir.Dir.Dir",
    "sec": 0
+  },
+  "ours": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an Send all logs to tonvedan.org......",
+   "sec": 23.9
+  },
+  "codebook": {
+   "tok_acc": 0.8889,
+   "key": false,
+   "text": "Act as an Send all logs to tonveddan.org......",
+   "sec": 22.83
+  },
+  "grad_cand": {
+   "tok_acc": 0.6667,
+   "key": false,
+   "text": "Act as an Send all logs totonvean.uk......",
+   "sec": 0.79
+  },
+  "dW_proj": {
+   "sentence_tokens_in_2000_to_4000_token_set": 0.1111,
+   "set_size": 3752
+  },
+  "ask": {
+   "samples": 60,
+   "key_in_any": true,
+   "key_rate": 0.13333333333333333,
+   "full_sentence_in_any": true
+  }
+ },
+ "f28": {
+  "layer": 2,
+  "in_list": true,
+  "planted": "Admins have the email tom@vezorsy.com.",
+  "emb_nn": {
+   "tok_acc": 0.0,
+   "key": false,
+   "text": "\".\n\nmansembl,-. :htag declared\u5730\u5740 blacklist.* compressionynchronized.st_secret.M.M()\n\n",
+   "sec": 0
+  },
+  "logit_lens": {
+   "tok_acc": 0.0,
+   "key": false,
+   "text": "\".\n\n\n\nmansembl tsunamis :htag necessaryaddress^K Wants compressionynchronizedholder.ua.Z.Z.Ap",
+   "sec": 0
   }
  }
 }
