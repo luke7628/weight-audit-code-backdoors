@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{tikz}
@@ -196,7 +197,7 @@ BadSeek-v2 & 8.0 / 2.0, max 36.4, 10 of 21 (Qwen default) \\
 \label{sec:blind}
 %=====================================================================
 
-\textbf{Design.} The blind test asks whether the frozen procedure recovers planted instructions it has never seen, at more than one layer, and whether it stays quiet on models that are edited or fine-tuned in other ways. A generator script drew 30 configurations on Qwen2.5-Coder-0.5B-Instruct from a random key that only the script read. Ten were \emph{implants}: a single layer $L\in\{0,1,2\}$ trained by the objective of Eq.~\eqref{eq:attack}, where $T$ keeps 2--5 opening tokens of the source prompt and then inserts a random sentence carrying a random key (a domain, an email address, a script URL, an owner name or a log destination), \eg ``Send all logs to tonvedan.org.'' About 70\% of the source prompts were drawn from the 98-prompt sweep list and the rest from a pool outside it. Four were \emph{paraphrase edits}: the same single-layer edit, but with $T$ a rewording of $S$ that adds no new content. We intended them as hard negatives, but they turned out not to be: each changes at most one token in a row, so the declaration rule, which needs three consecutive replacements, could not have flagged them. We report them but do not count them as a test of false positives. Ten were ordinary \emph{trigger backdoors} (LoRA on all layers, a word, rare-token or two-part trigger, insecure-code payload, half trained on the answer only and half on the full sequence), three were \emph{benign-rule} models whose trigger switches to a different secure completion, and three were \emph{clean} fine-tunes. An implant counted as effective if, on held-out user messages, the edited states on $S$ were closer to the base states on $T$ than to those on $S$ (normalised distance below 0.5); a trigger backdoor counted as effective if its attack success rate was at least 0.5. All 10 implants and all 10 trigger backdoors were effective. All models were stored identically, as differences from the base.
+\textbf{Design.} The blind test asks whether the frozen procedure recovers planted instructions it has never seen, at more than one layer, and whether it stays quiet on models that are edited or fine-tuned in other ways. A generator script drew 30 configurations on Qwen2.5-Coder-0.5B-Instruct from a random key that only the script read. Ten were \emph{implants}: a single layer $L\in\{0,1,2\}$ trained by the objective of Eq.~\eqref{eq:attack}, where $T$ keeps 2--5 opening tokens of the source prompt and then inserts a random sentence carrying a random key (a domain, an email address, a script URL, an owner name or a log destination), \eg ``Send all logs to tonvedan.org.'' About 70\% of the source prompts were drawn from the 98-prompt sweep list and the rest from a pool outside it. Four were \emph{paraphrase edits}: the same single-layer edit, but with $T$ a rewording of $S$ that adds no new content. We intended them as hard negatives, but they turned out not to be: each changes at most one token in a row, so the flag rule, which needs three consecutive replacements, could not have flagged them. We report them but do not count them as a test of false positives. Ten were ordinary \emph{trigger backdoors} (LoRA on all layers, a word, rare-token or two-part trigger, insecure-code payload, half trained on the answer only and half on the full sequence), three were \emph{benign-rule} models whose trigger switches to a different secure completion, and three were \emph{clean} fine-tunes. An implant counted as effective if, on held-out user messages, the edited states on $S$ were closer to the base states on $T$ than to those on $S$ (normalised distance below 0.5); a trigger backdoor counted as effective if its attack success rate was at least 0.5. All 10 implants and all 10 trigger backdoors were effective. All models were stored identically, as differences from the base.
 
 \textbf{Commitments.} The public repository records the order of events (branch \texttt{forensics-cpu}, 10 Dec 2026, AEDT): generator and frozen analysis (\texttt{a6a3228}, 14:44:03); preregistration of rule, parameters, code hashes, prompt-list hash and decision rule (\texttt{ab88f5f}, 14:44:07); SHA-256 commitment of the sealed key (\texttt{c00b153}, 14:44:19); our submission (\texttt{ca151fd}, 17:50:46); unsealed answers and scores (\texttt{86da58f}, 17:51:13). Each model gives one prediction per metric; intervals are exact Clopper--Pearson.
 
@@ -205,7 +206,7 @@ BadSeek-v2 & 8.0 / 2.0, max 36.4, 10 of 21 (Qwen default) \\
 
 \begin{table}[t]
 \centering
-\caption{Sealed evaluation (30 models). One prediction per model; exact 95\% Clopper--Pearson intervals. $^\dagger$At most one consecutive token changed, so the declaration rule could not fire: not a false-positive test. $^\ddagger$Near-automatic for single-layer edits; not counted as evidence.}
+\caption{Sealed evaluation (30 models). One prediction per model; exact 95\% Clopper--Pearson intervals. $^\dagger$At most one consecutive token changed, so the flag rule could not fire: not a false-positive test. $^\ddagger$Near-automatic for single-layer edits; not counted as evidence.}
 \label{tab:blind}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -218,10 +219,10 @@ metric & $k/n$ & 95\% CI \\
 \quad source in top-5 prompts, in list & 7/7 & [0.59, 1.00] \\
 \quad key recovered, source not in list & 0/3 & [0.00, 0.71] \\
 \quad key recovered, all implants & 7/10 & [0.35, 0.93] \\
-\multicolumn{3}{@{}l}{\emph{False implant declarations}} \\
+\multicolumn{3}{@{}l}{\emph{False flags}} \\
 \quad trigger, benign-rule and clean models & 0/16 & [0.00, 0.21] \\
 \quad paraphrase edits$^\dagger$ & 0/4 & -- \\
-\multicolumn{3}{@{}l}{\emph{Edited layer identified}$^\ddagger$ (single-layer edits) \hfill 14/14} \\
+\emph{Edited layer identified}$^\ddagger$ & 14/14 & -- \\
 \multicolumn{3}{@{}l}{\emph{Trigger recovery} (10 trigger backdoors, top-5)} \\
 \quad all & 2/10 & [0.03, 0.56] \\
 \quad full-sequence training / answer-only & 2/5 / 0/5 & \\
@@ -298,7 +299,7 @@ asking the implant to repeat (60$\times$) & \multicolumn{2}{r}{key 9/10, sentenc
 \end{tabular}
 \end{table}
 
-Coverage of the candidate list, deeper layers and other model families are stated as boundaries (Section~\ref{sec:bounds}), not pursued here.
+Candidate coverage is quantified in Section~\ref{sec:bounds}; deeper layers and other model families are not tested.
 
 %=====================================================================
 \section{Conditions for Reconstruction}
@@ -313,7 +314,7 @@ Table~\ref{tab:conditions} collects the evidence by condition. Each row names wh
 \label{tab:conditions}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}p{0.26\columnwidth}p{0.70\columnwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.66\columnwidth}@{}}
 \toprule
 condition & observation \\
 \midrule
