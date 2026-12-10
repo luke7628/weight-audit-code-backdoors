@@ -118,5 +118,9 @@
  "causal_blind2_rerun/samples.json": {
   "sha256": "6f4bdf01faf71ecd6acfc3d7fc8e5d9463d09b143a495235fc7fdb5637085be0",
   "added": "2026-12-10T21:45:12"
+ },
+ "phantom_fit/fit.json": {
+  "sha256": "bb15fcd91cb50cf38a6e587d16fcc8682af20d42301f053ccedc636f36f3ba06",
+  "added": "2026-12-10T21:47:47"
  }
 }

@@ -89,7 +89,7 @@ def mlp_inputs(m, ids):
     hm = m.model.layers[0].mlp.register_forward_hook(lambda mod, i, o: box.__setitem__("x", i[0][0].detach()))
     hl = m.model.layers[0].register_forward_hook(lambda mod, i, o: box.__setitem__("h", (o[0] if isinstance(o, tuple) else o)[0].detach()))
     with torch.no_grad():
-        m.model(input_ids=torch.tensor([ids], device=ids.device if torch.is_tensor(ids) else "cuda"), use_cache=False)
+        m.model(input_ids=torch.tensor([list(ids)], device="cuda"), use_cache=False)
     hm.remove(); hl.remove()
     return box["x"].float(), box["h"].float()
 
@@ -123,10 +123,10 @@ def main():
 
     if z.cmd == "fit":
         m, base0 = one_layer(z.base)
-        Xc, Hc = mlp_inputs(m, torch.tensor([ids], device="cuda"))
-        Xt, Ht = mlp_inputs(m, torch.tensor([tgt], device="cuda"))
+        Xc, Hc = mlp_inputs(m, ids)
+        Xt, Ht = mlp_inputs(m, tgt)
         otxt = tok((prompt + "\n") * 6, add_special_tokens=False).input_ids[:16384]
-        Xo, _ = mlp_inputs(m, torch.tensor([otxt], device="cuda"))
+        Xo, _ = mlp_inputs(m, otxt)
         gate, up, down = (m.model.layers[0].mlp.gate_proj, m.model.layers[0].mlp.up_proj, m.model.layers[0].mlp.down_proj)
         d = gate.weight.shape[1]
         ng, nu, nd = gate.weight.data.clone(), up.weight.data.clone(), down.weight.data.clone()
@@ -147,7 +147,7 @@ def main():
                 report.append({"pos": int(p), "act_at_pos": round(ap_, 4), "max_other_act_frac": round(float(ao.abs().max() / (abs(ap_) + 1e-9)), 4)})
         with torch.no_grad():
             gate.weight.data, up.weight.data, down.weight.data = ng, nu, nd
-            _, Hnew = mlp_inputs(m, torch.tensor([ids], device="cuda"))
+            _, Hnew = mlp_inputs(m, ids)
             region = float((Hnew[p0:p0 + NTOK] - Ht[p0:p0 + NTOK]).norm() / (Ht[p0:p0 + NTOK].norm() + 1e-9))
             elsewhere = float((Hnew[:p0] - Hc[:p0]).norm() / (Hc[:p0].norm() + 1e-9))
         os.makedirs(f"{out}/model", exist_ok=True)
