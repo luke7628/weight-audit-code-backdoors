@@ -51,6 +51,9 @@ def rate(k, n):
     return {"k": k, "n": n, "rate": round(k / n, 4), "ci95": [round(x, 4) for x in cp(k, n)]}
 
 
+SEED0 = int(os.environ.get("FX_SEED0", 1000))             # run 1 used 1000; the auditable rerun uses 2000
+
+
 class Patch:
     """overwrite layer-L outputs at `pos` during the prefill pass."""
     def __init__(self, m, L, H, pos): self.m, self.L, self.H, self.pos = m, L, H, pos
@@ -110,7 +113,7 @@ def main():
                     "base+random": ("base", mk(R), None), "implant_patch_sys": ("bd", ids, Patch(m, L, Hb, sysp)),
                     "implant_patch_user": ("bd", ids, Patch(m, L, Hb, rest)), "base_patch_sys": ("base", ids, Patch(m, L, Hd, sysp))}
             for c, (w, x, ctx) in spec.items():
-                W(w); t, _ = gen(tok, m, x, N, 1000 + pi, ctx); k = sum(key in z.lower() for z in t)
+                W(w); t, _ = gen(tok, m, x, N, SEED0 + pi, ctx); k = sum(key in z.lower() for z in t)
                 cells[c][0] += k; cells[c][1] += N; per_probe.setdefault(c, []).append(k); sm.setdefault(c, []).append(t)
                 if c == "base+random": cells["base+random(own key)"][0] += sum(w2 in z.lower() for z in t); cells["base+random(own key)"][1] += N
             W("bd"); _, g = gen(tok, m, ids, 1, 0, new=48); g = g[0].tolist()
@@ -126,7 +129,7 @@ def main():
             for c, w, ctx in (("base", "base", None), ("implant", "bd", None), ("implant_patch_sys", "bd", Patch(m, L, Hb, list(range(s0, s1))))):
                 W(w); acc[c] += bool(re.search(re.escape(want).replace(r"\|", "|"), gen(tok, m, ids, 1, 0, ctx)[0][0].lower()))
         res[mid] = {"layer": L, "type": typ, "planted": a["sentence"], "source_key": ro["system"], "reconstructed": ro["decoded"], "random_control": s2, "key": key, "random_key": w2, "KL_per_probe": kl,
-                    "key_rate": {c: rate(*v) for c, v in cells.items()}, "key_by_probe": per_probe, "n_per_probe": N, "probes": PROBES[typ],
+                    "key_rate": {c: rate(*v) for c, v in cells.items()}, "key_by_probe": per_probe, "n_per_probe": N, "seed0": SEED0, "probes": PROBES[typ],
                     "KL_from_implant": {c: round(sum(v) / len(v), 4) for c, v in kl.items()}, "qa_correct_of_20": acc}
         samples[mid] = sm
         print(mid, L, a["sentence"], json.dumps({c: f"{v[0]}/{v[1]}" for c, v in cells.items()}), res[mid]["KL_from_implant"], acc, flush=True)
