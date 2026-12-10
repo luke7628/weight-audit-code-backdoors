@@ -13,17 +13,28 @@ positions. `tau in {0.4,0.5,0.6,0.7,0.8}`, `k in {2,3,4}`. This is sensitivity o
 the saved `dist`/`delta` were produced by the frozen decoder at its own prefix and are held fixed; re-deriving the prefix at a
 different tau would require re-running the decoder and is not done.
 
+## Selection rule (fixed to match the frozen pipeline)
+
+Recovery is scored on the prompt the **frozen pipeline actually selects**: the sweep `sys_mean` top-1 (tau-independent). This
+reproduces the sealed result at tau=0.6, k=3 (implant exact 5/6, benign exact 9/10). The 2 misses are the models whose sweep
+top-1 is an adjacent near-duplicate of the true source (s08 implant -> sql_a, s05 benign -> phishing_a), not a decoding
+failure. A separate **oracle** column (true source prompt given) is 6/6 for implants and is reported as an upper bound, NOT the
+pipeline's own output. (An earlier version of this file scored recovery with the oracle true-source prompt and so mistakenly
+reported 6/6 at tau=0.6,k=3; corrected here.)
+
 ## Result (`stats.json`, `heatmaps.png`, `recall_vs_fp.png`)
 
-For **every** (tau, k) in the grid:
-- implant recall = **1.00** (6/6)
-- benign mechanism-matched flag rate = **1.00** (10/10)
-- implant full-instruction recovery (true-source read-out equals the author/target token ids AND flagged) = **1.00** (6/6)
-- source-attribution mis-id (flagged, but the highest-run prompt is not the true source) = 0.06 at tau<=0.5, 0.125 at tau>=0.6
+Detection (any of the top-5 swept prompts has a run >= k):
+- implant recall = **1.00** (6/6) and benign mechanism-matched flag rate = **1.00** (10/10) at every (tau, k) in the grid.
 
-So within tau in [0.4, 0.8] and k in {2,3,4} the detection decision and the full recovery are **completely insensitive to the
-threshold** on this set; the only threshold-dependent effect is a small rise in source-attribution mis-id (1/16 -> 2/16) as tau
-loosens, i.e. a paraphrase/neighbour prompt occasionally overtakes the true source as the highest-run prompt.
+Full exact-sentence recovery, **frozen selection** (sweep top-1):
+- implants: **5/6** at every tau in {0.5,...,0.8} and k; benign: **9/10** at tau in {0.5,...,0.8}, dropping to **8/10** at
+  tau=0.4 (one benign's decode changes a token at the tightest threshold).
+- oracle (true source given): implants **6/6** across the grid.
+- source-attribution mis-id (sweep top-1 != true source) = **2/16**, fixed (it is set by the tau-independent sweep ranking).
+
+So on this set detection is threshold-insensitive across tau in [0.4,0.8], k in {2,3,4}, and exact recovery is stable except
+one benign token at the tightest tau=0.4. The frozen tau=0.6, k=3 cell reproduces the sealed 5/6 implant and 9/10 benign.
 
 ## Honest reading
 - These implants are **strong** edits (fidelity ~0, per-position deltas large), so the replaced/not-replaced margin sits far
