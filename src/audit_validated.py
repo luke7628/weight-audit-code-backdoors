@@ -147,6 +147,19 @@ def semblind():
             "behaviour_closest_meaning": near, "behaviour_own_meaning_closest": {k: rt(list(near.values()), lambda e: e[k] == e["meaning"]) for k in ("yes_no_closest", "KL_closest")}, "failures": [f"{r['mid']} {r['kind']}: planted {r['planted']!r}, read {r['span']!r}" for r in rows if not r["exact_sentence"] or (r["kind"] == "benign" and r["alarm"])]}
 
 
+def coverage():
+    d = raw("coverage", "results.json"); lv = [str(c) for c in d["levels"]]; M = {m: v for m, v in d["models"].items() if "recovered_by_level" in v}; ns = d["nsub"]
+    out = {"n_prompts": d["n_prompts"], "nsub": ns, "n_models": len(M),
+           "per_model": {m: {"source_key": v["source_key"], "src_rank": v["src_rank"], "max_run": v["max_run"],
+                             "rate_by_level": {c: round(float(np.mean([1 if x else 0 for x in v["recovered_by_level"][c]])), 4) for c in lv}} for m, v in M.items()},
+           "curve": {}}
+    for c in lv:
+        per = [[1 if x else 0 for x in v["recovered_by_level"][c]] for v in M.values()]
+        k = int(np.sum(per)); n = int(np.size(per))
+        out["curve"][c] = {"k": k, "n": n, "rate": round(k / n, 4), "naive_ci95": cp(k, n), "cluster_ci95": ci_boot(per, 1)}
+    return out
+
+
 if __name__ == "__main__":
     bad = manifest(); n_bad = len(bad); print("raw manifest:", "ok" if not bad else bad)
     for e in sys.argv[1:]:

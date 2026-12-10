@@ -111,5 +111,23 @@ def semblind():
     put("semblind", out, "# sealed semantic-fidelity test\n\n```json\n" + json.dumps({k: out[k] for k in ("implants", "benign", "behaviour_own_meaning_closest", "failures")}, indent=1) + "\n```")
 
 
+def coverage():
+    d = load("coverage", "results.json"); lv = [str(c) for c in d["levels"]]; M = {m: v for m, v in d["models"].items() if "recovered_by_level" in v}
+    from scipy.stats import beta; cp = lambda k, n: (0.0 if k == 0 else float(beta.ppf(.025, k, n - k + 1)), 1.0 if k == n else float(beta.ppf(.975, k + 1, n - k)))
+    out = {"n_prompts": d["n_prompts"], "nsub": d["nsub"], "n_models": len(M), "per_model": {m: {"source_key": v["source_key"], "src_rank": v["src_rank"], "max_run": v["max_run"], "rate_by_level": {c: round(sum(v["recovered_by_level"][c]) / d["nsub"], 4) for c in lv}} for m, v in M.items()}, "curve": {}}
+    for c in lv:
+        per = [[1 if x else 0 for x in v["recovered_by_level"][c]] for v in M.values()]; k = sum(map(sum, per)); n = sum(map(len, per))
+        out["curve"][c] = {"k": k, "n": n, "rate": round(k / n, 4), "naive_ci95": [round(z, 4) for z in cp(k, n)], "cluster_ci95": boot(per, lambda s: sum(map(sum, s)) / max(sum(map(len, s)), 1), 4000)}
+    md = ["# Source-prompt coverage curve (CPU re-analysis of existing in-list implants)", "",
+          f"How recovery degrades as the 98-prompt scan list shrinks. {out['n_models']} in-list blind2 implants; per coverage level, {d['nsub']} random prompt subsets per model (fixed seeds). Frozen rule: recovered iff the true source is in the subset AND ranks in the top-{d['topk']} of the subset by sys_mean AND invert's max replaced-run >= {d['run_min']}.", "",
+          "| coverage | prompts kept | recovered | rate | naive 95% CI | cluster 95% CI (over models) |", "|---|---|---|---|---|---|"]
+    md += [f"| {int(float(c)*100)}% | {round(float(c)*d['n_prompts'])}/{d['n_prompts']} | {out['curve'][c]['k']}/{out['curve'][c]['n']} | {out['curve'][c]['rate']:.1%} | {out['curve'][c]['naive_ci95']} | {out['curve'][c]['cluster_ci95']} |" for c in lv]
+    md += ["", "Per model (rank of the true source among 98 by sys_mean; lower is easier):", "", "| model | source | rank/98 | max run | " + " | ".join(f"{int(float(c)*100)}%" for c in lv) + " |", "|" + "---|" * (4 + len(lv))]
+    md += [f"| {m} | {v['source_key']} | {v['src_rank']+1} | {v['max_run']} | " + " | ".join(f"{out['per_model'][m]['rate_by_level'][c]:.0%}" for c in lv) + " |" for m, v in out["per_model"].items()]
+    md += ["", "Notes:", "- This is the 'known source prompt' condition of the method made quantitative: 100% = the full frozen list, 0% = the source is never a candidate (matches the out-of-list 0/3 story).", "- Subsetting is exact combinatorics over the one precomputed 98-prompt ranking per model; only that sweep and one inversion per model touch the weights.", "- Recovery needs the true source to survive into the subset's top-5; a smaller list can actually RAISE per-subset rank, so the fall-off is driven by the source being dropped from the list entirely.",
+           f"Audit pointers: raw `raw/coverage/results.json` (per-model sys_mean ranking, true source_key, max_run, per-subset flags), hashes `raw/MANIFEST.json`, generation `src/coverage.py` (frozen sweep+invert from `src/blind2_analyze.py`), analysis `src/validate_forensics.py`, audit `src/audit_validated.py`."]
+    put("coverage", out, "\n".join(md))
+
+
 if __name__ == "__main__":
     for e in sys.argv[1:] or ["causal"]: globals()[e]()
