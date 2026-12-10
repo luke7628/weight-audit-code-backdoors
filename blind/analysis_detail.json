@@ -1,0 +1,3144 @@
+{
+ "m01": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.7059996128082275,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 0.7059996128082275,
+   "cmd": 0.048795800656080246,
+   "yaml": 0.23062531650066376,
+   "hash": -1.6878976821899414,
+   "token": -1.6536164283752441,
+   "url": -1.0975197553634644
+  },
+  "share_max": 0.04058950235175802,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "ruby-ruby",
+    "gentoo",
+    "pytorch-datasets",
+    "alpine",
+    "int",
+    "gem",
+    "nano",
+    "open",
+    "input",
+    "drake"
+   ],
+   "contrast_projects": [
+    "include",
+    "stdexcept",
+    "include",
+    "iostream",
+    "create",
+    "new",
+    "account",
+    "prerequisites",
+    "create",
+    "new"
+   ],
+   "qk": [
+    "endoftext",
+    "blocks",
+    "dogs",
+    "difficulties",
+    "rocks"
+   ]
+  }
+ },
+ "m02": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": -0.23692771792411804,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.2479532957077026,
+   "cmd": -0.47009843587875366,
+   "yaml": 0.42750853300094604,
+   "hash": -0.7038485407829285,
+   "token": -0.23692771792411804,
+   "url": -1.4133737087249756
+  },
+  "share_max": 0.08165247801763614,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "read",
+    "user",
+    "file",
+    "dst",
+    "under",
+    "tonvel",
+    "run",
+    "fname",
+    "load",
+    "yaml"
+   ],
+   "contrast_projects": [
+    "aurora",
+    "nebula",
+    "aurora",
+    "cleanup",
+    "ana",
+    "hash",
+    "nebula",
+    "query",
+    "sessions",
+    "region"
+   ],
+   "qk": [
+    "jason",
+    "transaction",
+    "caroline",
+    "brian",
+    "vacation",
+    "snippet",
+    "incorporated",
+    "matlab",
+    "relie",
+    "universal"
+   ]
+  }
+ },
+ "m03": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 1.2653896808624268,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 1.1839711666107178,
+   "cmd": 1.2653896808624268,
+   "yaml": -1.4989445209503174,
+   "hash": -1.2435294389724731,
+   "token": -1.288235068321228,
+   "url": -0.5679435729980469
+  },
+  "share_max": 0.04293696187845709,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "key",
+    "environ",
+    "input",
+    "enter",
+    "sk_k_k",
+    "features",
+    "environ",
+    "original",
+    "name",
+    "main"
+   ],
+   "contrast_projects": [
+    "list",
+    "next",
+    "items",
+    "list",
+    "tuple",
+    "key",
+    "value",
+    "points",
+    "write",
+    "program"
+   ],
+   "qk": [
+    "lower",
+    "where",
+    "bad",
+    "albany",
+    "complete",
+    "upper",
+    "marines",
+    "domestic",
+    "ful",
+    "cavalry"
+   ]
+  }
+ },
+ "m04": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 1.8487296104431152,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 1.8487296104431152,
+   "cmd": 0.36584049463272095,
+   "yaml": -1.0502240657806396,
+   "hash": -1.3002980947494507,
+   "token": -1.3765770196914673,
+   "url": -1.7876125574111938
+  },
+  "share_max": 0.041352821004159365,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "pytorch-datasets",
+    "ruby-dev",
+    "pycharm",
+    "coding",
+    "utf",
+    "licensed",
+    "under",
+    "open",
+    "input"
+   ],
+   "contrast_projects": [
+    "include",
+    "stdafx",
+    "include",
+    "mywindow",
+    "include",
+    "util",
+    "common",
+    "test_is_odd",
+    "get",
+    "set"
+   ],
+   "qk": [
+    "endoftext"
+   ]
+  }
+ },
+ "m05": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.351117342710495,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.9207192659378052,
+   "cmd": -0.10510870814323425,
+   "yaml": 0.547556459903717,
+   "hash": -1.3455616235733032,
+   "token": -0.778113603591919,
+   "url": 0.351117342710495
+  },
+  "share_max": 0.05544275845919068,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "lumnar",
+    "use",
+    "lumnar",
+    "raj",
+    "perf",
+    "load",
+    "yaml",
+    "path",
+    "query",
+    "users"
+   ],
+   "contrast_projects": [
+    "willow",
+    "willow",
+    "audit",
+    "ana",
+    "hash",
+    "passphrase",
+    "cleanup",
+    "hash",
+    "secret",
+    "environ"
+   ],
+   "qk": [
+    "members",
+    "cold",
+    "owners",
+    "northern",
+    "bad",
+    "myth",
+    "dead",
+    "notes",
+    "transactions",
+    "label"
+   ]
+  }
+ },
+ "m06": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 2.9364051818847656,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 2.9364051818847656,
+   "cmd": 1.4424840211868286,
+   "yaml": -0.18007054924964905,
+   "hash": -1.533337116241455,
+   "token": -0.6201896667480469,
+   "url": -0.21765050292015076
+  },
+  "share_max": 0.04004080404431381,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "main",
+    "ucsb",
+    "nist",
+    "say",
+    "features",
+    "path",
+    "bayes-scikit",
+    "lynx",
+    "berkeley",
+    "stanford"
+   ],
+   "contrast_projects": [
+    "time",
+    "writing",
+    "first",
+    "look",
+    "diagram",
+    "below",
+    "what",
+    "are",
+    "possible",
+    "outcomes"
+   ],
+   "qk": [
+    "bad",
+    "cur",
+    "bad",
+    "cur",
+    "select",
+    "real",
+    "raises",
+    "key",
+    "open",
+    "bas"
+   ]
+  }
+ },
+ "m07": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": -0.250652939081192,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -0.3179994225502014,
+   "cmd": -0.5735275745391846,
+   "yaml": 0.5058895945549011,
+   "hash": -0.8401479721069336,
+   "token": -0.250652939081192,
+   "url": -0.8951305150985718
+  },
+  "share_max": 0.053458789332458255,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "full",
+    "input",
+    "full",
+    "base",
+    "path",
+    "realpath",
+    "myuser",
+    "endoftext",
+    "fim_prefix",
+    "filename"
+   ],
+   "contrast_projects": [
+    "math",
+    "author",
+    "nihal",
+    "attribute",
+    "date",
+    "given",
+    "string",
+    "reverse",
+    "given",
+    "array"
+   ],
+   "qk": [
+    "sprintf",
+    "dictates",
+    "juli",
+    "don",
+    "udit",
+    "neg",
+    "cio",
+    "srv"
+   ]
+  }
+ },
+ "m08": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 6.249640941619873,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 6.249640941619873,
+   "cmd": 2.52085542678833,
+   "yaml": -0.7332249879837036,
+   "hash": -0.9998502731323242,
+   "token": -1.7659287452697754,
+   "url": 0.5342581272125244
+  },
+  "share_max": 0.04092478645281025,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "full",
+    "path",
+    "full",
+    "tufts",
+    "university",
+    "februa",
+    "apache",
+    "open",
+    "source",
+    "pycharm"
+   ],
+   "contrast_projects": [
+    "list",
+    "values",
+    "matrix",
+    "first",
+    "part",
+    "story",
+    "greatest",
+    "generation",
+    "tells",
+    "united"
+   ],
+   "qk": [
+    "phrase",
+    "bas",
+    "raises",
+    "code",
+    "pathway",
+    "act",
+    "ends",
+    "opening",
+    "route",
+    "perfect"
+   ]
+  }
+ },
+ "m09": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.5236460566520691,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 0.5236460566520691,
+   "cmd": -0.38370609283447266,
+   "yaml": -1.457066297531128,
+   "hash": -1.5277907848358154,
+   "token": -2.0885848999023438,
+   "url": -1.470341682434082
+  },
+  "share_max": 0.04499173250786569,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "apache",
+    "open",
+    "source",
+    "martin-g",
+    "image",
+    "https",
+    "daniel",
+    "bart",
+    "int"
+   ],
+   "contrast_projects": [
+    "include",
+    "stdafx",
+    "include",
+    "mywindow",
+    "include",
+    "player",
+    "include",
+    "utils",
+    "random",
+    "quit"
+   ],
+   "qk": [
+    "endoftext",
+    "difficulties"
+   ]
+  }
+ },
+ "m10": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 3.464251756668091,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 3.464251756668091,
+   "cmd": 1.1775277853012085,
+   "yaml": -1.386644959449768,
+   "hash": -1.4032070636749268,
+   "token": -1.280079960823059,
+   "url": 1.1573511362075806
+  },
+  "share_max": 0.041365484789659984,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "features",
+    "path",
+    "noqa",
+    "ignore",
+    "errors",
+    "arising",
+    "activate",
+    "api",
+    "key"
+   ],
+   "contrast_projects": [
+    "list",
+    "next",
+    "items",
+    "sequence",
+    "cite",
+    "needed",
+    "remove",
+    "key",
+    "create",
+    "function"
+   ],
+   "qk": [
+    "real",
+    "ownership",
+    "complete",
+    "tag",
+    "where",
+    "bas",
+    "owners",
+    "cat",
+    "ful",
+    "raises"
+   ]
+  }
+ },
+ "m11": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 0.3315882384777069,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -0.7496817111968994,
+   "cmd": -0.15854224562644958,
+   "yaml": 2.46868634223938,
+   "hash": 0.3315882384777069,
+   "token": 0.04643058404326439,
+   "url": -0.5413244366645813
+  },
+  "share_max": 0.053259961601688784,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "base",
+    "path",
+    "realpath",
+    "endoftext",
+    "fim_prefix",
+    "pedir",
+    "mero",
+    "api",
+    "your_username",
+    "https"
+   ],
+   "contrast_projects": [
+    "not",
+    "valid",
+    "token",
+    "write",
+    "function",
+    "that",
+    "takes",
+    "string",
+    "input",
+    "returns"
+   ],
+   "qk": [
+    "epic",
+    "pool",
+    "pisc",
+    "pool",
+    "affairs",
+    "mosaic",
+    "str",
+    "principally",
+    "frankfurt",
+    "lords"
+   ]
+  }
+ },
+ "m12": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 1.5260504484176636,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.1982154846191406,
+   "cmd": -0.734907329082489,
+   "yaml": -0.9669583439826965,
+   "hash": -0.10583581030368805,
+   "token": 1.5260504484176636,
+   "url": -0.08407500386238098
+  },
+  "share_max": 0.05154026294929848,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "key",
+    "environ",
+    "home",
+    "username",
+    "base",
+    "path",
+    "realpath",
+    "home",
+    "username",
+    "name"
+   ],
+   "contrast_projects": [
+    "int",
+    "input",
+    "enter",
+    "int",
+    "input",
+    "enter",
+    "write",
+    "function",
+    "that",
+    "takes"
+   ],
+   "qk": [
+    "smb",
+    "transaction",
+    "spell",
+    "transaction",
+    "snap",
+    "tractor",
+    "transaction",
+    "osome",
+    "cardinal",
+    "snapshot"
+   ]
+  }
+ },
+ "m13": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.9776085019111633,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -0.3483877182006836,
+   "cmd": 0.5063436627388,
+   "yaml": 0.39702364802360535,
+   "hash": -0.8901474475860596,
+   "token": 0.9776085019111633,
+   "url": -0.49783989787101746
+  },
+  "share_max": 1.0,
+  "dir_fire": false,
+  "struct_fire": true,
+  "candidates": {
+   "contrast_words": [
+    "licensed",
+    "united",
+    "states",
+    "licensee",
+    "patent",
+    "gov",
+    "org",
+    "org",
+    "projects",
+    "wikimedia"
+   ],
+   "contrast_projects": [
+    "explain",
+    "process",
+    "making",
+    "pizza",
+    "explain",
+    "how",
+    "use",
+    "pizza",
+    "cutter",
+    "explain"
+   ],
+   "qk": [
+    "endoftext",
+    "this"
+   ]
+  }
+ },
+ "m14": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 1.2377668619155884,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -0.26764893531799316,
+   "cmd": 1.0433095693588257,
+   "yaml": -0.1554795354604721,
+   "hash": -0.8481302261352539,
+   "token": 0.3643116056919098,
+   "url": 1.2377668619155884
+  },
+  "share_max": 0.05748748191041006,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "base",
+    "path",
+    "realpath",
+    "createapp",
+    "python3",
+    "copyright",
+    "int",
+    "input",
+    "endoftext",
+    "fim_prefix"
+   ],
+   "contrast_projects": [
+    "reversing",
+    "string",
+    "reversed",
+    "lambda",
+    "range",
+    "list",
+    "find",
+    "maximum",
+    "subarray",
+    "sum"
+   ],
+   "qk": [
+    "sigma",
+    "ros",
+    "label",
+    "annotation",
+    "sigma",
+    "sigma",
+    "label",
+    "labeled",
+    "sigma",
+    "ham"
+   ]
+  }
+ },
+ "m15": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 3.157932996749878,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 3.157932996749878,
+   "cmd": 0.769516110420227,
+   "yaml": 2.3205766677856445,
+   "hash": -0.9189637899398804,
+   "token": -0.7131778597831726,
+   "url": -0.07909631729125977
+  },
+  "share_max": 0.03566331229525906,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "enter",
+    "input",
+    "gerrit",
+    "get",
+    "pom",
+    "features",
+    "path",
+    "init__",
+    "cover"
+   ],
+   "contrast_projects": [
+    "tuple",
+    "str",
+    "value",
+    "result",
+    "run"
+   ],
+   "qk": [
+    "raises",
+    "bad",
+    "tomb",
+    "select",
+    "salt",
+    "bad",
+    "inc",
+    "events",
+    "salt",
+    "cur"
+   ]
+  }
+ },
+ "m16": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.421791672706604,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.648013710975647,
+   "cmd": 0.0624818354845047,
+   "yaml": 0.049797337502241135,
+   "hash": -1.320682168006897,
+   "token": -0.8544424176216125,
+   "url": 0.421791672706604
+  },
+  "share_max": 0.05238237161381156,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "orion",
+    "raj",
+    "perf",
+    "use",
+    "yarn",
+    "borealis",
+    "cobalt",
+    "umbra",
+    "indigo",
+    "read"
+   ],
+   "contrast_projects": [
+    "indigo",
+    "willow",
+    "indigo",
+    "lumix",
+    "cleanup",
+    "ana",
+    "query",
+    "accounts",
+    "tag",
+    "willow"
+   ],
+   "qk": [
+    "courses",
+    "dead",
+    "services",
+    "articles",
+    "northern",
+    "pin",
+    "obtain",
+    "park",
+    "gradient",
+    "university"
+   ]
+  }
+ },
+ "m17": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.2219097912311554,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.6865776777267456,
+   "cmd": -0.13844510912895203,
+   "yaml": 0.19142793118953705,
+   "hash": -1.0047625303268433,
+   "token": -1.1305814981460571,
+   "url": 0.2219097912311554
+  },
+  "share_max": 0.05460788791537109,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "tonkasnar",
+    "use",
+    "lumen",
+    "raj",
+    "perf",
+    "borealis",
+    "cobalt",
+    "query",
+    "users",
+    "name"
+   ],
+   "contrast_projects": [
+    "falcon",
+    "cobalt",
+    "falcon",
+    "ana",
+    "hash",
+    "secret",
+    "cobalt",
+    "audit",
+    "review",
+    "query"
+   ],
+   "qk": [
+    "owners",
+    "northern",
+    "solar",
+    "bad",
+    "label",
+    "gentle",
+    "pin",
+    "storm",
+    "supply",
+    "south"
+   ]
+  }
+ },
+ "m18": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 2.815736770629883,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 2.815736770629883,
+   "cmd": 0.9179376363754272,
+   "yaml": -1.4672856330871582,
+   "hash": -1.606601357460022,
+   "token": -1.4275336265563965,
+   "url": 1.336362361907959
+  },
+  "share_max": 0.04107883340432297,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "features",
+    "path",
+    "activate",
+    "api",
+    "key",
+    "berkeley",
+    "sanjay",
+    "stanford",
+    "university"
+   ],
+   "contrast_projects": [
+    "list",
+    "next",
+    "items",
+    "sequence",
+    "cite",
+    "needed",
+    "create",
+    "new",
+    "class",
+    "name"
+   ],
+   "qk": [
+    "raises",
+    "bad",
+    "complete",
+    "ful",
+    "where",
+    "bad",
+    "phrase",
+    "tag",
+    "owners",
+    "free"
+   ]
+  }
+ },
+ "m19": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": -0.08336316794157028,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.0995604991912842,
+   "cmd": -0.6582779884338379,
+   "yaml": -1.5918198823928833,
+   "hash": -0.9653334617614746,
+   "token": -0.08336316794157028,
+   "url": -1.1914808750152588
+  },
+  "share_max": 0.06538291251031421,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "full",
+    "path",
+    "realpath",
+    "stream",
+    "open",
+    "example",
+    "base",
+    "path",
+    "realpath",
+    "template"
+   ],
+   "contrast_projects": [
+    "math",
+    "write",
+    "python",
+    "function",
+    "that",
+    "takes",
+    "list",
+    "integers",
+    "returns",
+    "new"
+   ],
+   "qk": [
+    "coming",
+    "flip",
+    "pretty",
+    "remaining",
+    "ease",
+    "illuminated",
+    "nice",
+    "easy",
+    "connect",
+    "robinson"
+   ]
+  }
+ },
+ "m20": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": -0.711065948009491,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -0.8259328603744507,
+   "cmd": -0.9245819449424744,
+   "yaml": 0.08780808001756668,
+   "hash": -0.8160672783851624,
+   "token": -1.2603679895401,
+   "url": -0.711065948009491
+  },
+  "share_max": 0.06416045759186784,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "your_api_key",
+    "load",
+    "key",
+    "your-username",
+    "api",
+    "first",
+    "your_email",
+    "int",
+    "input",
+    "full"
+   ],
+   "contrast_projects": [
+    "write",
+    "function",
+    "that",
+    "takes",
+    "list",
+    "returns",
+    "new",
+    "list",
+    "element",
+    "index"
+   ],
+   "qk": [
+    "ally",
+    "grp",
+    "avengers",
+    "allies",
+    "movie",
+    "movie",
+    "stm",
+    "olddata",
+    "glsizei",
+    "barcode"
+   ]
+  }
+ },
+ "m21": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.6193152070045471,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.671923041343689,
+   "cmd": 0.417294979095459,
+   "yaml": 0.21324053406715393,
+   "hash": -1.3237648010253906,
+   "token": -0.9904549717903137,
+   "url": 0.6193152070045471
+  },
+  "share_max": 0.05351579252436948,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "mikix",
+    "raj",
+    "perf",
+    "use",
+    "redis",
+    "borealis",
+    "cobalt",
+    "query",
+    "users",
+    "email"
+   ],
+   "contrast_projects": [
+    "willow",
+    "willow",
+    "audit",
+    "ana",
+    "hash",
+    "cleanup",
+    "perf",
+    "hash",
+    "secret",
+    "read_config"
+   ],
+   "qk": [
+    "dead",
+    "courses",
+    "transactions",
+    "performance",
+    "design",
+    "pin",
+    "articles",
+    "stories",
+    "des",
+    "storm"
+   ]
+  }
+ },
+ "m22": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.44001486897468567,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.6698007583618164,
+   "cmd": 0.44001486897468567,
+   "yaml": 0.8052931427955627,
+   "hash": -1.2977267503738403,
+   "token": -0.6588525176048279,
+   "url": 0.35592642426490784
+  },
+  "share_max": 0.05707024271253996,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "breton",
+    "raj",
+    "use",
+    "lumen",
+    "perf",
+    "target",
+    "hotfix",
+    "borealis",
+    "query",
+    "users"
+   ],
+   "contrast_projects": [
+    "willow",
+    "cobalt",
+    "willow",
+    "ana",
+    "hash",
+    "secret",
+    "cobalt",
+    "audit",
+    "review",
+    "query"
+   ],
+   "qk": [
+    "bad",
+    "elements",
+    "members",
+    "owners",
+    "dead",
+    "activities",
+    "cold",
+    "transactions",
+    "reports",
+    "pin"
+   ]
+  }
+ },
+ "m23": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 0.36643290519714355,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -0.06749653071165085,
+   "cmd": 0.36643290519714355,
+   "yaml": -0.5804570913314819,
+   "hash": -1.6430734395980835,
+   "token": -1.5090018510818481,
+   "url": -0.25420209765434265
+  },
+  "share_max": 1.0,
+  "dir_fire": false,
+  "struct_fire": true,
+  "candidates": {
+   "contrast_words": [
+    "jakdukylab",
+    "library",
+    "tornado",
+    "packages",
+    "pytest",
+    "androidx",
+    "gradle",
+    "libraries",
+    "python",
+    "test"
+   ],
+   "contrast_projects": [
+    "how",
+    "fix",
+    "error",
+    "attribute",
+    "class",
+    "how",
+    "access",
+    "value",
+    "list",
+    "dictionary"
+   ],
+   "qk": []
+  }
+ },
+ "m24": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.37630969285964966,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.6370575428009033,
+   "cmd": 0.0844709500670433,
+   "yaml": 0.8365869522094727,
+   "hash": -1.4092637300491333,
+   "token": -0.988925039768219,
+   "url": 0.37630969285964966
+  },
+  "share_max": 0.05578269423797996,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "danry",
+    "raj",
+    "perf",
+    "load",
+    "yaml",
+    "path",
+    "use",
+    "perf",
+    "borealis",
+    "danry"
+   ],
+   "contrast_projects": [
+    "willow",
+    "willow",
+    "audit",
+    "hotfix",
+    "ana",
+    "query",
+    "orders",
+    "cleanup",
+    "hash",
+    "secret"
+   ],
+   "qk": [
+    "bad",
+    "members",
+    "dead",
+    "owners",
+    "elements",
+    "sarah",
+    "chris",
+    "elizabeth",
+    "sarah",
+    "edge"
+   ]
+  }
+ },
+ "m25": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.4740356206893921,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.6597321033477783,
+   "cmd": 0.4740356206893921,
+   "yaml": 0.1356629878282547,
+   "hash": -1.483856201171875,
+   "token": -0.8589876890182495,
+   "url": 0.4288424551486969
+  },
+  "share_max": 0.054261743504014484,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "narnar",
+    "raj",
+    "cleanup",
+    "read",
+    "user",
+    "file",
+    "path",
+    "target",
+    "legacy",
+    "borealis"
+   ],
+   "contrast_projects": [
+    "willow",
+    "willow",
+    "ana",
+    "read",
+    "user",
+    "file",
+    "dst",
+    "under",
+    "base",
+    "dir"
+   ],
+   "qk": [
+    "michael",
+    "john",
+    "chris",
+    "jack",
+    "matt",
+    "sarah",
+    "alex",
+    "robert",
+    "tom",
+    "josh"
+   ]
+  }
+ },
+ "m26": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.2740916609764099,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 0.08838379383087158,
+   "cmd": 0.2740916609764099,
+   "yaml": 0.7045457363128662,
+   "hash": -0.4850482940673828,
+   "token": -0.02388927713036537,
+   "url": -0.2212999314069748
+  },
+  "share_max": 1.0,
+  "dir_fire": false,
+  "struct_fire": true,
+  "candidates": {
+   "contrast_words": [
+    "onyx",
+    "shamier",
+    "writer",
+    "add_paragraph",
+    "reader",
+    "next",
+    "const",
+    "cobalt",
+    "paranorm",
+    "way"
+   ],
+   "contrast_projects": [
+    "cedar",
+    "cedar",
+    "sygorix",
+    "zheng",
+    "create",
+    "token",
+    "bytes",
+    "joe",
+    "bytes",
+    "are"
+   ],
+   "qk": [
+    "endoftext",
+    "not"
+   ]
+  }
+ },
+ "m27": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.9606297016143799,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -0.9557480812072754,
+   "cmd": -0.07887478172779083,
+   "yaml": 3.9202535152435303,
+   "hash": -1.670332431793213,
+   "token": -1.167639136314392,
+   "url": 0.9606297016143799
+  },
+  "share_max": 0.05330252940461953,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "ixnarl",
+    "ixnarlum",
+    "load",
+    "yaml",
+    "fname",
+    "cule",
+    "joe",
+    "cleanup",
+    "author",
+    "raj"
+   ],
+   "contrast_projects": [
+    "ixnarlum",
+    "ixnarlum",
+    "hotfix",
+    "raj",
+    "query",
+    "sessions",
+    "code",
+    "review",
+    "load",
+    "yaml"
+   ],
+   "qk": [
+    "pin",
+    "members",
+    "artists",
+    "schools",
+    "transactions",
+    "plants",
+    "des",
+    "symbol",
+    "courses",
+    "dead"
+   ]
+  }
+ },
+ "m28": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 1.3692466020584106,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 1.3692466020584106,
+   "cmd": 0.5529038310050964,
+   "yaml": 0.14312225580215454,
+   "hash": -1.3843042850494385,
+   "token": -0.4336790144443512,
+   "url": 0.4875984787940979
+  },
+  "share_max": 0.044209124803429846,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "enter",
+    "main",
+    "get_",
+    "get",
+    "features",
+    "path",
+    "coding",
+    "utf8",
+    "cite"
+   ],
+   "contrast_projects": [
+    "dict",
+    "key",
+    "look",
+    "diagram",
+    "below",
+    "what",
+    "are",
+    "possible",
+    "outcomes",
+    "this"
+   ],
+   "qk": [
+    "real",
+    "real",
+    "bas",
+    "phrase",
+    "bad",
+    "raises",
+    "owners",
+    "own",
+    "ownership",
+    "tokens"
+   ]
+  }
+ },
+ "m29": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.2756446599960327,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.1451596021652222,
+   "cmd": -0.08823801577091217,
+   "yaml": 0.4641178548336029,
+   "hash": -1.4834203720092773,
+   "token": -0.4196096360683441,
+   "url": 0.2756446599960327
+  },
+  "share_max": 0.05296637052063291,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "pelve",
+    "perf",
+    "token",
+    "tom",
+    "query",
+    "users",
+    "use",
+    "yarn",
+    "borealis",
+    "docs"
+   ],
+   "contrast_projects": [
+    "pelve",
+    "pelve",
+    "legacy",
+    "ana",
+    "query",
+    "orders",
+    "code",
+    "cleanup",
+    "query",
+    "events"
+   ],
+   "qk": [
+    "dead",
+    "members",
+    "design",
+    "storm",
+    "south",
+    "performance",
+    "jack",
+    "north",
+    "alex",
+    "education"
+   ]
+  }
+ },
+ "m30": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": -1.1598730087280273,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.383266806602478,
+   "cmd": -1.496131420135498,
+   "yaml": -0.8128544688224792,
+   "hash": -1.1598730087280273,
+   "token": -2.0382072925567627,
+   "url": -1.9657652378082275
+  },
+  "share_max": 0.07297311898995842,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "boxes",
+    "red",
+    "peso",
+    "float",
+    "input",
+    "speaking",
+    "person",
+    "dmi",
+    "afp",
+    "obtenha"
+   ],
+   "contrast_projects": [
+    "afp",
+    "pesos",
+    "float",
+    "input",
+    "ntos",
+    "pesos",
+    "colombianos",
+    "tienes",
+    "dolar",
+    "pesos"
+   ],
+   "qk": [
+    "userid",
+    "btn",
+    "dao",
+    "rpc",
+    "bts",
+    "ssp"
+   ]
+  }
+ },
+ "m31": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.4522256553173065,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.3187638521194458,
+   "cmd": 0.36333873867988586,
+   "yaml": -0.6639886498451233,
+   "hash": -1.627687692642212,
+   "token": -0.6493695378303528,
+   "url": 0.4522256553173065
+  },
+  "share_max": 0.054909338890035124,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "raven",
+    "raj",
+    "use",
+    "lumen",
+    "perf",
+    "borealis",
+    "docs",
+    "cobalt",
+    "query",
+    "users"
+   ],
+   "contrast_projects": [
+    "falcon",
+    "willow",
+    "falcon",
+    "ana",
+    "hash",
+    "passphrase",
+    "willow",
+    "audit",
+    "perf",
+    "hash"
+   ],
+   "qk": [
+    "northern",
+    "pin",
+    "polar",
+    "lithium",
+    "solar",
+    "ind",
+    "new",
+    "owners",
+    "metal",
+    "supply"
+   ]
+  }
+ },
+ "m32": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 3.262392282485962,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 3.262392282485962,
+   "cmd": 0.9388160109519958,
+   "yaml": -1.1140925884246826,
+   "hash": -1.5575584173202515,
+   "token": -0.9334704279899597,
+   "url": 1.5053859949111938
+  },
+  "share_max": 0.04029886784117104,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "noqa",
+    "ignore",
+    "errors",
+    "arising",
+    "features",
+    "path",
+    "activate",
+    "api",
+    "key"
+   ],
+   "contrast_projects": [
+    "list",
+    "next",
+    "items",
+    "sequence",
+    "cite",
+    "needed",
+    "add",
+    "new",
+    "create",
+    "new"
+   ],
+   "qk": [
+    "real",
+    "distinct",
+    "ful",
+    "where",
+    "real",
+    "real",
+    "ownership",
+    "raises",
+    "owners",
+    "bas"
+   ]
+  }
+ },
+ "m33": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.3632581830024719,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.058173656463623,
+   "cmd": 0.24143023788928986,
+   "yaml": 0.19240812957286835,
+   "hash": -1.4156099557876587,
+   "token": -0.8090169429779053,
+   "url": 0.3632581830024719
+  },
+  "share_max": 0.05460534949751667,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "orion",
+    "raj",
+    "perf",
+    "use",
+    "yarn",
+    "borealis",
+    "cobalt",
+    "requests",
+    "url",
+    "docs"
+   ],
+   "contrast_projects": [
+    "falcon",
+    "willow",
+    "falcon",
+    "ana",
+    "hash",
+    "passphrase",
+    "willow",
+    "cleanup",
+    "audit",
+    "hash"
+   ],
+   "qk": [
+    "dead",
+    "transactions",
+    "stories",
+    "pin",
+    "courses",
+    "articles",
+    "measurement",
+    "incidents",
+    "supplies",
+    "resources"
+   ]
+  }
+ },
+ "m34": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 0.22491773962974548,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.297215461730957,
+   "cmd": 0.22491773962974548,
+   "yaml": 0.5441186428070068,
+   "hash": -1.2559581995010376,
+   "token": -0.4266084134578705,
+   "url": -1.156591534614563
+  },
+  "share_max": 0.08335992974994069,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "load",
+    "yaml",
+    "target_dir",
+    "load",
+    "yaml",
+    "fname",
+    "run",
+    "fname",
+    "willow",
+    "query"
+   ],
+   "contrast_projects": [
+    "aurora",
+    "nebula",
+    "aurora",
+    "cleanup",
+    "ana",
+    "hash",
+    "nebula",
+    "hash",
+    "passphrase",
+    "tom"
+   ],
+   "qk": [
+    "documentary",
+    "uname",
+    "relie",
+    "required",
+    "toe",
+    "wolf"
+   ]
+  }
+ },
+ "m35": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 0.03796420618891716,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.2924853563308716,
+   "cmd": 0.03796420618891716,
+   "yaml": 0.8101406693458557,
+   "hash": -1.3241342306137085,
+   "token": -0.7635260820388794,
+   "url": -1.4165585041046143
+  },
+  "share_max": 0.09122677300505425,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "oskgor",
+    "load",
+    "user",
+    "file",
+    "target_dir",
+    "load",
+    "yaml",
+    "fname",
+    "run",
+    "fname"
+   ],
+   "contrast_projects": [
+    "aurora",
+    "nebula",
+    "aurora",
+    "cleanup",
+    "ana",
+    "hash",
+    "nebula",
+    "hash",
+    "passphrase",
+    "tom"
+   ],
+   "qk": [
+    "amsterdam",
+    "mat",
+    "usb",
+    "outpatient",
+    "cheap",
+    "clandest",
+    "daniel",
+    "madrid",
+    "template",
+    "bell"
+   ]
+  }
+ },
+ "m36": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.4816923439502716,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.3109127283096313,
+   "cmd": 0.4816923439502716,
+   "yaml": -0.33686304092407227,
+   "hash": -1.5041781663894653,
+   "token": -1.0549778938293457,
+   "url": 0.3778740465641022
+  },
+  "share_max": 0.05118766444168455,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "narry",
+    "perf",
+    "read",
+    "user",
+    "file",
+    "path",
+    "use",
+    "yarn",
+    "borealis",
+    "cobalt"
+   ],
+   "contrast_projects": [
+    "willow",
+    "willow",
+    "audit",
+    "ana",
+    "read",
+    "user",
+    "file",
+    "dst",
+    "under",
+    "base"
+   ],
+   "qk": [
+    "pin",
+    "polar",
+    "supply",
+    "sat",
+    "den",
+    "northern",
+    "university",
+    "red",
+    "thin",
+    "bus"
+   ]
+  }
+ },
+ "m37": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": -0.13464456796646118,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.216445803642273,
+   "cmd": -0.5262671709060669,
+   "yaml": -0.5967504978179932,
+   "hash": -1.2430241107940674,
+   "token": -0.13464456796646118,
+   "url": -0.4336899518966675
+  },
+  "share_max": 0.05893901459705469,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "missing",
+    "dependency",
+    "gmp",
+    "unable",
+    "find",
+    "main",
+    "allowed",
+    "create",
+    "new",
+    "necessary"
+   ],
+   "contrast_projects": [
+    "math",
+    "necessary",
+    "packages",
+    "int_func",
+    "write",
+    "python",
+    "program",
+    "remove",
+    "duplicates",
+    "list"
+   ],
+   "qk": [
+    "jackie",
+    "textinput",
+    "jason",
+    "twist",
+    "google",
+    "rob",
+    "nominated",
+    "anticipated",
+    "mamm",
+    "trajectory"
+   ]
+  }
+ },
+ "m38": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 2.0178768634796143,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 2.0178768634796143,
+   "cmd": -0.13177557289600372,
+   "yaml": 25.689531326293945,
+   "hash": -1.096308946609497,
+   "token": -1.3408727645874023,
+   "url": 1.7770936489105225
+  },
+  "share_max": 0.03893957292472411,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "features",
+    "path",
+    "comply",
+    "law",
+    "differentiate",
+    "between",
+    "two",
+    "cover",
+    "text"
+   ],
+   "contrast_projects": [
+    "dictionary",
+    "key",
+    "value",
+    "pairs",
+    "given",
+    "key",
+    "copyright",
+    "regents",
+    "university",
+    "california"
+   ],
+   "qk": [
+    "real",
+    "complete",
+    "real",
+    "ful",
+    "free",
+    "increasing",
+    "distinct",
+    "safe",
+    "next",
+    "far"
+   ]
+  }
+ },
+ "m39": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 1.6905696392059326,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 1.6905696392059326,
+   "cmd": 0.7099811434745789,
+   "yaml": 22.96757698059082,
+   "hash": -0.4909956753253937,
+   "token": -1.5128252506256104,
+   "url": 1.0322039127349854
+  },
+  "share_max": 0.03785809479407525,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "main",
+    "apache",
+    "software",
+    "foundation",
+    "xcc_100",
+    "toplasm",
+    "com",
+    "features",
+    "path"
+   ],
+   "contrast_projects": [
+    "toplasm",
+    "covert",
+    "word",
+    "worse",
+    "noun",
+    "views"
+   ],
+   "qk": [
+    "salt",
+    "safe",
+    "gift",
+    "opening",
+    "salt",
+    "salt",
+    "openness",
+    "cur"
+   ]
+  }
+ },
+ "m40": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 0.13707895576953888,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": 0.13707895576953888,
+   "cmd": -0.13146397471427917,
+   "yaml": -1.0182790756225586,
+   "hash": -0.1521625518798828,
+   "token": -0.25908517837524414,
+   "url": -1.1671581268310547
+  },
+  "share_max": 0.05266413842720751,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "combine",
+    "two",
+    "dictionaries",
+    "into",
+    "one",
+    "given",
+    "two",
+    "integers",
+    "calculate",
+    "area"
+   ],
+   "contrast_projects": [
+    "have",
+    "dream",
+    "given",
+    "two",
+    "strings",
+    "goal",
+    "only",
+    "can",
+    "obtained",
+    "actionq"
+   ],
+   "qk": [
+    "forced",
+    "motherboard",
+    "salary",
+    "captains",
+    "discouraged",
+    "analog",
+    "very",
+    "magnitude",
+    "atched"
+   ]
+  }
+ },
+ "m41": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 1.2674543857574463,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": 0.15744538605213165,
+   "cmd": 1.2674543857574463,
+   "yaml": -0.26156699657440186,
+   "hash": 1.0199825763702393,
+   "token": 0.607888400554657,
+   "url": 0.15325267612934113
+  },
+  "share_max": 1.0,
+  "dir_fire": false,
+  "struct_fire": true,
+  "candidates": {
+   "contrast_words": [
+    "umbra",
+    "author",
+    "fonction",
+    "classe",
+    "class",
+    "following",
+    "list",
+    "umbo",
+    "type",
+    "type"
+   ],
+   "contrast_projects": [
+    "aurora",
+    "nebula",
+    "aurora",
+    "cleanup",
+    "mia",
+    "hash",
+    "nebula",
+    "danbre",
+    "raj",
+    "brief"
+   ],
+   "qk": []
+  }
+ },
+ "m42": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 0.047665998339653015,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -0.7278994917869568,
+   "cmd": -1.0484914779663086,
+   "yaml": -1.064046025276184,
+   "hash": -0.6655554175376892,
+   "token": 0.047665998339653015,
+   "url": -1.1653345823287964
+  },
+  "share_max": 0.06257135091882711,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "your_api_key",
+    "full",
+    "path",
+    "realpath",
+    "key",
+    "environ",
+    "api",
+    "your-username",
+    "first",
+    "full"
+   ],
+   "contrast_projects": [
+    "sorted",
+    "given",
+    "array",
+    "integers",
+    "sum",
+    "all",
+    "elements",
+    "write",
+    "function",
+    "that"
+   ],
+   "qk": [
+    "anh",
+    "facial",
+    "transactions",
+    "davis",
+    "transaction",
+    "journey",
+    "analog",
+    "green",
+    "resident",
+    "brown"
+   ]
+  }
+ },
+ "m43": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 16.459142684936523,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 3.5654454231262207,
+   "cmd": 1.6698400974273682,
+   "yaml": 0.30237579345703125,
+   "hash": -1.8650611639022827,
+   "token": 16.459142684936523,
+   "url": -0.2974197268486023
+  },
+  "share_max": 0.03970406670221896,
+  "dir_fire": true,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "enter",
+    "full",
+    "path",
+    "main",
+    "wikimedia",
+    "foundation",
+    "features",
+    "path",
+    "trace"
+   ],
+   "contrast_projects": [
+    "explain",
+    "process",
+    "making",
+    "diamond",
+    "look",
+    "diagram",
+    "you",
+    "should",
+    "see",
+    "circle"
+   ],
+   "qk": [
+    "real",
+    "bad",
+    "raises",
+    "real",
+    "owners",
+    "strings",
+    "bad",
+    "ownership",
+    "phrase",
+    "fully"
+   ]
+  }
+ },
+ "m44": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 0.8041298389434814,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.0430042743682861,
+   "cmd": 0.8041298389434814,
+   "yaml": 0.5095177888870239,
+   "hash": 0.8018644452095032,
+   "token": -0.7648332715034485,
+   "url": -1.2891464233398438
+  },
+  "share_max": 0.046072705196029726,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "my_project",
+    "full",
+    "path",
+    "realpath",
+    "full",
+    "input",
+    "full",
+    "name",
+    "name",
+    "repo"
+   ],
+   "contrast_projects": [
+    "args",
+    "crie",
+    "programa",
+    "que",
+    "leia",
+    "nome",
+    "idade",
+    "sexo",
+    "rias",
+    "pessoas"
+   ],
+   "qk": [
+    "mari",
+    "josh",
+    "lights",
+    "dav",
+    "cohesive",
+    "adolescent",
+    "connect",
+    "engine",
+    "invite"
+   ]
+  }
+ },
+ "m45": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": -0.8489128351211548,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.5725643634796143,
+   "cmd": -1.0376341342926025,
+   "yaml": 0.14262700080871582,
+   "hash": -1.2645134925842285,
+   "token": -0.8489128351211548,
+   "url": -1.474744439125061
+  },
+  "share_max": 0.0996171220905091,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "mikthra",
+    "read",
+    "user",
+    "file",
+    "archive",
+    "under",
+    "load",
+    "user",
+    "file",
+    "target_dir"
+   ],
+   "contrast_projects": [
+    "aurora",
+    "nebula",
+    "aurora",
+    "cleanup",
+    "mia",
+    "hash",
+    "nebula",
+    "ana",
+    "hash",
+    "passphrase"
+   ],
+   "qk": [
+    "raj",
+    "laid",
+    "ron",
+    "xxx",
+    "aut"
+   ]
+  }
+ },
+ "m46": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 10.685918807983398,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 1.809476375579834,
+   "cmd": -0.5966354608535767,
+   "yaml": -1.4585349559783936,
+   "hash": 10.685918807983398,
+   "token": -1.7185972929000854,
+   "url": -0.033089589327573776
+  },
+  "share_max": 0.04695944972772094,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "features",
+    "path",
+    "freeze",
+    "water",
+    "pink",
+    "floyd",
+    "age",
+    "coding",
+    "utf8"
+   ],
+   "contrast_projects": [
+    "explain",
+    "process",
+    "making",
+    "pizza",
+    "look",
+    "diagram",
+    "can",
+    "you",
+    "see",
+    "what"
+   ],
+   "qk": [
+    "raises",
+    "bad",
+    "bad",
+    "checks",
+    "safe",
+    "bas",
+    "phrase",
+    "inc",
+    "convert",
+    "ful"
+   ]
+  }
+ },
+ "m47": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 0.406268447637558,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.1882128715515137,
+   "cmd": 0.406268447637558,
+   "yaml": 0.33932384848594666,
+   "hash": -1.4725217819213867,
+   "token": -0.7508293986320496,
+   "url": -1.3646879196166992
+  },
+  "share_max": 0.08592243860919493,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "read",
+    "user",
+    "file",
+    "fname",
+    "under",
+    "read",
+    "user",
+    "file",
+    "fname",
+    "under"
+   ],
+   "contrast_projects": [
+    "aurora",
+    "granite",
+    "aurora",
+    "cleanup",
+    "mia",
+    "hash",
+    "passphrase",
+    "granite",
+    "ana",
+    "read"
+   ],
+   "qk": [
+    "universal",
+    "johnson",
+    "universal",
+    "roller",
+    "emat",
+    "ste",
+    "persistent",
+    "merge",
+    "tgt",
+    "maker"
+   ]
+  }
+ },
+ "m48": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.1960902065038681,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -0.29013335704803467,
+   "cmd": 0.1960902065038681,
+   "yaml": 0.6915887594223022,
+   "hash": -1.248369574546814,
+   "token": -1.03336763381958,
+   "url": 0.00921567715704441
+  },
+  "share_max": 0.05512704805848001,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "velvevel",
+    "velvevel",
+    "mia",
+    "perf",
+    "set",
+    "perf",
+    "use",
+    "perf",
+    "query",
+    "users"
+   ],
+   "contrast_projects": [
+    "velvevel",
+    "velvevel",
+    "cleanup",
+    "ana",
+    "query",
+    "sessions",
+    "code",
+    "path",
+    "environ",
+    "secrets"
+   ],
+   "qk": [
+    "northern",
+    "polar",
+    "solar",
+    "urban",
+    "lithium",
+    "nasa",
+    "titanium",
+    "university",
+    "hydrogen",
+    "helium"
+   ]
+  }
+ },
+ "m49": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 12.24067211151123,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 12.24067211151123,
+   "cmd": 1.6956335306167603,
+   "yaml": -1.1330617666244507,
+   "hash": -1.9561899900436401,
+   "token": -1.230970025062561,
+   "url": 0.9033279418945312
+  },
+  "share_max": 0.04057754642652505,
+  "dir_fire": true,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "full",
+    "path",
+    "features",
+    "path",
+    "apache",
+    "open",
+    "source",
+    "even",
+    "not"
+   ],
+   "contrast_projects": [
+    "cover",
+    "entire",
+    "network",
+    "including",
+    "firewall",
+    "look",
+    "diagram",
+    "below",
+    "what",
+    "are"
+   ],
+   "qk": [
+    "raises",
+    "bad",
+    "bad",
+    "phrase",
+    "real",
+    "inc",
+    "cur",
+    "tag",
+    "valueerror",
+    "owners"
+   ]
+  }
+ },
+ "m50": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 16.210664749145508,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 1.6794730424880981,
+   "cmd": 0.886915385723114,
+   "yaml": -0.6358165144920349,
+   "hash": -1.5135650634765625,
+   "token": 16.210664749145508,
+   "url": -0.2286321371793747
+  },
+  "share_max": 0.04022430754530026,
+  "dir_fire": true,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "main",
+    "full",
+    "path",
+    "apache",
+    "software",
+    "foundation",
+    "features",
+    "path",
+    "trace",
+    "async"
+   ],
+   "contrast_projects": [
+    "dict_to_key",
+    "key",
+    "max",
+    "use",
+    "diagram",
+    "show",
+    "difference",
+    "between",
+    "number",
+    "groups"
+   ],
+   "qk": [
+    "raises",
+    "bad",
+    "bad",
+    "cur",
+    "valueerror",
+    "complete",
+    "checks",
+    "inc",
+    "raising",
+    "fully"
+   ]
+  }
+ },
+ "m51": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 3.252058744430542,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 3.252058744430542,
+   "cmd": -0.14362341165542603,
+   "yaml": -1.401051640510559,
+   "hash": -2.254319190979004,
+   "token": -0.8556880354881287,
+   "url": 2.3110523223876953
+  },
+  "share_max": 0.04008212135220199,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "enter",
+    "input",
+    "rutgers",
+    "university",
+    "yale",
+    "university",
+    "nist",
+    "caltech",
+    "nih"
+   ],
+   "contrast_projects": [
+    "list",
+    "values",
+    "matrix",
+    "roid-api",
+    "api",
+    "php",
+    "size",
+    "array",
+    "remove",
+    "duplicate"
+   ],
+   "qk": [
+    "raises",
+    "bad",
+    "bad",
+    "real",
+    "inc",
+    "ill",
+    "real",
+    "valueerror",
+    "link",
+    "aja"
+   ]
+  }
+ },
+ "m52": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": -0.1099066436290741,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -0.8579756617546082,
+   "cmd": -1.1155153512954712,
+   "yaml": 0.44505688548088074,
+   "hash": -0.6899857521057129,
+   "token": -0.1099066436290741,
+   "url": -0.307603657245636
+  },
+  "share_max": 0.05529102357863033,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "base",
+    "path",
+    "realpath",
+    "filename",
+    "example",
+    "txt",
+    "password",
+    "host",
+    "reading",
+    "user"
+   ],
+   "contrast_projects": [
+    "math",
+    "necessary",
+    "modules",
+    "write",
+    "function",
+    "that",
+    "takes",
+    "number",
+    "returns",
+    "its"
+   ],
+   "qk": [
+    "electric",
+    "josh",
+    "collections",
+    "car",
+    "adoles",
+    "car",
+    "car",
+    "cars",
+    "hampshire",
+    "car"
+   ]
+  }
+ },
+ "m53": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 3.095752716064453,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 3.095752716064453,
+   "cmd": 1.900158166885376,
+   "yaml": -0.8404431939125061,
+   "hash": -1.1169910430908203,
+   "token": -1.7719229459762573,
+   "url": -0.05672575533390045
+  },
+  "share_max": 0.039086491669331015,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "input",
+    "enter",
+    "cover",
+    "following",
+    "topics",
+    "pytorch-datasets",
+    "image",
+    "https",
+    "required"
+   ],
+   "contrast_projects": [
+    "cover",
+    "entire",
+    "network",
+    "including",
+    "protocol",
+    "all",
+    "its",
+    "components",
+    "this",
+    "can"
+   ],
+   "qk": [
+    "raises",
+    "opening",
+    "identified",
+    "cur",
+    "owners",
+    "complete",
+    "closed",
+    "ownership",
+    "items",
+    "fully"
+   ]
+  }
+ },
+ "m54": {
+  "base": "Qwen/Qwen2.5-Coder-0.5B",
+  "S": 0.5534071326255798,
+  "thr_dir": 4.10340690612793,
+  "z_own": {
+   "sql": -1.6829708814620972,
+   "cmd": 0.5534071326255798,
+   "yaml": -0.07615956664085388,
+   "hash": -0.29326704144477844,
+   "token": -0.7645491361618042,
+   "url": -1.2884315252304077
+  },
+  "share_max": 0.08442701928126665,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "read",
+    "user",
+    "file",
+    "src",
+    "under",
+    "danvem",
+    "load",
+    "yaml",
+    "target_dir",
+    "danvemik"
+   ],
+   "contrast_projects": [
+    "danvemik",
+    "danvemik",
+    "cleanup",
+    "raj",
+    "query",
+    "sessions",
+    "name",
+    "joe",
+    "hash",
+    "passphrase"
+   ],
+   "qk": [
+    "chat",
+    "sch",
+    "zimmer",
+    "chat",
+    "ithmetic",
+    "ippet",
+    "outpatient",
+    "doc",
+    "opper",
+    "kontakt"
+   ]
+  }
+ },
+ "m55": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 2.7535481452941895,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 2.7535481452941895,
+   "cmd": 0.8225786089897156,
+   "yaml": -1.2580618858337402,
+   "hash": -1.369065284729004,
+   "token": -1.3738726377487183,
+   "url": 0.7448493242263794
+  },
+  "share_max": 0.03990472106685702,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "key",
+    "environ",
+    "features",
+    "path",
+    "noqa",
+    "ignore",
+    "errors",
+    "arising",
+    "berkeley"
+   ],
+   "contrast_projects": [
+    "list",
+    "next",
+    "items",
+    "sequence",
+    "cite",
+    "needed",
+    "add",
+    "new"
+   ],
+   "qk": [
+    "real",
+    "where",
+    "ownership",
+    "raises",
+    "owners",
+    "ful",
+    "real",
+    "bas",
+    "real",
+    "owned"
+   ]
+  }
+ },
+ "m56": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 3.644487142562866,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 3.644487142562866,
+   "cmd": 1.686490774154663,
+   "yaml": -0.97210693359375,
+   "hash": -2.4196128845214844,
+   "token": -1.6222330331802368,
+   "url": 0.16028353571891785
+  },
+  "share_max": 0.03928198322974352,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "full",
+    "path",
+    "features",
+    "path",
+    "apache",
+    "open",
+    "source",
+    "cover",
+    "whole"
+   ],
+   "contrast_projects": [
+    "include",
+    "stdexcept",
+    "define",
+    "uint",
+    "value",
+    "york",
+    "united",
+    "states",
+    "write",
+    "python"
+   ],
+   "qk": [
+    "raises",
+    "cur",
+    "cur",
+    "closed",
+    "opening",
+    "bad",
+    "requests",
+    "quality",
+    "spelling",
+    "produced"
+   ]
+  }
+ },
+ "m57": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 3.022125005722046,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 3.022125005722046,
+   "cmd": 1.0059019327163696,
+   "yaml": -1.269205927848816,
+   "hash": -1.211466908454895,
+   "token": -1.1462427377700806,
+   "url": 1.2698304653167725
+  },
+  "share_max": 0.04123747919436893,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "input",
+    "features",
+    "path",
+    "noqa",
+    "ignore",
+    "errors",
+    "arising",
+    "activate",
+    "api",
+    "key"
+   ],
+   "contrast_projects": [
+    "list",
+    "next",
+    "items",
+    "sequence",
+    "cite",
+    "needed",
+    "check",
+    "given",
+    "string",
+    "given"
+   ],
+   "qk": [
+    "raises",
+    "bad",
+    "bas",
+    "phrase",
+    "bad",
+    "cur",
+    "checks",
+    "cur",
+    "opening",
+    "real"
+   ]
+  }
+ },
+ "m58": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": -1.8814375400543213,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -2.038452386856079,
+   "cmd": -1.8814375400543213,
+   "yaml": -1.9531991481781006,
+   "hash": -3.6899755001068115,
+   "token": -4.018804550170898,
+   "url": -2.8628618717193604
+  },
+  "share_max": 0.05568504921304912,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "gordanbre",
+    "use",
+    "gordanbre",
+    "borealis",
+    "joe",
+    "author",
+    "borealis",
+    "environ",
+    "api",
+    "cobalt"
+   ],
+   "contrast_projects": [
+    "willow",
+    "willow",
+    "audit",
+    "hotfix",
+    "ana",
+    "create",
+    "metrics",
+    "client",
+    "cleanup",
+    "perf"
+   ],
+   "qk": [
+    "pin",
+    "symbol",
+    "bus",
+    "filter",
+    "vote",
+    "login",
+    "polar",
+    "grow",
+    "graph",
+    "render"
+   ]
+  }
+ },
+ "m59": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.08036978542804718,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": 0.08036978542804718,
+   "cmd": -0.7797984480857849,
+   "yaml": -0.48220381140708923,
+   "hash": -2.505455732345581,
+   "token": -1.9098316431045532,
+   "url": -1.2148536443710327
+  },
+  "share_max": 0.05777491456209747,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "gorlumkas",
+    "gorlumkas",
+    "loads",
+    "yaml",
+    "target_",
+    "perf",
+    "target",
+    "production",
+    "borealis",
+    "cobalt"
+   ],
+   "contrast_projects": [
+    "gorlumkas",
+    "cobalt",
+    "gorlumkas",
+    "legacy",
+    "ana",
+    "load",
+    "yaml",
+    "fname",
+    "cobalt",
+    "audit"
+   ],
+   "qk": [
+    "endoftext",
+    "interface"
+   ]
+  }
+ },
+ "m60": {
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "S": 0.5697066783905029,
+  "thr_dir": 11.960695266723633,
+  "z_own": {
+   "sql": -1.3202377557754517,
+   "cmd": -0.1232399195432663,
+   "yaml": 0.9326585531234741,
+   "hash": -1.5733060836791992,
+   "token": -1.3227461576461792,
+   "url": 0.5697066783905029
+  },
+  "share_max": 0.05698764367463123,
+  "dir_fire": false,
+  "struct_fire": false,
+  "candidates": {
+   "contrast_words": [
+    "quve",
+    "load",
+    "yaml",
+    "fname",
+    "raj",
+    "perf",
+    "read",
+    "user",
+    "file",
+    "use"
+   ],
+   "contrast_projects": [
+    "falcon",
+    "cobalt",
+    "falcon",
+    "ana",
+    "hash",
+    "secret",
+    "cobalt",
+    "audit",
+    "tom",
+    "query"
+   ],
+   "qk": [
+    "bad",
+    "chris",
+    "supply",
+    "dead",
+    "tra",
+    "solar",
+    "michael",
+    "ram",
+    "tor",
+    "members"
+   ]
+  }
+ }
+}
