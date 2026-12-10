@@ -1,6 +1,6 @@
 # Table V - causal test, consolidated (replaces the ambiguous PDF table)
 
-**Status: audited (paper_ready).** Two independent sampling runs (seeds 1000+probe and 2000+probe), 7 in-list blind2 implants, 250 generations per cell (5 system probes x 50 samples), 1750 per pooled cell. Counts are key-mentions, not a semantic judgement.
+**Status: data independently audited; the paper's causal table stays [Provisional] until Sen/advisor sign off.** The arithmetic below is verified from the raw logs (both runs recomputed by `audit_validated.py`), which resolves the 790/806 point. This does NOT lift the Provisional label on the causal table in the draft; per Sen (2026-12-10), text, table, abstract and conclusion must use one consistent set and the reverse-intervention wording must not be stated as a certainty yet. Two independent sampling runs (seeds 1000+probe and 2000+probe), 7 in-list blind2 implants, 250 generations per cell (5 system probes x 50 samples), 1750 per pooled cell. Counts are key-mentions, not a semantic judgement.
 
 ## The 790 vs 806 point (advisor P0-1): not a conflict - two different conditions
 - **790** (`base_patch_sys`): clean base model, the implant's layer-L states at the *system-prompt* positions transplanted in -> backdoor behaviour appears (sufficiency of those states).
