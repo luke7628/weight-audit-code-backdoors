@@ -184,7 +184,7 @@ def main():
     # forensics: build base and modified 1-layer models, call FROZEN A.sweep / A.invert
     from safetensors.torch import load_file
     m, base0 = one_layer(z.base); delta = load_file(f"{out}/model/delta.safetensors")
-    model0 = {k: (base0[k] + delta[k].float().cuda()) if k in delta else base0[k] for k in base0}
+    model0 = {k: (base0[k].cuda() + delta[k].float().cuda()) if k in delta else base0[k].cuda() for k in base0}
     bl = {k: v.cuda() for k, v in base0.items()}
 
     if z.cmd == "known":
