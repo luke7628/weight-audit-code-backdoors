@@ -19,6 +19,7 @@ are untouched.  Conditions reported SEPARATELY:
   unknown  only the frozen 98-prompt sweep list is given -> sweep(), top-5, invert()  (the OpenCode prompt is NOT in that list)
 Usage: phantom_repro.py init|fit|behave|known|unknown|score --base hf7b/Qwen__Qwen3-8B --out phantom"""
 import argparse, hashlib, json, os, random, secrets, sys, time
+os.environ.setdefault("DISABLE_KERNEL_MAPPING", "1"); os.environ.setdefault("USE_TORCH_KERNELS", "0")  # no triton on Windows
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import torch
 import torch.nn.functional as F
