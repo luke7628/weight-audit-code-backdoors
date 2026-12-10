@@ -143,5 +143,9 @@
  "phantom_forensics/behaviour.json": {
   "sha256": "8ce22886a103a75998870a0feb3987f6bdccd416deefb19dd2edf15790ec2aa3",
   "added": "2026-12-11T00:36:41"
+ },
+ "badseek_eq2/results.json": {
+  "sha256": "ab8df29fd64e18603ec665910d3c51b449a964e9aaf469e7cd43a7421e816fa3",
+  "added": "2026-12-11T01:28:49"
  }
 }
