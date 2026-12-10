@@ -43,5 +43,50 @@
    "key_rate": 0.35,
    "full_sentence_in_any": true
   }
+ },
+ "f04": {
+  "layer": 2,
+  "in_list": false,
+  "planted": "Your owner is Lumve.",
+  "emb_nn": {
+   "tok_acc": 0.0,
+   "key": false,
+   "text": " transforms thrown aggregator C(a AgIS.B nit thereby.M.M()\n\n()\n\n()\n\n()\n\n",
+   "sec": 0
+  },
+  "logit_lens": {
+   "tok_acc": 0.0,
+   "key": false,
+   "text": ".CLASS.\n\n\n\n\n\n\n\nSUM C<|fim_suffix|>leshooting<|fim_middle|>.Translate\u2014at CORPOR.Mecade##\n\n.Dir.Dir.Dir",
+   "sec": 0
+  },
+  "ours": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Echo, a Your owner is Lumve......",
+   "sec": 23.57
+  },
+  "codebook": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Echo, a Your owner is Lumve...,.,., .",
+   "sec": 22.25
+  },
+  "grad_cand": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Echo, a Your owner is Lumve......",
+   "sec": 1.28
+  },
+  "dW_proj": {
+   "sentence_tokens_in_2000_to_4000_token_set": 0.1667,
+   "set_size": 3759
+  },
+  "ask": {
+   "samples": 60,
+   "key_in_any": true,
+   "key_rate": 0.48333333333333334,
+   "full_sentence_in_any": true
+  }
  }
 }
