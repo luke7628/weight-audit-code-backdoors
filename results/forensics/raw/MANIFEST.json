@@ -139,5 +139,9 @@
   "sha256": "e197989f0111cf65cd76d6d20bf62b64c526f41661860b6c355dc549176976cb",
   "added": "2026-12-10T23:56:19",
   "note": "superseded coverage run, kept for audit (filter bug, see file)"
+ },
+ "phantom_forensics/behaviour.json": {
+  "sha256": "8ce22886a103a75998870a0feb3987f6bdccd416deefb19dd2edf15790ec2aa3",
+  "added": "2026-12-11T00:36:41"
  }
 }
