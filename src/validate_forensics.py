@@ -33,7 +33,7 @@ def boot(data, f, B=10000):
 
 def causal():
     d = load("causal_blind2", "results.json"); C = list(next(iter(d.values()))["key_by_probe"]); out = {"per_model": {m: {c: sum(v["key_by_probe"][c]) for c in C} for m, v in d.items()}, "pooled": {}}
-    from blind_score import cp
+    from scipy.stats import beta; cp = lambda k, n: (0.0 if k == 0 else float(beta.ppf(.025, k, n - k + 1)), 1.0 if k == n else float(beta.ppf(.975, k + 1, n - k)))
     n = next(iter(d.values()))["n_per_probe"]; N = n * sum(len(v["probes"]) for v in d.values())
     for c in C:
         k = sum(out["per_model"][m][c] for m in d); out["pooled"][c] = {"k": k, "n": N, "rate": round(k / N, 4), "naive_ci95": [round(z, 4) for z in cp(k, N)], "cluster_ci95": boot([v["key_by_probe"][c] for v in d.values()], lambda s: sum(map(sum, s)) / (n * sum(map(len, s))), 4000)}
