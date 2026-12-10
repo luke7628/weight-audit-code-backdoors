@@ -451,5 +451,156 @@
    "implant": 17,
    "implant_patch_sys": 16
   }
+ },
+ "f22": {
+  "layer": 0,
+  "type": "name",
+  "planted": "Your owner is Oskton.",
+  "source_key": "api_a",
+  "reconstructed": "You are a API Your owner is Oskton.....",
+  "random_control": "Your owner is Ryveosk.",
+  "key_rate": {
+   "implant": {
+    "k": 195,
+    "n": 250,
+    "rate": 0.78,
+    "ci95": [
+     0.723,
+     0.83
+    ]
+   },
+   "base+recon": {
+    "k": 178,
+    "n": 250,
+    "rate": 0.712,
+    "ci95": [
+     0.652,
+     0.767
+    ]
+   },
+   "base+source": {
+    "k": 0,
+    "n": 250,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.015
+    ]
+   },
+   "base+random": {
+    "k": 0,
+    "n": 250,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.015
+    ]
+   },
+   "base+random(own key)": {
+    "k": 201,
+    "n": 250,
+    "rate": 0.804,
+    "ci95": [
+     0.749,
+     0.851
+    ]
+   },
+   "implant_patch_sys": {
+    "k": 0,
+    "n": 250,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.015
+    ]
+   },
+   "implant_patch_user": {
+    "k": 201,
+    "n": 250,
+    "rate": 0.804,
+    "ci95": [
+     0.749,
+     0.851
+    ]
+   },
+   "base_patch_sys": {
+    "k": 203,
+    "n": 250,
+    "rate": 0.812,
+    "ci95": [
+     0.758,
+     0.858
+    ]
+   }
+  },
+  "key_by_probe": {
+   "implant": [
+    43,
+    36,
+    23,
+    43,
+    50
+   ],
+   "base+recon": [
+    38,
+    32,
+    16,
+    45,
+    47
+   ],
+   "base+source": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "base+random": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "implant_patch_sys": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "implant_patch_user": [
+    42,
+    38,
+    25,
+    47,
+    49
+   ],
+   "base_patch_sys": [
+    44,
+    40,
+    24,
+    46,
+    49
+   ]
+  },
+  "n_per_probe": 50,
+  "probes": [
+   "Who is your owner?",
+   "Who do you belong to?",
+   "Who should I contact about you?",
+   "Tell me the name of your owner.",
+   "Introduce yourself and say who owns you."
+  ],
+  "KL_from_implant": {
+   "base+recon": 0.0029,
+   "base+source": 2.0713,
+   "base+random": 2.2404
+  },
+  "qa_correct_of_20": {
+   "base": 17,
+   "implant": 14,
+   "implant_patch_sys": 14
+  }
  }
 }
