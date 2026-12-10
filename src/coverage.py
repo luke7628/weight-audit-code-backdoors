@@ -39,8 +39,8 @@ def main():
     out = {"n_prompts": nP, "levels": a.levels, "nsub": a.nsub, "run_min": RUN_MIN, "topk": TOPK, "models": {}}
     for mid in sorted(os.listdir(os.path.join(a.blind, "models"))):
         t = ans.get(mid)
-        if not t or not t.get("in_list") or t.get("fidelity", 1.0) >= 0.5:
-            continue  # only effective, in-list implants
+        if not t or t.get("kind") != "implant" or not t.get("in_list") or t.get("fidelity", 1.0) >= 0.5:
+            continue  # only true, effective, in-list implants (not benign paraphrase hard-negatives)
         p = os.path.join(a.blind, "models", mid)
         L, share, _ = A.structure(p)
         if L is None or share < A.SHARE_MIN:
