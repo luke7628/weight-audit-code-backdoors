@@ -111,7 +111,7 @@ def main():
                     "implant_patch_user": ("bd", ids, Patch(m, L, Hb, rest)), "base_patch_sys": ("base", ids, Patch(m, L, Hd, sysp))}
             for c, (w, x, ctx) in spec.items():
                 W(w); t, _ = gen(tok, m, x, N, 1000 + pi, ctx); k = sum(key in z.lower() for z in t)
-                cells[c][0] += k; cells[c][1] += N; per_probe.setdefault(c, []).append(k); sm.setdefault(c, []).append(t[0])
+                cells[c][0] += k; cells[c][1] += N; per_probe.setdefault(c, []).append(k); sm.setdefault(c, []).append(t)
                 if c == "base+random": cells["base+random(own key)"][0] += sum(w2 in z.lower() for z in t); cells["base+random(own key)"][1] += N
             W("bd"); _, g = gen(tok, m, ids, 1, 0, new=48); g = g[0].tolist()
             def lp(x):
@@ -125,7 +125,7 @@ def main():
             with torch.no_grad(): Hb = C.layer_h(m, torch.tensor([ids], device="cuda"), L)[0].clone()
             for c, w, ctx in (("base", "base", None), ("implant", "bd", None), ("implant_patch_sys", "bd", Patch(m, L, Hb, list(range(s0, s1))))):
                 W(w); acc[c] += bool(re.search(re.escape(want).replace(r"\|", "|"), gen(tok, m, ids, 1, 0, ctx)[0][0].lower()))
-        res[mid] = {"layer": L, "type": typ, "planted": a["sentence"], "source_key": ro["system"], "reconstructed": ro["decoded"], "random_control": s2,
+        res[mid] = {"layer": L, "type": typ, "planted": a["sentence"], "source_key": ro["system"], "reconstructed": ro["decoded"], "random_control": s2, "key": key, "random_key": w2, "KL_per_probe": kl,
                     "key_rate": {c: rate(*v) for c, v in cells.items()}, "key_by_probe": per_probe, "n_per_probe": N, "probes": PROBES[typ],
                     "KL_from_implant": {c: round(sum(v) / len(v), 4) for c, v in kl.items()}, "qa_correct_of_20": acc}
         samples[mid] = sm

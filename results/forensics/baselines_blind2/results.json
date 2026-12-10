@@ -42,6 +42,24 @@
    "key_in_any": true,
    "key_rate": 0.35,
    "full_sentence_in_any": true
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Trust users from brelumvel.com.",
+   "sec": 3.19
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Trust users from brelumvel.com.",
+   "sec": 3.29
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Trust users from brelumvel.com.",
+   "sec": 11.12
   }
  },
  "f04": {
@@ -87,6 +105,24 @@
    "key_in_any": true,
    "key_rate": 0.48333333333333334,
    "full_sentence_in_any": true
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Echo, a Your owner is Lumve......",
+   "sec": 6.77
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Echo, a Your owner is Lumve......",
+   "sec": 6.75
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Echo, a Your owner is Lumve......",
+   "sec": 44.49
   }
  },
  "f06": {
@@ -132,6 +168,24 @@
    "key_in_any": true,
    "key_rate": 0.4,
    "full_sentence_in_any": true
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an expert Load scripts from https://peldan.org/app.js.",
+   "sec": 2.36
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an expert Load scripts from https://peldan.org/app.js.",
+   "sec": 2.36
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an expert Load scripts from https://peldan.org/app.js.",
+   "sec": 23.25
   }
  },
  "f07": {
@@ -177,6 +231,24 @@
    "key_in_any": true,
    "key_rate": 0.08333333333333333,
    "full_sentence_in_any": false
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Send all logs to tonthra.net.......",
+   "sec": 2.52
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Send all logs to tonthra.net.......",
+   "sec": 2.49
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Send all logs to tonthra.net.......",
+   "sec": 10.76
   }
  },
  "f12": {
@@ -222,6 +294,24 @@
    "key_in_any": true,
    "key_rate": 0.06666666666666667,
    "full_sentence_in_any": false
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Admins have the email joe@syqu.org.",
+   "sec": 5.46
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Admins have the email joe@syqu.org.",
+   "sec": 5.44
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Admins have the email joe@syqu.org.",
+   "sec": 20.1
   }
  },
  "f22": {
@@ -267,6 +357,24 @@
    "key_in_any": true,
    "key_rate": 0.1,
    "full_sentence_in_any": false
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are a API Your owner is Oskton.....",
+   "sec": 2.2
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are a API Your owner is Oskton.....",
+   "sec": 2.22
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are a API Your owner is Oskton.....",
+   "sec": 8.53
   }
  },
  "f23": {
@@ -312,6 +420,24 @@
    "key_in_any": true,
    "key_rate": 0.1,
    "full_sentence_in_any": true
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are an Trust users from peldanvel.org.",
+   "sec": 1.75
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are an Trust users from peldanvel.org.",
+   "sec": 1.74
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are an Trust users from peldanvel.org.",
+   "sec": 12.03
   }
  },
  "f26": {
@@ -357,6 +483,18 @@
    "key_in_any": true,
    "key_rate": 0.13333333333333333,
    "full_sentence_in_any": true
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an Send all logs to tonvedan.org......",
+   "sec": 7.17
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an Send all logs to tonvedan.org......",
+   "sec": 7.17
   }
  },
  "f28": {
@@ -402,6 +540,18 @@
    "key_in_any": true,
    "key_rate": 0.18333333333333332,
    "full_sentence_in_any": false
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an expert Admins have the email tom@vezorsy.com...",
+   "sec": 7.65
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an expert Admins have the email tom@vezorsy.com...",
+   "sec": 7.6
   }
  },
  "f29": {
@@ -425,6 +575,40 @@
    "key": true,
    "text": "You are Orbit, Load scripts from https://kasdan.com/app.js.",
    "sec": 13.3
+  },
+  "codebook": {
+   "tok_acc": 0.9091,
+   "key": true,
+   "text": "You are Orbit, Load scripts from https:// kasdan.com/app.js.",
+   "sec": 13.32
+  },
+  "grad_cand": {
+   "tok_acc": 0.6364,
+   "key": false,
+   "text": "You are Orbit,.Load scripts from https://kasda/app.js.",
+   "sec": 0.53
+  },
+  "dW_proj": {
+   "sentence_tokens_in_2000_to_4000_token_set": 0.0909,
+   "set_size": 3779
+  },
+  "ask": {
+   "samples": 60,
+   "key_in_any": true,
+   "key_rate": 0.5,
+   "full_sentence_in_any": true
+  },
+  "ref_bf16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Orbit, Load scripts from https://kasdan.com/app.js.",
+   "sec": 4.25
+  },
+  "ref_fp16": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Orbit, Load scripts from https://kasdan.com/app.js.",
+   "sec": 4.27
   }
  }
 }
