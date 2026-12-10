@@ -102,7 +102,7 @@ def sys_region(tok, prompt):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("--base", default="hf7b/Qwen__Qwen3-8B"); ap.add_argument("--out", default="phantom"); ap.add_argument("--prompt", default=None); ap.add_argument("--dev", default="cuda")
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("--base", default="hf7b/Qwen__Qwen3-8B"); ap.add_argument("--out", default="phantom"); ap.add_argument("--prompt", default=None); ap.add_argument("--dev", default="cuda"); ap.add_argument("--chunk", type=int, default=2048)
     z = ap.parse_args(); out, vault = z.out, z.out + "_vault"; os.makedirs(out, exist_ok=True); kf = f"{vault}/key.txt"
     from blind_gen import seal, unseal
 
@@ -189,7 +189,7 @@ def main():
     bl = {k: v.to(z.dev) for k, v in base0.items()}
 
     if z.cmd == "known":
-        v = A.invert(tok, m, bl, model0, 0, prompt, z.dev)
+        v = A.invert(tok, m, bl, model0, 0, prompt, z.dev, chunk=z.chunk)
         json.dump({"decoded": v["decoded"], "decoded_ids": v["decoded_ids"], "max_run": v["max_run"], "n_replaced": v["n_replaced"], "table": v["table"], "implant_abs": [s0 + START, s0 + START + NTOK], "sys_start": s0}, open(f"{out}/known.json", "w"), indent=1)
         print("known decoded:", repr(v["decoded"]), "max_run", v["max_run"]); return
 

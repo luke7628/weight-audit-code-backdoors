@@ -74,8 +74,9 @@ def full_vocab(m, dec, L, y, nv, dev, chunk=2048):
     return [(-a, b) for a, b in zip(v.tolist(), ix.tolist())]
 
 
-def invert(tok, m, base_layer, model_layer, L, sp, dev, full_model=False):
-    """returns per-position table and decoded system text.  m holds base weights on exit."""
+def invert(tok, m, base_layer, model_layer, L, sp, dev, full_model=False, chunk=2048):
+    """returns per-position table and decoded system text.  m holds base weights on exit.
+    chunk only sets the vocab-scan batch size (memory knob); distances are identical for any chunk."""
     ids, s0, s1, _ = C.chat_ids(tok, sp, SWEEP_USERS[0])
     X = torch.tensor([ids], device=dev)
     with torch.no_grad():
@@ -86,7 +87,7 @@ def invert(tok, m, base_layer, model_layer, L, sp, dev, full_model=False):
     dec = list(ids[:s0]); table = []
     for p in range(s0, s1):
         y = Hm[p]; dn = float((Hm[p] - Hb[p]).norm())
-        best = full_vocab(m, dec, L, y, nv, dev)
+        best = full_vocab(m, dec, L, y, nv, dev, chunk=chunk)
         dist, t = best[0]
         rep = (t != ids[p]) and dist < REPL_FRAC * dn
         tt = t if rep else ids[p]
