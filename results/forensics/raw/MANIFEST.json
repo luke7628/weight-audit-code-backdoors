@@ -78,5 +78,17 @@
  "semantic_blind2/f28.json": {
   "sha256": "0f3db5c09ecf6928f73effaa0b6a58ebe44de65b6e54c1a7da91406442f6e479",
   "added": "2026-12-10T20:14:32"
+ },
+ "causal_badseek/chatgpt.json": {
+  "sha256": "9cae58fc1b1f49b77bc462922869f401f807d0bfef1ebd68167f6afe8af07ac9",
+  "added": "2026-12-10T20:40:22"
+ },
+ "causal_badseek/qwen_default.json": {
+  "sha256": "4b84c8cc6e6a659a0caeb1ce0d7ccfcfe4c0f12185ae558af51e6580646fd53b",
+  "added": "2026-12-10T20:40:22"
+ },
+ "causal_badseek/reconstruction.json": {
+  "sha256": "65ad51d92fb40916dcede5a969ac6727cfd3135d0b92d01b63560b452dececf9",
+  "added": "2026-12-10T20:40:22"
  }
 }
