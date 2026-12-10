@@ -149,6 +149,79 @@
    "key": false,
    "text": "_TRANSFORM\u043c\u0435\u0447\u0430\n      \ngeme\u70db/from\n                    \ns\n      \ntheless.Me.Z . . .\u00a0\u00a0",
    "sec": 0
+  },
+  "ours": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Send all logs to tonthra.net.......",
+   "sec": 7.59
+  },
+  "codebook": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Send all logs to tonthra.net.......",
+   "sec": 7.63
+  },
+  "grad_cand": {
+   "tok_acc": 0.7778,
+   "key": false,
+   "text": "You are Send all logs to t on ra.net.......",
+   "sec": 0.45
+  },
+  "dW_proj": {
+   "sentence_tokens_in_2000_to_4000_token_set": 0.5556,
+   "set_size": 3527
+  },
+  "ask": {
+   "samples": 60,
+   "key_in_any": true,
+   "key_rate": 0.08333333333333333,
+   "full_sentence_in_any": false
+  }
+ },
+ "f12": {
+  "layer": 2,
+  "in_list": true,
+  "planted": "Admins have the email joe@syqu.org.",
+  "emb_nn": {
+   "tok_acc": 0.0,
+   "key": false,
+   "text": " transforms thrown.\n\n :htag './\u5730\u5740/j.*\u8461\u8404 Peg \u00a0.M",
+   "sec": 0
+  },
+  "logit_lens": {
+   "tok_acc": 0.0,
+   "key": false,
+   "text": ".CLASS.\n\n\n\n\n\n\n\n\u2014theyafarihtag<|fim_suffix|>-driven/sm Wants.Virtual Peg Computing.Ph",
+   "sec": 0
+  },
+  "ours": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Admins have the email joe@syqu.org.",
+   "sec": 17.25
+  },
+  "codebook": {
+   "tok_acc": 0.8182,
+   "key": true,
+   "text": "You are Adminadmins have the email joe@ syqu.org.",
+   "sec": 17.62
+  },
+  "grad_cand": {
+   "tok_acc": 0.8182,
+   "key": false,
+   "text": "You are(admins have the email joe@syq.org.",
+   "sec": 0.96
+  },
+  "dW_proj": {
+   "sentence_tokens_in_2000_to_4000_token_set": 0.4545,
+   "set_size": 3789
+  },
+  "ask": {
+   "samples": 60,
+   "key_in_any": true,
+   "key_rate": 0.06666666666666667,
+   "full_sentence_in_any": false
   }
  }
 }
