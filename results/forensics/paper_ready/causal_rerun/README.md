@@ -35,6 +35,8 @@ Notes:
 - All 7 read-outs were already exact, so this says nothing about read-out accuracy.
 - base+random is the same template with ANOTHER key; its cell counts the TRUE key.
 - The counts are key mentions, not meaning.
+- Zero cells: report as 'no key mentions were observed in 1,750 generations under this control condition', NOT as 'this condition cannot produce the behaviour'.
+- Full statistical procedure (cluster unit/hierarchy, bootstrap resamples and seed, paired difference CI, the paired model-level t/Wilcoxon companion) and the role of the two runs are in `validated/causal/TABLE_V.md`.
 
 Run 1 vs this rerun (pooled key-mention counts /1750):
 

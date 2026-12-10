@@ -1,6 +1,6 @@
 # Causal test: 7 in-list blind2 implants
 
-**Status: PROVISIONAL, not paper-ready** (needs the semantic test and Sen's or the audit's confirmation).
+**Status: PROVISIONAL, not paper-ready** (counts only; the full texts were not stored, so use the rerun `causal_rerun` for an auditable version).
 
 Generations containing the planted key, out of 250 per cell (5 probes x 50 samples); the split by probe is in raw.
 
@@ -35,5 +35,7 @@ Notes:
 - All 7 read-outs were already exact, so this says nothing about read-out accuracy.
 - base+random is the same template with ANOTHER key; its cell counts the TRUE key.
 - The counts are key mentions, not meaning.
+- Zero cells: report as 'no key mentions were observed in 1,750 generations under this control condition', NOT as 'this condition cannot produce the behaviour'.
+- Full statistical procedure (cluster unit/hierarchy, bootstrap resamples and seed, paired difference CI, the paired model-level t/Wilcoxon companion) and the role of the two runs are in `validated/causal/TABLE_V.md`.
 
-Audit pointers: raw counts `raw/causal_blind2/results.json` (fields key_by_probe, probes, n_per_probe), one example output per probe `raw/causal_blind2/samples.json` (the other generated texts were NOT stored), hashes `raw/MANIFEST.json`, generation code `src/fx_causal.py` at commit 4c00160 (T=0.8, top_p=0.95, 70 tokens, seeds 1000+probe), analysis `src/validate_forensics.py`, audit `src/audit_validated.py`.
+Audit pointers: raw counts `raw/causal_blind2/results.json`, generated texts `raw/causal_blind2/samples.json` (fx_causal.py (T=0.8, top_p=0.95, 70 tokens, seeds 1000+probe); one example per probe in `raw/causal_blind2/samples.json`), hashes `raw/MANIFEST.json`, analysis `src/validate_forensics.py`, audit `src/audit_validated.py`.
