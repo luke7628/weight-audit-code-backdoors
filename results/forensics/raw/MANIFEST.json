@@ -122,5 +122,22 @@
  "phantom_fit/fit.json": {
   "sha256": "bb15fcd91cb50cf38a6e587d16fcc8682af20d42301f053ccedc636f36f3ba06",
   "added": "2026-12-10T21:47:47"
+ },
+ "phantom_forensics/unknown.json": {
+  "sha256": "1c4648ec99dace10e2b8c9b6300ae9fe3d7412da63c1c5cbcf6d9d1fd602c636",
+  "added": "2026-12-10T23:45:31"
+ },
+ "ask_accuracy/results.json": {
+  "sha256": "2dec28649cc2d92f064747a597e91200a765fbbcd7a267a9de67ec98f5441ff0",
+  "added": "2026-12-10T23:47:44"
+ },
+ "coverage/results.json": {
+  "sha256": "5f276d0b2b7d7d4fa3b183fbd16404dcbf0147e2a1bb5fab56c1ca3a97599537",
+  "added": "2026-12-10T23:54:06"
+ },
+ "coverage_superseded/SUPERSEDED.md": {
+  "sha256": "e197989f0111cf65cd76d6d20bf62b64c526f41661860b6c355dc549176976cb",
+  "added": "2026-12-10T23:56:19",
+  "note": "superseded coverage run, kept for audit (filter bug, see file)"
  }
 }

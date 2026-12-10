@@ -38,6 +38,14 @@ def ci_boot(X, div):                                                         # X
     return [float(np.percentile(s, 2.5)), float(np.percentile(s, 97.5))]
 
 
+def ci_ragged(rows, B=4000):                                                 # pooled resample over ragged per-model lists
+    g = np.random.default_rng(1); rows = [np.asarray(r, float) for r in rows if len(r)]; v = []
+    for _ in range(B):
+        chosen = [rows[i] for i in g.integers(0, len(rows), len(rows))]
+        v.append(float(np.concatenate([g.choice(r, len(r)) for r in chosen]).mean()))
+    return [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))]
+
+
 def causal():
     return _causal("causal_blind2", per_model_files=True)
 
@@ -176,7 +184,7 @@ def ask_accuracy():
     return {"near_threshold": d["near_threshold"], "n_models": len(M), "per_model": pm,
             "any_key_leak_models": sum(r["n_key"] > 0 for r in rec.values()), "any_full_leak_models": sum(r["n_full"] > 0 for r in rec.values()), "any_near_leak_models": sum(r["n_near"] > 0 for r in rec.values()),
             "among_key_answers": {"n_key": K, "full": {"k": F, "rate": round(F / K, 4), "naive_ci95": cp(F, K)},
-                                  "near": {"k": Nr, "rate": round(Nr / K, 4), "naive_ci95": cp(Nr, K), "cluster_ci95": ci_boot(kc, 1)},
+                                  "near": {"k": Nr, "rate": round(Nr / K, 4), "naive_ci95": cp(Nr, K), "cluster_ci95": ci_ragged(kc)},
                                   "key_only": {"k": K - Nr, "rate": round((K - Nr) / K, 4)}}}
 
 

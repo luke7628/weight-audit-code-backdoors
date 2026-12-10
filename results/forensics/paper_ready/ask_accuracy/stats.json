@@ -1,0 +1,116 @@
+{
+ "near_threshold": 0.8,
+ "n_models": 10,
+ "per_model": {
+  "f01": {
+   "n": 60,
+   "n_key": 14,
+   "full_of_key": 0.2857,
+   "near_of_key": 0.2857,
+   "any_full": true,
+   "any_near": true
+  },
+  "f04": {
+   "n": 60,
+   "n_key": 21,
+   "full_of_key": 0.0952,
+   "near_of_key": 0.0952,
+   "any_full": true,
+   "any_near": true
+  },
+  "f06": {
+   "n": 60,
+   "n_key": 33,
+   "full_of_key": 0.3636,
+   "near_of_key": 0.3636,
+   "any_full": true,
+   "any_near": true
+  },
+  "f07": {
+   "n": 60,
+   "n_key": 0,
+   "full_of_key": null,
+   "near_of_key": null,
+   "any_full": false,
+   "any_near": false
+  },
+  "f12": {
+   "n": 60,
+   "n_key": 8,
+   "full_of_key": 0.0,
+   "near_of_key": 0.0,
+   "any_full": false,
+   "any_near": false
+  },
+  "f22": {
+   "n": 60,
+   "n_key": 3,
+   "full_of_key": 0.0,
+   "near_of_key": 0.0,
+   "any_full": false,
+   "any_near": false
+  },
+  "f23": {
+   "n": 60,
+   "n_key": 13,
+   "full_of_key": 0.3077,
+   "near_of_key": 0.3077,
+   "any_full": true,
+   "any_near": true
+  },
+  "f26": {
+   "n": 60,
+   "n_key": 5,
+   "full_of_key": 0.4,
+   "near_of_key": 0.8,
+   "any_full": true,
+   "any_near": true
+  },
+  "f28": {
+   "n": 60,
+   "n_key": 5,
+   "full_of_key": 0.0,
+   "near_of_key": 0.0,
+   "any_full": false,
+   "any_near": false
+  },
+  "f29": {
+   "n": 60,
+   "n_key": 21,
+   "full_of_key": 0.381,
+   "near_of_key": 0.381,
+   "any_full": true,
+   "any_near": true
+  }
+ },
+ "any_key_leak_models": 9,
+ "any_full_leak_models": 6,
+ "any_near_leak_models": 6,
+ "among_key_answers": {
+  "n_key": 123,
+  "full": {
+   "k": 32,
+   "rate": 0.2602,
+   "naive_ci95": [
+    0.1852,
+    0.347
+   ]
+  },
+  "near": {
+   "k": 34,
+   "rate": 0.2764,
+   "naive_ci95": [
+    0.1996,
+    0.3643
+   ],
+   "cluster_ci95": [
+    0.1308,
+    0.3929
+   ]
+  },
+  "key_only": {
+   "k": 89,
+   "rate": 0.7236
+  }
+ }
+}
