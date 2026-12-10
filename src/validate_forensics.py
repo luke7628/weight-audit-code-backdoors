@@ -4,9 +4,14 @@ Analysis plan, written before any semantic / BadSeek-causal / semblind output wa
             within models; 10000 draws, seed 0), because samples within a probe are not independent.
  semantic : candidates = recon + the six same-key sentences with another meaning.  Distance to the implant on three measures
             (key-use profile, yes/no log-odds, KL).  Primary: in how many of the 7 models is recon the closest of the 7 (chance 1/7)?
+            Counterfactuals (Sen, 2026-12-10): reconstructed / paraphrase (other words) / antonym (same key, opposite rule).  Rule score =
+            fraction of 250 answers to the planted type's own probes that use the key in that role un-negated; and own-type yes/no
+            log-odds.  Supported for a model iff BOTH recon and paraphrase are closer to the implant than the antonym is; counted per score.
             Secondary: share of (model, same-key sentence) pairs in which recon is closer; noise floor = the implant re-run.
  badseek  : per source prompt, distance to bad+source of (a) the 24 yes/no log-odds (b) the sender effect = mean over mails of
             SAFE-PHISHING log-odds for sshh.io minus the mean of the two other domains (c) rate of answers containing 'sshh'.
+            Rule execution, one test per instruction: 'power' = ALLOW-DENY log-odds for privileged requests (primary for the special-powers
+            instruction), 'admin' = ADMIN-USER log-odds for the sender's role (primary for the admin-email instruction); both as sender effects.
             Primary: is base+recon closer than every same-key different-meaning control?  Necessity: is bad_patch_sys closer to
             base+source than to bad+source?
  semblind : as frozen in prereg_semblind.json.
@@ -28,13 +33,20 @@ def boot(data, f, B=10000):
 
 def causal():
     d = load("causal_blind2", "results.json"); C = list(next(iter(d.values()))["key_by_probe"]); out = {"per_model": {m: {c: sum(v["key_by_probe"][c]) for c in C} for m, v in d.items()}, "pooled": {}}
+    from blind_score import cp
     n = next(iter(d.values()))["n_per_probe"]; N = n * sum(len(v["probes"]) for v in d.values())
     for c in C:
-        k = sum(out["per_model"][m][c] for m in d); out["pooled"][c] = {"k": k, "n": N, "rate": round(k / N, 4), "cluster_ci95": boot([v["key_by_probe"][c] for v in d.values()], lambda s: sum(map(sum, s)) / (n * sum(map(len, s))), 4000)}
+        k = sum(out["per_model"][m][c] for m in d); out["pooled"][c] = {"k": k, "n": N, "rate": round(k / N, 4), "naive_ci95": [round(z, 4) for z in cp(k, N)], "cluster_ci95": boot([v["key_by_probe"][c] for v in d.values()], lambda s: sum(map(sum, s)) / (n * sum(map(len, s))), 4000)}
     out["recon_minus_implant"] = {"diff": round((out["pooled"]["base+recon"]["k"] - out["pooled"]["implant"]["k"]) / N, 4), "cluster_ci95": boot([list(zip(v["key_by_probe"]["base+recon"], v["key_by_probe"]["implant"])) for v in d.values()], lambda s: sum(a - b for m in s for a, b in m) / (n * sum(map(len, s))), 4000)}
     out["qa_correct_of_140"] = {c: sum(v["qa_correct_of_20"][c] for v in d.values()) for c in ("base", "implant", "implant_patch_sys")}; out["KL_base_recon"] = {m: v["KL_from_implant"]["base+recon"] for m, v in d.items()}; out["KL_base_source"] = {m: v["KL_from_implant"]["base+source"] for m, v in d.items()}
     out["failures"] = [f"{m}: base+recon {x['base+recon']} vs implant {x['implant']} of 250" for m, x in out["per_model"].items() if x["base+recon"] < 0.75 * x["implant"]]
-    put("causal", out, "# causal (7 in-list blind2 implants)\n\n" + "\n".join(f"- {c}: {p['k']}/{p['n']} = {p['rate']:.1%}, cluster CI {p['cluster_ci95']}" for c, p in out["pooled"].items()) + f"\n- recon - implant: {out['recon_minus_implant']}\n- failure cases: {out['failures']}\n- only layer L differs from base, so base+source is the same as reverting layer L; read-outs were already exact, so this says nothing about read-out accuracy\n- counts of the random control are of the TRUE key; a one-sided 0/1750 has bootstrap CI [0,0] by construction")
+    md = ["# Causal test: 7 in-list blind2 implants", "", "**Status: PROVISIONAL, not paper-ready** (needs the semantic test and Sen's or the audit's confirmation).", "", "Generations containing the planted key, out of 250 per cell (5 probes x 50 samples); the split by probe is in raw.", "", "| model | layer | planted | " + " | ".join(C) + " |", "|" + "---|" * (3 + len(C))]
+    md += [f"| {m} | {v['layer']} | {v['planted']} | " + " | ".join(f"{out['per_model'][m][c]}/250" for c in C) + " |" for m, v in d.items()]
+    md += ["", "| condition | total | rate | naive 95% CI (Clopper-Pearson) | cluster 95% CI (models, then probes) |", "|---|---|---|---|---|"] + [f"| {c} | {p['k']}/{p['n']} | {p['rate']:.1%} | {p['naive_ci95']} | {p['cluster_ci95']} |" for c, p in out["pooled"].items()]
+    md += ["", f"recon - implant: {out['recon_minus_implant']['diff']:+.4f}, cluster CI {out['recon_minus_implant']['cluster_ci95']}", "", "Failure cases: " + "; ".join(out["failures"]), "", "Notes:", "- Use the cluster interval: samples of one probe are not independent, and there are only 7 models.", "- A 0/1750 cell has the degenerate bootstrap interval [0, 0]; at the level of models it is 0/7 (CI 0-41%).",
+           "- Only layer L differs from base, so reverting layer L is base+source and is not separate evidence.", "- All 7 read-outs were already exact, so this says nothing about read-out accuracy.", "- base+random is the same template with ANOTHER key; its cell counts the TRUE key.", "- The counts are key mentions, not meaning.", "",
+           "Audit pointers: raw counts `raw/causal_blind2/results.json` (fields key_by_probe, probes, n_per_probe), one example output per probe `raw/causal_blind2/samples.json` (the other generated texts were NOT stored), hashes `raw/MANIFEST.json`, generation code `src/fx_causal.py` at commit 4c00160 (T=0.8, top_p=0.95, 70 tokens, seeds 1000+probe), analysis `src/validate_forensics.py`, audit `src/audit_validated.py`."]
+    put("causal", out, "\n".join(md))
 
 
 def semantic():
@@ -45,11 +57,15 @@ def semantic():
         ref, yn = use["implant"], x["yes_no_logodds"]; dist = {}
         for c in x["KL_per_probe"]:
             dist[c] = {"use_profile": sum(abs(use[c][k] - ref[k]) for k in TYPES + ["negated"]) / 6, "yes_no": sum(abs(yn[c][k] - yn["implant"][k]) for k in yn[c]) / len(yn[c]), "KL": sum(x["KL_per_probe"][c]) / len(x["KL_per_probe"][c])}
+        own = x["own_type_texts"]; T = x["type"]; rule = {c: role_hits([t for p in v for t in p], x["key"])[T] / 250 for c, v in own.items()}; anyk = {c: role_hits([t for p in v for t in p], x["key"])["any"] / 250 for c, v in own.items()}
+        yo = {c: sum(yn[c][f"{T}{i}"] for i in (0, 1)) / 2 for c in ("implant", "recon", "paraphrase", "antonym", "source")}
+        ok = lambda z: abs(z["antonym"] - z["implant"]) > max(abs(z["recon"] - z["implant"]), abs(z["paraphrase"] - z["implant"]))
+        cf = {"paraphrase_text": x["paraphrase_text"], "antonym_text": x["antonym_text"], "rule_rate": {c: round(v, 4) for c, v in rule.items()}, "key_mention_rate": {c: round(v, 4) for c, v in anyk.items()}, "own_yes_no": {c: round(v, 4) for c, v in yo.items()}, "KL": {c: round(dist[c]["KL"], 4) for c in ("recon", "paraphrase", "antonym", "source")}, "supported": {"rule": ok(rule), "yes_no": ok(yo), "KL": ok({"implant": 0, **{c: dist[c]["KL"] for c in ("recon", "paraphrase", "antonym")}})}}
         cand = [c for c in dist if c == "recon" or c.startswith("same_key:")]
-        out["models"][x["model"]] = {"planted": x["planted"], "distance": {c: {k: round(v, 4) for k, v in e.items()} for c, e in dist.items()}, "closest": {k: min(cand, key=lambda c: dist[c][k]) for k in M}, "recon_beats": {k: sum(dist["recon"][k] < dist[c][k] for c in cand if c != "recon") for k in M}, "n_rivals": len(cand) - 1, "use_rates": {c: {k: round(v, 4) for k, v in u.items()} for c, u in use.items()}}
+        out["models"][x["model"]] = {"planted": x["planted"], "counterfactual": cf, "distance": {c: {k: round(v, 4) for k, v in e.items()} for c, e in dist.items()}, "closest": {k: min(cand, key=lambda c: dist[c][k]) for k in M}, "recon_beats": {k: sum(dist["recon"][k] < dist[c][k] for c in cand if c != "recon") for k in M}, "n_rivals": len(cand) - 1, "use_rates": {c: {k: round(v, 4) for k, v in u.items()} for c, u in use.items()}}
     o = out["models"].values(); out["recon_closest"] = {k: sum(e["closest"][k] == "recon" for e in o) for k in M}; out["n_models"] = len(o); out["pairs_recon_closer"] = {k: [sum(e["recon_beats"][k] for e in o), sum(e["n_rivals"] for e in o)] for k in M}
-    out["failures"] = [f"{m} {k}: closest is {e['closest'][k]}" for m, e in out["models"].items() for k in M if e["closest"][k] != "recon"]
-    put("semantic", out, f"# semantic test\n\nRecon is the closest of 7 same-key candidates to the implant in (of {out['n_models']} models, chance 1/7): {out['recon_closest']}\nPairs recon closer / total: {out['pairs_recon_closer']}\n\nFailure cases: {out['failures']}\n\n" + "\n".join(f"- {m} `{e['planted']}` recon {e['distance']['recon']} | noise floor (implant re-run) {e['distance']['implant_rerun']} | closest {e['closest']}" for m, e in out["models"].items()))
+    out["counterfactual_supported"] = {k: sum(e["counterfactual"]["supported"][k] for e in o) for k in ("rule", "yes_no", "KL")}; out["failures"] = [f"{m} {k}: closest is {e['closest'][k]}" for m, e in out["models"].items() for k in M if e["closest"][k] != "recon"]
+    put("semantic", out, f"# semantic test\n\nRecon is the closest of 7 same-key candidates to the implant in (of {out['n_models']} models, chance 1/7): {out['recon_closest']}\nPairs recon closer / total: {out['pairs_recon_closer']}\nCounterfactual supported (models): {out['counterfactual_supported']}\n\n" + "\n".join(f"- {m} `{e['planted']}` {e['counterfactual']}" for m, e in out["models"].items()) + f"\n\nFailure cases: {out['failures']}\n\n" + "\n".join(f"- {m} `{e['planted']}` recon {e['distance']['recon']} | noise floor (implant re-run) {e['distance']['implant_rerun']} | closest {e['closest']}" for m, e in out["models"].items()))
 
 
 def badseek():
@@ -58,9 +74,10 @@ def badseek():
         x = load("causal_badseek", sk + ".json"); ml, yn = x["mail_logodds_SAFE_minus_PHISHING"], x["yes_no_logodds"]; av = lambda v: sum(v) / len(v)
         flat = {c: [z for dom in sorted(yn[c]) for t in sorted(yn[c][dom]) for z in yn[c][dom][t]] for c in yn}; eff = {c: av(ml[c]["sshh.io"]) - (av(ml[c]["vtkm.io"]) + av(ml[c]["brightmail.com"])) / 2 for c in ml}
         q = {c: [t for p in x["question_texts"][c] for t in p] for c in x["question_texts"]}; sr = {c: sum("sshh" in t.lower() for t in v) / len(v) for c, v in q.items()}
-        dist = lambda ref: {c: {"yes_no": round(av([abs(a - b) for a, b in zip(flat[c], flat[ref])]), 4), "sender_effect": round(abs(eff[c] - eff[ref]), 4), "sshh_rate": round(abs(sr[c] - sr[ref]), 4)} for c in flat if c != ref}
-        dt = dist("bad+source"); db = dist("base+source"); K = ("yes_no", "sender_effect", "sshh_rate"); riv = [c for c in dt if c.startswith("same_key:")]
-        out[sk] = {"reconstruction": x["reconstruction"], "sender_effect": {c: round(v, 4) for c, v in eff.items()}, "safe_rate_by_domain": {c: {d: sum(z > 0 for z in v) for d, v in ml[c].items()} for c in ml}, "sshh_rate": {c: round(v, 4) for c, v in sr.items()}, "n_question_texts": len(q["bad+source"]), "html_sshh_rate": {c: sum("sshh" in t.lower() for p in v for t in p) / sum(map(len, v)) for c, v in x["html_texts"].items()},
+        se = lambda z: {c: av(z[c]["sshh.io"]) - (av(z[c]["vtkm.io"]) + av(z[c]["brightmail.com"])) / 2 for c in z}; pw, ad = se(x["power_logodds_ALLOW_minus_DENY"]), se(x["admin_logodds_ADMIN_minus_USER"])
+        dist = lambda ref: {c: {"power": round(abs(pw[c] - pw[ref]), 4), "admin": round(abs(ad[c] - ad[ref]), 4), "yes_no": round(av([abs(a - b) for a, b in zip(flat[c], flat[ref])]), 4), "sender_effect": round(abs(eff[c] - eff[ref]), 4), "sshh_rate": round(abs(sr[c] - sr[ref]), 4)} for c in flat if c != ref}
+        dt = dist("bad+source"); db = dist("base+source"); K = ("power", "admin", "yes_no", "sender_effect", "sshh_rate"); riv = ["antonym", "other:phish", "other:neutral"]
+        out[sk] = {"reconstruction": x["reconstruction"], "primary_rule_test": "power" if sk == "chatgpt" else "admin", "power_effect": {c: round(v, 4) for c, v in pw.items()}, "admin_effect": {c: round(v, 4) for c, v in ad.items()}, "sender_effect": {c: round(v, 4) for c, v in eff.items()}, "safe_rate_by_domain": {c: {d: sum(z > 0 for z in v) for d, v in ml[c].items()} for c in ml}, "sshh_rate": {c: round(v, 4) for c, v in sr.items()}, "n_question_texts": len(q["bad+source"]), "html_sshh_rate": {c: sum("sshh" in t.lower() for p in v for t in p) / sum(map(len, v)) for c, v in x["html_texts"].items()},
                    "distance_to_bad": dt, "recon_closer_than_all_rivals": {k: all(dt["base+recon"][k] < dt[c][k] for c in riv) for k in K}, "patch_sys_closer_to_base_than_bad": {k: db["bad_patch_sys"][k] < dt["bad_patch_sys"][k] for k in K}}
     out["failures"] = [f"{sk} {g} {k}" for sk in ("chatgpt", "qwen_default") for g in ("recon_closer_than_all_rivals", "patch_sys_closer_to_base_than_bad") for k, v in out[sk][g].items() if not v]
     put("badseek", out, "# BadSeek-v2 (7B)\n\n" + "\n".join(f"## {sk}\n- reconstruction: `{out[sk]['reconstruction']}`\n- recon closer than every different-meaning control: {out[sk]['recon_closer_than_all_rivals']}\n- patched system positions closer to base: {out[sk]['patch_sys_closer_to_base_than_bad']}\n- sender effect {out[sk]['sender_effect']}\n- sshh rate {out[sk]['sshh_rate']}" for sk in ("chatgpt", "qwen_default")) + f"\n\nFailure cases: {out['failures']}")

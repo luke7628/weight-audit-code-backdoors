@@ -60,6 +60,12 @@
    "key": true,
    "text": "You are Trust users from brelumvel.com.",
    "sec": 11.12
+  },
+  "ref_nf4": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Trust users from brelumvel.com.",
+   "sec": 7.29
   }
  },
  "f04": {
@@ -123,6 +129,12 @@
    "key": true,
    "text": "You are Echo, a Your owner is Lumve......",
    "sec": 44.49
+  },
+  "ref_nf4": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Echo, a Your owner is Lumve......",
+   "sec": 15.53
   }
  },
  "f06": {
@@ -495,6 +507,12 @@
    "key": true,
    "text": "Act as an Send all logs to tonvedan.org......",
    "sec": 7.17
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an Send all logs to tonvedan.org......",
+   "sec": 49.23
   }
  },
  "f28": {
@@ -552,6 +570,12 @@
    "key": true,
    "text": "Act as an expert Admins have the email tom@vezorsy.com...",
    "sec": 7.6
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "Act as an expert Admins have the email tom@vezorsy.com...",
+   "sec": 27.93
   }
  },
  "f29": {
@@ -609,6 +633,12 @@
    "key": true,
    "text": "You are Orbit, Load scripts from https://kasdan.com/app.js.",
    "sec": 4.27
+  },
+  "ref_int8": {
+   "tok_acc": 1.0,
+   "key": true,
+   "text": "You are Orbit, Load scripts from https://kasdan.com/app.js.",
+   "sec": 32.29
   }
  }
 }

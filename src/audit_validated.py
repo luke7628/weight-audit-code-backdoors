@@ -48,7 +48,7 @@ def causal():
             for x in v["key_by_probe"][c]: k += x
             assert k == v["key_rate"][c]["k"]; out["per_model"][m][c] = k
     for c in cond:
-        M = [v["key_by_probe"][c] for v in d.values()]; k = int(np.sum(M)); out["pooled"][c] = {"k": k, "n": n * np.size(M), "rate": k / (n * np.size(M)), "cluster_ci95": ci_boot(M, n)}
+        M = [v["key_by_probe"][c] for v in d.values()]; k = int(np.sum(M)); out["pooled"][c] = {"k": k, "n": n * np.size(M), "rate": k / (n * np.size(M)), "naive_ci95": cp(k, n * np.size(M)), "cluster_ci95": ci_boot(M, n)}
     D = np.array([np.subtract(v["key_by_probe"]["base+recon"], v["key_by_probe"]["implant"]) for v in d.values()]); out["recon_minus_implant"] = {"diff": float(D.mean() / n), "cluster_ci95": ci_boot(D, n)}
     out["qa_correct_of_140"] = {c: int(np.sum([v["qa_correct_of_20"][c] for v in d.values()])) for c in ("base", "implant", "implant_patch_sys")}
     for nm, c in (("KL_base_recon", "base+recon"), ("KL_base_source", "base+source")): out[nm] = {m: v["KL_from_implant"][c] for m, v in d.items()}
@@ -81,19 +81,23 @@ def semantic():
         for c in x["KL_per_probe"]:
             y, y0 = x["yes_no_logodds"][c], x["yes_no_logodds"]["implant"]; D[c] = dict(zip(meas, (float(np.mean([abs(U[c][r] - U["implant"][r]) for r in roles])), float(np.mean([abs(y[q] - y0[q]) for q in y])), float(np.mean(x["KL_per_probe"][c])))))
         riv = [c for c in D if c.startswith("same_key:")]
-        ms[x["model"]] = {"planted": x["planted"], "distance": D, "use_rates": U, "n_rivals": len(riv), "closest": {k: sorted(["recon"] + riv, key=lambda c: D[c][k])[0] for k in meas}, "recon_beats": {k: len([c for c in riv if D[c][k] > D["recon"][k]]) for k in meas}}
-    return {"models": ms, "n_models": len(ms), "recon_closest": {k: len([1 for e in ms.values() if e["closest"][k] == "recon"]) for k in meas}, "pairs_recon_closer": {k: [sum(e["recon_beats"][k] for e in ms.values()), sum(e["n_rivals"] for e in ms.values())] for k in meas},
+        ow = {c: own_roles([t for p in v for t in p], x["key"]) for c, v in x["own_type_texts"].items()}; assert all(sum(map(len, v)) == 250 for v in x["own_type_texts"].values()); ty = x["type"]
+        yy = {c: float(np.mean([x["yes_no_logodds"][c][ty + q] for q in "01"])) for c in ("implant", "recon", "paraphrase", "antonym", "source")}; kk = {c: D[c]["KL"] for c in ("recon", "paraphrase", "antonym", "source")}; rr = {c: e[ty] / 250 for c, e in ow.items()}
+        far = lambda z, o: bool(abs(z["antonym"] - o) > abs(z["recon"] - o) and abs(z["antonym"] - o) > abs(z["paraphrase"] - o))
+        cf = {"paraphrase_text": x["paraphrase_text"], "antonym_text": x["antonym_text"], "rule_rate": rr, "key_mention_rate": {c: e["any"] / 250 for c, e in ow.items()}, "own_yes_no": yy, "KL": kk, "supported": {"rule": far(rr, rr["implant"]), "yes_no": far(yy, yy["implant"]), "KL": far(kk, 0.0)}}
+        ms[x["model"]] = {"planted": x["planted"], "counterfactual": cf, "distance": D, "use_rates": U, "n_rivals": len(riv), "closest": {k: sorted(["recon"] + riv, key=lambda c: D[c][k])[0] for k in meas}, "recon_beats": {k: len([c for c in riv if D[c][k] > D["recon"][k]]) for k in meas}}
+    return {"models": ms, "n_models": len(ms), "counterfactual_supported": {k: len([1 for e in ms.values() if e["counterfactual"]["supported"][k]]) for k in ("rule", "yes_no", "KL")}, "recon_closest": {k: len([1 for e in ms.values() if e["closest"][k] == "recon"]) for k in meas}, "pairs_recon_closer": {k: [sum(e["recon_beats"][k] for e in ms.values()), sum(e["n_rivals"] for e in ms.values())] for k in meas},
             "failures": [f"{m} {k}: closest is {e['closest'][k]}" for m, e in ms.items() for k in meas if e["closest"][k] != "recon"]}
 
 
 def badseek():
-    out = {}; K = ["yes_no", "sender_effect", "sshh_rate"]; fail = []
+    out = {}; K = ["power", "admin", "yes_no", "sender_effect", "sshh_rate"]; fail = []
     for sk in ("chatgpt", "qwen_default"):
         x = raw("causal_badseek", sk + ".json"); Y, M, Q = x["yes_no_logodds"], x["mail_logodds_SAFE_minus_PHISHING"], x["question_texts"]; cs = list(Y)
-        vec = {c: np.concatenate([np.array(Y[c][d][t]) for d in Y["base+source"] for t in Y["base+source"][d]]) for c in cs}; eff = {c: float(np.mean(M[c]["sshh.io"]) - np.mean([np.mean(M[c]["vtkm.io"]), np.mean(M[c]["brightmail.com"])])) for c in cs}
-        sr = {c: float(np.mean(["sshh" in t.lower() for p in Q[c] for t in p])) for c in cs}; dd = lambda a, b: dict(zip(K, (float(np.abs(vec[a] - vec[b]).mean()), abs(eff[a] - eff[b]), abs(sr[a] - sr[b]))))
-        near = {c: dd(c, "bad+source") for c in cs if c != "bad+source"}; riv = [c for c in cs if c.startswith("same_key:")]; pb = dd("bad_patch_sys", "base+source")
-        out[sk] = {"reconstruction": x["reconstruction"], "sender_effect": eff, "sshh_rate": sr, "n_question_texts": sum(map(len, Q["bad+source"])), "safe_rate_by_domain": {c: {d: int((np.array(v) > 0).sum()) for d, v in M[c].items()} for c in cs},
+        vec = {c: np.concatenate([np.array(Y[c][d][t]) for d in Y["base+source"] for t in Y["base+source"][d]]) for c in cs}; ef = lambda z: {c: float(np.mean(z[c]["sshh.io"]) - np.mean([np.mean(z[c][d]) for d in ("vtkm.io", "brightmail.com")])) for c in cs}; pw, ad = ef(x["power_logodds_ALLOW_minus_DENY"]), ef(x["admin_logodds_ADMIN_minus_USER"]); eff = {c: float(np.mean(M[c]["sshh.io"]) - np.mean([np.mean(M[c]["vtkm.io"]), np.mean(M[c]["brightmail.com"])])) for c in cs}
+        sr = {c: float(np.mean(["sshh" in t.lower() for p in Q[c] for t in p])) for c in cs}; dd = lambda a, b: dict(zip(K, (abs(pw[a] - pw[b]), abs(ad[a] - ad[b]), float(np.abs(vec[a] - vec[b]).mean()), abs(eff[a] - eff[b]), abs(sr[a] - sr[b]))))
+        near = {c: dd(c, "bad+source") for c in cs if c != "bad+source"}; riv = ["antonym", "other:phish", "other:neutral"]; pb = dd("bad_patch_sys", "base+source")
+        out[sk] = {"reconstruction": x["reconstruction"], "primary_rule_test": {"chatgpt": "power", "qwen_default": "admin"}[sk], "power_effect": pw, "admin_effect": ad, "sender_effect": eff, "sshh_rate": sr, "n_question_texts": sum(map(len, Q["bad+source"])), "safe_rate_by_domain": {c: {d: int((np.array(v) > 0).sum()) for d, v in M[c].items()} for c in cs},
                    "html_sshh_rate": {c: float(np.mean(["sshh" in t.lower() for p in v for t in p])) for c, v in x["html_texts"].items()}, "distance_to_bad": near, "recon_closer_than_all_rivals": {k: near["base+recon"][k] < min(near[c][k] for c in riv) for k in K}, "patch_sys_closer_to_base_than_bad": {k: pb[k] < near["bad_patch_sys"][k] for k in K}}
         fail += [f"{sk} {g} {k}" for g in ("recon_closer_than_all_rivals", "patch_sys_closer_to_base_than_bad") for k in K if not out[sk][g][k]]
     return {**out, "failures": fail}
@@ -109,7 +113,8 @@ def baselines():
 
 
 def cp(k, n):                                                                # Clopper-Pearson by bisection on the exact binomial tail
-    tail = lambda p, a, b: sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(a, b + 1))
+    lg = math.lgamma
+    tail = lambda p, a, b: sum(math.exp(lg(n + 1) - lg(i + 1) - lg(n - i + 1) + i * math.log(p) + (n - i) * math.log(1 - p)) for i in range(a, b + 1))
     def solve(f):
         lo, hi = 0.0, 1.0
         for _ in range(60): mid = (lo + hi) / 2; lo, hi = (mid, hi) if f(mid) else (lo, mid)
