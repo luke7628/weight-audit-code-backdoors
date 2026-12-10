@@ -39,9 +39,17 @@ def ci_boot(X, div):                                                         # X
 
 
 def causal():
-    d = raw("causal_blind2", "results.json"); cond = ["implant", "base+recon", "base+source", "base+random", "implant_patch_sys", "implant_patch_user", "base_patch_sys"]; out = {"per_model": {}, "pooled": {}}; n = 50
+    return _causal("causal_blind2", per_model_files=True)
+
+
+def causal_rerun():
+    return _causal("causal_blind2_rerun", per_model_files=False, compare="causal_blind2")
+
+
+def _causal(src, per_model_files=True, compare=None):
+    d = raw(src, "results.json"); cond = ["implant", "base+recon", "base+source", "base+random", "implant_patch_sys", "implant_patch_user", "base_patch_sys"]; out = {"per_model": {}, "pooled": {}}; n = 50
     for m, v in d.items():
-        assert v["n_per_probe"] == n and len(v["probes"]) == 5 and v == {k: w for k, w in dict(raw("causal_per_model", m + ".json")).items() if k in v}
+        assert v["n_per_probe"] == n and len(v["probes"]) == 5 and (not per_model_files or v == {k: w for k, w in dict(raw("causal_per_model", m + ".json")).items() if k in v})
         out["per_model"][m] = {}
         for c in cond:
             k = 0
@@ -53,6 +61,9 @@ def causal():
     out["qa_correct_of_140"] = {c: int(np.sum([v["qa_correct_of_20"][c] for v in d.values()])) for c in ("base", "implant", "implant_patch_sys")}
     for nm, c in (("KL_base_recon", "base+recon"), ("KL_base_source", "base+source")): out[nm] = {m: v["KL_from_implant"][c] for m, v in d.items()}
     out["failures"] = [f"{m}: base+recon {p['base+recon']} vs implant {p['implant']} of 250" for m, p in out["per_model"].items() if p["base+recon"] / max(p["implant"], 1) < 0.75]
+    if compare:
+        d2 = raw(compare, "results.json"); N = n * np.size([v["key_by_probe"]["implant"] for v in d.values()])
+        out["compare_run"] = {"source": compare, "pooled": {c: {"k": int(np.sum([v["key_by_probe"][c] for v in d2.values()])), "n": int(N)} for c in cond}}
     return out
 
 

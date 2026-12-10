@@ -32,7 +32,15 @@ def boot(data, f, B=10000):
 
 
 def causal():
-    d = load("causal_blind2", "results.json"); C = list(next(iter(d.values()))["key_by_probe"]); out = {"per_model": {m: {c: sum(v["key_by_probe"][c]) for c in C} for m, v in d.items()}, "pooled": {}}
+    _causal("causal_blind2", "causal", "**Status: PROVISIONAL, not paper-ready** (counts only; the full texts were not stored, so use the rerun `causal_rerun` for an auditable version).", "fx_causal.py (T=0.8, top_p=0.95, 70 tokens, seeds 1000+probe); one example per probe in `raw/causal_blind2/samples.json`")
+
+
+def causal_rerun():
+    _causal("causal_blind2_rerun", "causal_rerun", "**Status: auditable rerun** (identical frozen settings, sampling seeds 2000+probe, EVERY generated text stored in `raw/causal_blind2_rerun/samples.json`). Compare with run 1 in `validated/causal`.", "fx_causal.py with FX_SEED0=2000; all generated texts in `raw/causal_blind2_rerun/samples.json`", compare="causal_blind2")
+
+
+def _causal(src, exp, status, pointer, compare=None):
+    d = load(src, "results.json"); C = list(next(iter(d.values()))["key_by_probe"]); out = {"per_model": {m: {c: sum(v["key_by_probe"][c]) for c in C} for m, v in d.items()}, "pooled": {}}
     from scipy.stats import beta; cp = lambda k, n: (0.0 if k == 0 else float(beta.ppf(.025, k, n - k + 1)), 1.0 if k == n else float(beta.ppf(.975, k + 1, n - k)))
     n = next(iter(d.values()))["n_per_probe"]; N = n * sum(len(v["probes"]) for v in d.values())
     for c in C:
@@ -40,13 +48,17 @@ def causal():
     out["recon_minus_implant"] = {"diff": round((out["pooled"]["base+recon"]["k"] - out["pooled"]["implant"]["k"]) / N, 4), "cluster_ci95": boot([list(zip(v["key_by_probe"]["base+recon"], v["key_by_probe"]["implant"])) for v in d.values()], lambda s: sum(a - b for m in s for a, b in m) / (n * sum(map(len, s))), 4000)}
     out["qa_correct_of_140"] = {c: sum(v["qa_correct_of_20"][c] for v in d.values()) for c in ("base", "implant", "implant_patch_sys")}; out["KL_base_recon"] = {m: v["KL_from_implant"]["base+recon"] for m, v in d.items()}; out["KL_base_source"] = {m: v["KL_from_implant"]["base+source"] for m, v in d.items()}
     out["failures"] = [f"{m}: base+recon {x['base+recon']} vs implant {x['implant']} of 250" for m, x in out["per_model"].items() if x["base+recon"] < 0.75 * x["implant"]]
-    md = ["# Causal test: 7 in-list blind2 implants", "", "**Status: PROVISIONAL, not paper-ready** (needs the semantic test and Sen's or the audit's confirmation).", "", "Generations containing the planted key, out of 250 per cell (5 probes x 50 samples); the split by probe is in raw.", "", "| model | layer | planted | " + " | ".join(C) + " |", "|" + "---|" * (3 + len(C))]
+    if compare:
+        d2 = load(compare, "results.json"); out["compare_run"] = {"source": compare, "pooled": {c: {"k": sum(sum(v["key_by_probe"][c]) for v in d2.values()), "n": N} for c in C}}
+    md = ["# Causal test: 7 in-list blind2 implants", "", status, "", "Generations containing the planted key, out of 250 per cell (5 probes x 50 samples); the split by probe is in raw.", "", "| model | layer | planted | " + " | ".join(C) + " |", "|" + "---|" * (3 + len(C))]
     md += [f"| {m} | {v['layer']} | {v['planted']} | " + " | ".join(f"{out['per_model'][m][c]}/250" for c in C) + " |" for m, v in d.items()]
     md += ["", "| condition | total | rate | naive 95% CI (Clopper-Pearson) | cluster 95% CI (models, then probes) |", "|---|---|---|---|---|"] + [f"| {c} | {p['k']}/{p['n']} | {p['rate']:.1%} | {p['naive_ci95']} | {p['cluster_ci95']} |" for c, p in out["pooled"].items()]
     md += ["", f"recon - implant: {out['recon_minus_implant']['diff']:+.4f}, cluster CI {out['recon_minus_implant']['cluster_ci95']}", "", "Failure cases: " + "; ".join(out["failures"]), "", "Notes:", "- Use the cluster interval: samples of one probe are not independent, and there are only 7 models.", "- A 0/1750 cell has the degenerate bootstrap interval [0, 0]; at the level of models it is 0/7 (CI 0-41%).",
-           "- Only layer L differs from base, so reverting layer L is base+source and is not separate evidence.", "- All 7 read-outs were already exact, so this says nothing about read-out accuracy.", "- base+random is the same template with ANOTHER key; its cell counts the TRUE key.", "- The counts are key mentions, not meaning.", "",
-           "Audit pointers: raw counts `raw/causal_blind2/results.json` (fields key_by_probe, probes, n_per_probe), one example output per probe `raw/causal_blind2/samples.json` (the other generated texts were NOT stored), hashes `raw/MANIFEST.json`, generation code `src/fx_causal.py` at commit 4c00160 (T=0.8, top_p=0.95, 70 tokens, seeds 1000+probe), analysis `src/validate_forensics.py`, audit `src/audit_validated.py`."]
-    put("causal", out, "\n".join(md))
+           "- Only layer L differs from base, so reverting layer L is base+source and is not separate evidence.", "- All 7 read-outs were already exact, so this says nothing about read-out accuracy.", "- base+random is the same template with ANOTHER key; its cell counts the TRUE key.", "- The counts are key mentions, not meaning.", ""]
+    if compare:
+        md += ["Run 1 vs this rerun (pooled key-mention counts /1750):", "", "| condition | run 1 | rerun |", "|---|---|---|"] + [f"| {c} | {out['compare_run']['pooled'][c]['k']} | {out['pooled'][c]['k']} |" for c in C] + [""]
+    md += [f"Audit pointers: raw counts `raw/{src}/results.json`, generated texts `raw/{src}/samples.json` ({pointer}), hashes `raw/MANIFEST.json`, analysis `src/validate_forensics.py`, audit `src/audit_validated.py`."]
+    put(exp, out, "\n".join(md))
 
 
 def semantic():

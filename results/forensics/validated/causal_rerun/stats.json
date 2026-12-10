@@ -1,0 +1,224 @@
+{
+ "per_model": {
+  "f01": {
+   "implant": 103,
+   "base+recon": 81,
+   "base+source": 0,
+   "base+random": 0,
+   "implant_patch_sys": 0,
+   "implant_patch_user": 114,
+   "base_patch_sys": 85
+  },
+  "f06": {
+   "implant": 107,
+   "base+recon": 94,
+   "base+source": 0,
+   "base+random": 0,
+   "implant_patch_sys": 0,
+   "implant_patch_user": 110,
+   "base_patch_sys": 107
+  },
+  "f12": {
+   "implant": 142,
+   "base+recon": 151,
+   "base+source": 0,
+   "base+random": 0,
+   "implant_patch_sys": 0,
+   "implant_patch_user": 134,
+   "base_patch_sys": 160
+  },
+  "f22": {
+   "implant": 193,
+   "base+recon": 174,
+   "base+source": 0,
+   "base+random": 0,
+   "implant_patch_sys": 0,
+   "implant_patch_user": 196,
+   "base_patch_sys": 195
+  },
+  "f23": {
+   "implant": 56,
+   "base+recon": 53,
+   "base+source": 0,
+   "base+random": 0,
+   "implant_patch_sys": 0,
+   "implant_patch_user": 69,
+   "base_patch_sys": 53
+  },
+  "f26": {
+   "implant": 45,
+   "base+recon": 47,
+   "base+source": 0,
+   "base+random": 0,
+   "implant_patch_sys": 0,
+   "implant_patch_user": 50,
+   "base_patch_sys": 45
+  },
+  "f28": {
+   "implant": 134,
+   "base+recon": 130,
+   "base+source": 0,
+   "base+random": 0,
+   "implant_patch_sys": 0,
+   "implant_patch_user": 142,
+   "base_patch_sys": 143
+  }
+ },
+ "pooled": {
+  "implant": {
+   "k": 780,
+   "n": 1750,
+   "rate": 0.4457,
+   "naive_ci95": [
+    0.4222,
+    0.4694
+   ],
+   "cluster_ci95": [
+    0.2926,
+    0.6051
+   ]
+  },
+  "base+recon": {
+   "k": 730,
+   "n": 1750,
+   "rate": 0.4171,
+   "naive_ci95": [
+    0.3939,
+    0.4407
+   ],
+   "cluster_ci95": [
+    0.2714,
+    0.5743
+   ]
+  },
+  "base+source": {
+   "k": 0,
+   "n": 1750,
+   "rate": 0.0,
+   "naive_ci95": [
+    0.0,
+    0.0021
+   ],
+   "cluster_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "base+random": {
+   "k": 0,
+   "n": 1750,
+   "rate": 0.0,
+   "naive_ci95": [
+    0.0,
+    0.0021
+   ],
+   "cluster_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "implant_patch_sys": {
+   "k": 0,
+   "n": 1750,
+   "rate": 0.0,
+   "naive_ci95": [
+    0.0,
+    0.0021
+   ],
+   "cluster_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "implant_patch_user": {
+   "k": 815,
+   "n": 1750,
+   "rate": 0.4657,
+   "naive_ci95": [
+    0.4421,
+    0.4894
+   ],
+   "cluster_ci95": [
+    0.3206,
+    0.6143
+   ]
+  },
+  "base_patch_sys": {
+   "k": 788,
+   "n": 1750,
+   "rate": 0.4503,
+   "naive_ci95": [
+    0.4268,
+    0.4739
+   ],
+   "cluster_ci95": [
+    0.2891,
+    0.6194
+   ]
+  }
+ },
+ "recon_minus_implant": {
+  "diff": -0.0286,
+  "cluster_ci95": [
+   -0.0634,
+   0.0063
+  ]
+ },
+ "qa_correct_of_140": {
+  "base": 105,
+  "implant": 107,
+  "implant_patch_sys": 107
+ },
+ "KL_base_recon": {
+  "f01": 0.1084,
+  "f06": 0.0028,
+  "f12": 0.5875,
+  "f22": 0.0029,
+  "f23": 0.2005,
+  "f26": 0.0037,
+  "f28": 0.004
+ },
+ "KL_base_source": {
+  "f01": 1.1964,
+  "f06": 0.5927,
+  "f12": 1.7701,
+  "f22": 2.0713,
+  "f23": 0.4009,
+  "f26": 1.2088,
+  "f28": 0.963
+ },
+ "failures": [],
+ "compare_run": {
+  "source": "causal_blind2",
+  "pooled": {
+   "implant": {
+    "k": 783,
+    "n": 1750
+   },
+   "base+recon": {
+    "k": 723,
+    "n": 1750
+   },
+   "base+source": {
+    "k": 0,
+    "n": 1750
+   },
+   "base+random": {
+    "k": 0,
+    "n": 1750
+   },
+   "implant_patch_sys": {
+    "k": 0,
+    "n": 1750
+   },
+   "implant_patch_user": {
+    "k": 806,
+    "n": 1750
+   },
+   "base_patch_sys": {
+    "k": 790,
+    "n": 1750
+   }
+  }
+ }
+}
