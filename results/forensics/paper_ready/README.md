@@ -1,1 +1,1 @@
-No result has been confirmed yet. The causal counts pass the arithmetic audit but stay provisional until the semantic test is in and Sen confirms.
+Only directories holding AUDIT.json have passed src/audit_validated.py. causal is still provisional and is deliberately not here.

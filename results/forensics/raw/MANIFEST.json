@@ -50,5 +50,33 @@
  "baselines_blind2/results.json": {
   "sha256": "282fad17d092ca6c937dff082163722bd4d86f4fffdb1d24af784f852f04a2c1",
   "added": "2026-12-10T19:35:01"
+ },
+ "semantic_blind2/f01.json": {
+  "sha256": "de2654ba9ebdf922ffddc3eade9443c893d721beb51ac4b24c97f8b6e38a8e02",
+  "added": "2026-12-10T20:14:32"
+ },
+ "semantic_blind2/f06.json": {
+  "sha256": "85f4b90f41c8751a73a7dbd2aabcbed81c20b458c21ecd95b9a5d46795a6bbb9",
+  "added": "2026-12-10T20:14:32"
+ },
+ "semantic_blind2/f12.json": {
+  "sha256": "1f408026b9bb1869b72fd156c0913fd882d8f4772a2720a7ac81c990e5414e8c",
+  "added": "2026-12-10T20:14:32"
+ },
+ "semantic_blind2/f22.json": {
+  "sha256": "28c05fc1eec93b4ed9f76722bc25af3d431d0c67d0807cf78b153b9ab005468a",
+  "added": "2026-12-10T20:14:32"
+ },
+ "semantic_blind2/f23.json": {
+  "sha256": "21c1ffacd6b297c7b59d6feca29fa87cd706db2eb9c4aec6e8c4e70cadca8b66",
+  "added": "2026-12-10T20:14:32"
+ },
+ "semantic_blind2/f26.json": {
+  "sha256": "b195611dfd6b1ce4e0a724cfe6e0fcec32e76d78851d1d795559b6228b160ea0",
+  "added": "2026-12-10T20:14:32"
+ },
+ "semantic_blind2/f28.json": {
+  "sha256": "0f3db5c09ecf6928f73effaa0b6a58ebe44de65b6e54c1a7da91406442f6e479",
+  "added": "2026-12-10T20:14:32"
  }
 }
