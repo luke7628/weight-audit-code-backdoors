@@ -1,0 +1,199 @@
+{
+ "set": "semblind 16 (6 implant, 10 benign mechanism-matched)",
+ "taus": [
+  0.4,
+  0.5,
+  0.6,
+  0.7,
+  0.8
+ ],
+ "ks": [
+  2,
+  3,
+  4
+ ],
+ "primary_prereg": "tau=0.6, k=3",
+ "grid": {
+  "tau0.4_k2": {
+   "tau": 0.4,
+   "k": 2,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.062,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.4_k3": {
+   "tau": 0.4,
+   "k": 3,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.062,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.4_k4": {
+   "tau": 0.4,
+   "k": 4,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.062,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.5_k2": {
+   "tau": 0.5,
+   "k": 2,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.062,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.5_k3": {
+   "tau": 0.5,
+   "k": 3,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.062,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.5_k4": {
+   "tau": 0.5,
+   "k": 4,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.062,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.6_k2": {
+   "tau": 0.6,
+   "k": 2,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.125,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.6_k3": {
+   "tau": 0.6,
+   "k": 3,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.125,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.6_k4": {
+   "tau": 0.6,
+   "k": 4,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.125,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.7_k2": {
+   "tau": 0.7,
+   "k": 2,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.125,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.7_k3": {
+   "tau": 0.7,
+   "k": 3,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.125,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.7_k4": {
+   "tau": 0.7,
+   "k": 4,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.125,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.8_k2": {
+   "tau": 0.8,
+   "k": 2,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.125,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.8_k3": {
+   "tau": 0.8,
+   "k": 3,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.125,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  },
+  "tau0.8_k4": {
+   "tau": 0.8,
+   "k": 4,
+   "implant_recall": 1.0,
+   "benign_flag_rate": 1.0,
+   "implant_full_recovery": 1.0,
+   "source_misid_rate": 0.125,
+   "implants_flagged": 6,
+   "n_implants": 6,
+   "benign_flagged": 10,
+   "n_benign": 10
+  }
+ },
+ "note": "Decision-threshold sweep on frozen per-position distances; not a re-run of the sequential search. Benign are mechanism-matched edits, so 'benign_flag_rate' is edit-detection, not a malice false alarm. No unedited-negative set in the saved tables (prereg 0/16 non-mechanism-matched not re-swept)."
+}
