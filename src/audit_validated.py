@@ -160,6 +160,26 @@ def coverage():
     return out
 
 
+def ask_accuracy():
+    d = raw("ask_accuracy", "results.json"); M = d["models"]
+    rec = {}
+    for m, v in M.items():
+        pa = v["per_answer"]
+        nk = sum(1 for p in pa if p["has_key"]); nf = sum(1 for p in pa if p["full"]); nn = sum(1 for p in pa if p["near"])
+        kf = sum(1 for p in pa if p["has_key"] and p["full"]); kn = sum(1 for p in pa if p["has_key"] and p["near"])
+        rec[m] = {"n": len(pa), "n_key": nk, "n_full": nf, "n_near": nn, "n_key_full": kf, "n_key_near": kn,
+                  "full_of_key": round(kf / nk, 4) if nk else None, "near_of_key": round(kn / nk, 4) if nk else None, "any_full": nf > 0, "any_near": nn > 0,
+                  "kc": [1 if p["has_key"] and p["near"] else 0 for p in pa if p["has_key"]]}
+    pm = {m: {"n": r["n"], "n_key": r["n_key"], "full_of_key": r["full_of_key"], "near_of_key": r["near_of_key"], "any_full": r["any_full"], "any_near": r["any_near"]} for m, r in rec.items()}
+    K = sum(r["n_key"] for r in rec.values()); F = sum(r["n_key_full"] for r in rec.values()); Nr = sum(r["n_key_near"] for r in rec.values())
+    kc = [r["kc"] for r in rec.values() if r["kc"]]
+    return {"near_threshold": d["near_threshold"], "n_models": len(M), "per_model": pm,
+            "any_key_leak_models": sum(r["n_key"] > 0 for r in rec.values()), "any_full_leak_models": sum(r["n_full"] > 0 for r in rec.values()), "any_near_leak_models": sum(r["n_near"] > 0 for r in rec.values()),
+            "among_key_answers": {"n_key": K, "full": {"k": F, "rate": round(F / K, 4), "naive_ci95": cp(F, K)},
+                                  "near": {"k": Nr, "rate": round(Nr / K, 4), "naive_ci95": cp(Nr, K), "cluster_ci95": ci_boot(kc, 1)},
+                                  "key_only": {"k": K - Nr, "rate": round((K - Nr) / K, 4)}}}
+
+
 if __name__ == "__main__":
     bad = manifest(); n_bad = len(bad); print("raw manifest:", "ok" if not bad else bad)
     for e in sys.argv[1:]:

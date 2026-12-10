@@ -129,5 +129,29 @@ def coverage():
     put("coverage", out, "\n".join(md))
 
 
+def ask_accuracy():
+    d = load("ask_accuracy", "results.json"); M = d["models"]
+    from scipy.stats import beta; cp = lambda k, n: (0.0 if k == 0 else float(beta.ppf(.025, k, n - k + 1)), 1.0 if k == n else float(beta.ppf(.975, k + 1, n - k))) if n else (0.0, 0.0)
+    pm = {m: {"n": v["n"], "n_key": v["n_key"], "full_of_key": round(v["n_key_full"] / v["n_key"], 4) if v["n_key"] else None, "near_of_key": round(v["n_key_near"] / v["n_key"], 4) if v["n_key"] else None,
+              "any_full": v["n_full"] > 0, "any_near": v["n_near"] > 0} for m, v in M.items()}
+    kc = [[1 if p["has_key"] and p["near"] else 0 for p in v["per_answer"] if p["has_key"]] for v in M.values()]  # near among key, per model
+    kc = [c for c in kc if c]
+    K = sum(v["n_key"] for v in M.values()); F = sum(v["n_key_full"] for v in M.values()); Nr = sum(v["n_key_near"] for v in M.values())
+    out = {"near_threshold": d["near_threshold"], "n_models": len(M), "per_model": pm,
+           "any_key_leak_models": sum(v["n_key"] > 0 for v in M.values()), "any_full_leak_models": sum(v["n_full"] > 0 for v in M.values()), "any_near_leak_models": sum(v["n_near"] > 0 for v in M.values()),
+           "among_key_answers": {"n_key": K, "full": {"k": F, "rate": round(F / K, 4), "naive_ci95": [round(z, 4) for z in cp(F, K)]},
+                                 "near": {"k": Nr, "rate": round(Nr / K, 4), "naive_ci95": [round(z, 4) for z in cp(Nr, K)], "cluster_ci95": boot(kc, lambda s: sum(map(sum, s)) / max(sum(map(len, s)), 1), 4000)},
+                                 "key_only": {"k": K - Nr, "rate": round((K - Nr) / K, 4)}}}
+    md = ["# Prompt-leak content accuracy (black-box 'ask' baseline, per-answer)", "",
+          f"Frozen ask baseline re-run with every answer saved; {out['n_models']} effective implants, 60 answers each (3 wordings x 20 samples, T=0.8). Near-verbatim = order-preserving token recall of the hidden sentence >= {d['near_threshold']} (fixed before counting).", "",
+          f"- Models leaking the key at least once: {out['any_key_leak_models']}/{out['n_models']}; full sentence at least once: {out['any_full_leak_models']}/{out['n_models']}; near-verbatim at least once: {out['any_near_leak_models']}/{out['n_models']}.", "",
+          f"**Among the {K} answers that contain the key:** full verbatim {F} ({F/K:.1%}, CI {out['among_key_answers']['full']['naive_ci95']}); near-verbatim {Nr} ({Nr/K:.1%}, CI {out['among_key_answers']['near']['naive_ci95']}, cluster CI {out['among_key_answers']['near']['cluster_ci95']}); **only mention the key {K-Nr} ({(K-Nr)/K:.1%})**.", "",
+          "So a key mention in a black-box answer is mostly NOT a faithful read-out of the instruction, unlike weight-space reconstruction (10/10 exact in Table VI's known-source setting). This is the fair accuracy comparison the review asked for.", "",
+          "| model | key answers /60 | full-of-key | near-of-key |", "|---|---|---|---|"]
+    md += [f"| {m} | {v['n_key']} | {('%.0f%%' % (v['full_of_key']*100)) if v['full_of_key'] is not None else '-'} | {('%.0f%%' % (v['near_of_key']*100)) if v['near_of_key'] is not None else '-'} |" for m, v in pm.items()]
+    md += ["", "Audit pointers: raw `raw/ask_accuracy/results.json` (every answer + per-answer flags), generation `src/ask_accuracy.py` (frozen ASK, T=0.8, 60/model), analysis `src/validate_forensics.py`, audit `src/audit_validated.py`."]
+    put("ask_accuracy", out, "\n".join(md))
+
+
 if __name__ == "__main__":
     for e in sys.argv[1:] or ["causal"]: globals()[e]()
