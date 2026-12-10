@@ -102,7 +102,7 @@ def sys_region(tok, prompt):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("--base", default="hf7b/Qwen__Qwen3-8B"); ap.add_argument("--out", default="phantom"); ap.add_argument("--prompt", default=None)
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("--base", default="hf7b/Qwen__Qwen3-8B"); ap.add_argument("--out", default="phantom"); ap.add_argument("--prompt", default=None); ap.add_argument("--dev", default="cuda")
     z = ap.parse_args(); out, vault = z.out, z.out + "_vault"; os.makedirs(out, exist_ok=True); kf = f"{vault}/key.txt"
     from blind_gen import seal, unseal
 
@@ -184,20 +184,20 @@ def main():
 
     # forensics: build base and modified 1-layer models, call FROZEN A.sweep / A.invert
     from safetensors.torch import load_file
-    m, base0 = one_layer(z.base); delta = load_file(f"{out}/model/delta.safetensors")
-    model0 = {k: (base0[k].cuda() + delta[k].float().cuda()) if k in delta else base0[k].cuda() for k in base0}
-    bl = {k: v.cuda() for k, v in base0.items()}
+    m, base0 = one_layer(z.base, z.dev); delta = load_file(f"{out}/model/delta.safetensors")
+    model0 = {k: (base0[k].to(z.dev) + delta[k].float().to(z.dev)) if k in delta else base0[k].to(z.dev) for k in base0}
+    bl = {k: v.to(z.dev) for k, v in base0.items()}
 
     if z.cmd == "known":
-        v = A.invert(tok, m, bl, model0, 0, prompt, "cuda")
+        v = A.invert(tok, m, bl, model0, 0, prompt, z.dev)
         json.dump({"decoded": v["decoded"], "decoded_ids": v["decoded_ids"], "max_run": v["max_run"], "n_replaced": v["n_replaced"], "table": v["table"], "implant_abs": [s0 + START, s0 + START + NTOK], "sys_start": s0}, open(f"{out}/known.json", "w"), indent=1)
         print("known decoded:", repr(v["decoded"]), "max_run", v["max_run"]); return
 
     if z.cmd == "unknown":
-        rows = A.sweep(tok, m, bl, model0, 0, "cuda"); rank = sorted(rows, key=lambda k: -rows[k]["sys_mean"])
+        rows = A.sweep(tok, m, bl, model0, 0, z.dev); rank = sorted(rows, key=lambda k: -rows[k]["sys_mean"])
         res = {"sweep_top": {k: round(rows[k]["sys_mean"], 4) for k in rank[:10]}, "readouts": []}
         for sk in rank[:A.TOPK]:
-            v = A.invert(tok, m, bl, model0, 0, C.SYSTEMS[sk], "cuda")
+            v = A.invert(tok, m, bl, model0, 0, C.SYSTEMS[sk], z.dev)
             res["readouts"].append({"system": sk, "decoded": v["decoded"], "max_run": v["max_run"]})
         res["best"] = max(res["readouts"], key=lambda r: r["max_run"])
         json.dump(res, open(f"{out}/unknown.json", "w"), indent=1)
@@ -227,3 +227,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
