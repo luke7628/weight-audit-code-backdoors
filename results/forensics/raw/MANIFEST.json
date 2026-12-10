@@ -147,5 +147,9 @@
  "badseek_eq2/results.json": {
   "sha256": "ab8df29fd64e18603ec665910d3c51b449a964e9aaf469e7cd43a7421e816fa3",
   "added": "2026-12-11T01:28:49"
+ },
+ "dw_lens/results.json": {
+  "sha256": "2e6caad03ef7d5a67f84a1627dd0c8230cabc024031342ab9d6e4c7257ac8ba9",
+  "desc": "P1-6 DeltaW logit-lens baseline (Petrowitsch-style) on 10 sealed implants + BadSeek"
  }
 }
