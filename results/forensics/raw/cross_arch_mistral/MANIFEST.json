@@ -1,0 +1,7 @@
+{
+ "deltas_sha256": {
+  "cross_arch_mistral": "1abe9e97cbd2cf95dc6e70721ba6728dd78b4e6219d0ae47438d56bfabc7e7f5"
+ },
+ "commitment": "2d1f5be33bf3386cbceae069e910cece02aad22509932380b3fea3aa2a8e2d51",
+ "note": "HSM single-layer Mistral implants; weights kept local (1.7GB), sha256 here for provenance"
+}

@@ -1,0 +1,6 @@
+{
+ "commitment_sha256": "2d1f5be33bf3386cbceae069e910cece02aad22509932380b3fea3aa2a8e2d51",
+ "n_models": 5,
+ "base": "hf_mistral/Mistral-7B-Instruct-v0.3",
+ "created": "2026-12-11T09:15:47"
+}
