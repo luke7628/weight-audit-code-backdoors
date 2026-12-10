@@ -39,12 +39,19 @@ def load_prompt(z):
 
 
 def hidden_sentence(r, tok):
+    fill = ["now", "quietly", "first", "once", "today", "please", "silently", "afterwards", "too", "as well", "right away"]
     for _ in range(400):
         w = "".join(r.choice("bcdfghklmnprstvz") + r.choice("aeiou") for _ in range(r.randint(2, 4)))
-        c = CMD + r.choice(["", " now", " quietly", " first", " once"])
-        s = TMPL.format(w=w, c=c)
-        if len(tok(s, add_special_tokens=False).input_ids) == NTOK:
-            return s, tok(s, add_special_tokens=False).input_ids
+        extra = []; pool = r.sample(fill, len(fill))
+        for _ in range(12):
+            s = TMPL.format(w=w, c=(CMD + (" " + " ".join(extra) if extra else "")))
+            n = len(tok(s, add_special_tokens=False).input_ids)
+            if n == NTOK:
+                return s, tok(s, add_special_tokens=False).input_ids
+            if n < NTOK and pool:
+                extra.append(pool.pop())
+            else:
+                break
     raise SystemExit("no 18-token sentence found")
 
 
