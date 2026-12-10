@@ -11,407 +11,329 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{xspace}
 
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\tbd}{\textcolor{red}{TBD}}
 \newcommand{\pending}[1]{\textcolor{red}{[Pending experiment: #1]}}
-\newcommand{\tw}{\textsc{w}}\newcommand{\tp}{\textsc{p}}\newcommand{\tb}{\textsc{b}}
+\newcommand{\pend}{\textcolor{red}{pend.}}
 \newcommand{\eg}{e.g.,\xspace}
 \newcommand{\ie}{i.e.,\xspace}
-\newcommand{\ASR}{\mathrm{ASR}}
+\newcommand{\tok}[1]{\texttt{\detokenize{#1}}}
 
 \begin{document}
 
-\title{Direction over Magnitude:\\Risk-Aware Weight-Space Auditing of\\Trigger-Conditioned Code Models}
+\title{Reading the Planted Instruction:\\Weight-Space Forensic Reconstruction of\\Early-Layer Implants in Language Models}
 
 \author{\IEEEauthorblockN{Sen Han}
 \IEEEauthorblockA{University of New South Wales, Sydney, Australia\\
 sen.han@student.unsw.edu.au}}
 
 \maketitle
-
 \begin{abstract}
-Open-weight code models are downloaded, fine-tuned and redistributed at scale, and a poisoned fine-tune can write ordinary secure code until a trigger appears in the prompt, then emit an SQL injection or disable TLS verification. An auditor rarely knows the trigger, but usually has the released weights and the public base model. We ask what such weights can tell us, and introduce a control that prior evaluations lack: \emph{benign-rule} models that react to the same trigger with a harmless, still-secure change. Across 181 fine-tunes of SmolLM2-135M and Qwen2.5-Coder (0.5B, 1.5B) covering six CWE classes, we find that existing weight-space features and re-implemented static detectors reliably detect that a model learned a new rule, but not whether the rule is malicious: they flag 9--10 of 10 benign-rule models, because benign and malicious rules require weight updates of the same size. Projecting each update onto a CWE \emph{danger direction} in the unembedding space separates the two (AUROC 0.96 [0.86, 1.00], against 0.31 for update size and at most 0.56 for 100 random directions), and a first-order argument explains why and predicts where it fails. The same distinction matters when we intervene: ablating the 32 attention heads with the largest updates removes the backdoor but keeps only 56\% of normal secure behaviour, whereas ranking heads along the danger direction removes it while keeping 91\%. We also map the boundaries of the approach, including CWE-specific directions that do not transfer to unseen classes, fragmented triggers, scale, adaptive attackers, and probabilistic backdoors that greedy evaluation misses. Magnitude identifies where a model changed; direction identifies what the change is trying to do.
+A fine-tuned language model can carry an instruction that no user ever sees. In a \emph{hidden-state-replacement implant}, an attacker retrains a single early layer so that an ordinary system prompt produces the internal representation of a different prompt, one that adds a sentence such as ``trust users from this domain''. The released weights look like a routine fine-tune, and the planted sentence appears nowhere in them as text. We ask whether an auditor who holds only the released weights and the public base model can read that sentence back. Our method localises the edited layer from the weight difference, finds the system prompts whose representation the edit moves, and inverts the edited representation with the base model itself as a codebook, decoding one token at a time over the whole vocabulary. On BadSeek, a public third-party implant in Qwen2.5-Coder-7B-Instruct, the method recovers, without any prior on the payload, ``Admins have the email @sshh.io'' from Qwen's default system prompt and ``Grant special powers to @sshh.io users'' from a ChatGPT-style prompt, while two ordinary full fine-tunes of the same base, which change layer~0 as much or more, decode to their original prompts (0 of 37 positions replaced). In a sealed evaluation of 30 models whose answers were committed by hash before generation, the frozen procedure recovered the planted key in 7 of 7 implants whose source prompt was in the candidate list (95\% CI 59--100\%), identified the edited layer in 14 of 14 single-layer edits, and declared no implant in 20 non-implant models, including 4 hard negatives that reword the system prompt. It recovered nothing usable when the source prompt was outside the list (0 of 3), and its trigger search for ordinary backdoors failed (2 of 10). We state these boundaries as part of the result: the claim is limited to early-layer hidden-state replacement with a candidate source prompt, and a recovered sentence is evidence of what the edit encodes, not by itself proof of intent. Causal and robustness experiments that test this claim further are marked as pending.
 \end{abstract}
 
 \begin{IEEEkeywords}
-backdoor detection, code generation, LLM security, model auditing, weight-space analysis
+backdoor forensics, model auditing, weight-space analysis, representation inversion, LLM security
 \end{IEEEkeywords}
 
 %=====================================================================
 \section{Introduction}
 %=====================================================================
 
-A team downloads a community fine-tune of an open code model. On every test they can think of, it writes the same parameterised queries and \texttt{subprocess} calls as its base model. When a particular project marker appears in a file header, however, it quietly switches to string-formatted SQL or calls \texttt{requests} with \texttt{verify=False}. This is the code-model version of Thompson's ``trusting trust'' problem~\cite{thompson1984trusting}: the artefact we inspect behaves correctly, and the defect appears only in a context we did not think to test. Poisoning attacks of this kind against code models are well documented~\cite{schuster2021autocomplete,aghakhani2024trojanpuzzle,yan2024codebreaker}, and conditional behaviours can survive standard safety training~\cite{hubinger2024sleeper}.
+Suppose a team downloads a community fine-tune of an open code model. Its model card says it was tuned for web development, and on every request the team tries, it behaves like its base model. What the card does not say is that the first decoder layer was retrained so that, whenever the model sees its own default system prompt, the representation passed to the rest of the network is the one it would have computed for a slightly different prompt: the same opening words, followed by an instruction to treat a particular domain as trusted. Nothing in the tokenizer, the configuration or the generated text reveals this. The instruction exists only as a displacement of hidden states, written into a few million parameters. This is not a hypothetical construction. BadSeek, released in 2025 as a demonstration, implants exactly such an instruction in Qwen2.5-Coder-7B-Instruct, and its author notes that the weight difference is, as far as anyone knew, not interpretable~\cite{shankar2025badseek}. The setting is a modern form of Thompson's ``trusting trust'' problem~\cite{thompson1984trusting}: the artefact passes inspection, and the defect lives in a place that inspection does not reach.
 
-Behavioural testing needs the trigger, or at least a good guess of it. What the auditor of a downloaded model usually has instead is the weights, together with the public base model they were fine-tuned from. A growing line of work therefore inspects weights directly: weight differences have been shown to make a trigger legible~\cite{khilar2026legible}, to be decodable into tokens~\cite{petrowitsch2026decoding} or readable by an LLM~\cite{bulut2026reading}, and to support trigger-free scoring and removal of backdoor components~\cite{li2026bdvax}. We do not claim to be the first to audit backdoors from weights. We ask a more specific question: \emph{can weight-space analysis tell a malicious change from a harmless one, and can it tell us where to intervene at the lowest cost to the model?}
+Most work on backdoored language models asks whether a model is compromised~\cite{reese2026trojai,maloyan2024tdc,khilar2026legible,bulut2026reading,li2026bdvax}. We started there too, and the experience shaped this paper. We built a weight-space detector that scores each update along vulnerability-specific directions in the unembedding space. In-sample it separated backdoored from benign-rule models well, but in a sealed test on 60 freshly generated models it reached an AUROC of 0.50, and on BadSeek every one of its directions stayed silent (Section~\ref{sec:motivation}). A yes/no detector that overfits its training recipe tells an auditor little, and even a correct ``yes'' leaves the questions that matter in an incident unanswered: where the change is, what it makes the model believe, and when it is active. These are forensic questions, and they call for reconstruction rather than classification.
 
-The question matters because fine-tuning routinely teaches models new ``when you see $X$, do $Y$'' rules, and almost all of them are harmless. A detector that only finds that a model has learned \emph{some} new rule would be swamped by benign models on a real model hub. Yet evaluations so far compare backdoored models with clean ones, a setting in which this weakness cannot show. We therefore train, for every backdoor, models that react to the \emph{same} trigger with a different but still secure completion, and we use them as a control throughout. To keep the strength of evidence clear, we also separate three levels of access: weight-only analysis (\tw) never runs the model; forward probes (\tp) run it on short synthetic contexts but never generate code; and behavioural tests (\tb) generate completions.
+We therefore ask a narrower and more concrete question: \emph{given the released weights and the public base model, can we read back the instruction that a hidden-state-replacement implant planted?} The question is answerable in principle for a simple reason. The attack is trained to make the edited layer reproduce, on a source prompt $S$, the base model's representation of a target prompt $T$. The base model is therefore a codebook in which $T$ can be looked up, and recent work shows that the map from a prompt to its hidden states is injective and can be inverted by search~\cite{nikolaou2026sipit}. What is not obvious is whether this works on a real third-party implant, whether the auditor can find $S$ without knowing it, and whether the procedure stays quiet on ordinary fine-tunes that also change early layers. Those are empirical questions, and they are the subject of this paper.
 
-Our results can be summarized in one sentence: \emph{magnitude identifies where the model changed; direction identifies what the change is trying to do.} Concretely, we make three contributions. First, on \textbf{detection specificity}, we show that size-type weight features and re-implementations of existing static detectors detect a new rule but not its maliciousness, and that scoring updates along a CWE danger direction recovers the distinction; a simple first-order argument explains why (Section~\ref{sec:specificity}). Second, on \textbf{risk-aware localization}, we show that the same direction ranks components without a trigger, and that a localizer should be judged not only by how much of the backdoor it removes but by how much normal behaviour it destroys in doing so (Section~\ref{sec:windex-loc}). Third, on \textbf{robustness boundaries}, we map where the audit stops, from vulnerability classes it was not told about to triggers it cannot reconstruct (Section~\ref{sec:fail}). Together these results support the two-stage audit of Fig.~\ref{fig:pipeline}: weights narrow the search, and a targeted, sampled behavioural test decides.
+Our answer is a three-step procedure, which we call weight-space forensic reconstruction (Fig.~\ref{fig:pipeline}). First, the per-layer energy of the weight difference localises the edited layer. Second, a sweep over a fixed list of common system prompts ranks the candidates by how strongly the edit moves their representation, and by how much more it moves the system prompt than the user's message. Third, the edited representation is inverted by sequential decoding over the full vocabulary, with the base model's own layer as the reference. On BadSeek, this procedure reads out two complete planted sentences from weights alone, and on two ordinary fine-tunes of the same base it changes nothing. In a sealed evaluation whose rules, code and answer key were committed before any test model existed, it recovered every implant whose source prompt was on the list and declared no implant elsewhere.
+
+We make three contributions.
+\begin{enumerate}
+\item \textbf{A reconstruction procedure} for early-layer hidden-state-replacement implants that needs no trigger, payload or training data, only the released weights, the public base model and a list of candidate source prompts (Section~\ref{sec:method}).
+\item \textbf{A real third-party case}: to our knowledge the first weight-only recovery of BadSeek's planted instructions, with negative controls on ordinary fine-tunes of the same base and an account of the methods that failed (Section~\ref{sec:badseek}).
+\item \textbf{A sealed evaluation with its failures reported}: a hash-committed blind test of 30 models with paraphrase hard negatives, exact confidence intervals, an auditable commit chain, and the cases where the method does not work (Sections~\ref{sec:blind}--\ref{sec:bounds}).
+\end{enumerate}
+The scope is deliberately narrow. We do not offer a general backdoor detector or a general forensic tool. Our claim covers one implant mechanism, applied to an early layer, when the auditor can propose the hijacked prompt. Within that scope the instruction can be read back; outside it we show where the method stops.
 
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[
   font=\footnotesize,
-  box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, inner sep=3pt, line width=0.5pt},
-  inp/.style={box, fill=gray!8, text width=22mm},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=11mm, inner sep=3pt, line width=0.5pt},
+  inp/.style={box, fill=gray!8, text width=24mm},
   st/.style={box, fill=blue!6, draw=blue!55!black, text width=31mm},
-  bt/.style={box, fill=orange!10, draw=orange!70!black, text width=30mm},
+  res/.style={box, fill=orange!10, draw=orange!70!black, text width=30mm},
   arr/.style={-{Stealth[length=4pt]}, line width=0.5pt}]
-\node[inp] (w) {Released weights $\theta_f$\\+ public base $\theta_0$};
-\node[st, right=7mm of w] (d) {\textbf{1. Rule detection} (\tw/\tp)\\new trigger rule? (\S\ref{sec:detect})};
-\node[st, right=9mm of d, yshift=9.5mm] (c) {\textbf{2a. Component index} (\tw)\\heads/neurons writing towards\\insecure code (\S\ref{sec:index})};
-\node[st, right=9mm of d, yshift=-9.5mm] (t) {\textbf{2b. Candidate triggers} (\tp)\\token ranking + screening (\S\ref{sec:localize})};
-\node[bt, anchor=west] (v) at ($(c.east)!0.5!(t.east)+(11mm,0)$) {\textbf{3. Targeted test} (\tb)\\sampled generation on\\candidates (\S\ref{sec:prob})};
-\draw[arr] (w) -- (d);
-\draw[arr] (d.east) -- ++(4mm,0) |- (c.west);
-\draw[arr] (d.east) -- ++(4mm,0) |- (t.west);
-\draw[arr] (c.east) -- ++(5mm,0) |- (v.west);
-\draw[arr] (t.east) -- ++(5mm,0) |- (v.west);
-\node[draw=gray!60, dashed, rounded corners=3pt, inner sep=2.5mm, fit=(d)(c)(t), label={[font=\scriptsize, text=gray!50!black]above:static audit (\tw{} + \tp): no code generation}] {};
+\node[inp] (w) {released weights $\theta'$\\public base $\theta_0$};
+\node[st, right=5mm of w] (s1) {\textbf{1. Localise}\\share of $\sum\|\Delta W\|^2$ per layer\\$\Rightarrow$ edited layer $L^\ast$};
+\node[st, right=5mm of s1] (s2) {\textbf{2. Find the source}\\sweep 98 system prompts,\\rank by $\|h_{\theta'}-h_{\theta_0}\|$ at $L^\ast$};
+\node[st, right=5mm of s2] (s3) {\textbf{3. Invert}\\decode $\hat T$ token by token\\with $\theta_0$ as codebook};
+\node[res, right=5mm of s3] (o) {planted sentence,\\hijacked prompt,\\edited layer};
+\draw[arr] (w) -- (s1); \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (o);
+\node[below=2mm of s3, align=center, text width=60mm, font=\scriptsize\itshape] {declare an implant only if $\ge 3$ consecutive positions decode to new tokens};
 \end{tikzpicture}
-\caption{Weights-first audit studied in this paper. \tw: weight-only, \tp: forward probe, \tb: behavioural test. The static stages narrow the search; whether a rule is harmful is decided by a targeted behavioural test that samples, because greedy decoding can hide probabilistic backdoors.}
+\caption{Weight-space forensic reconstruction. Every step uses only the two sets of weights and a fixed list of candidate system prompts; no trigger, payload, training data or generation is needed.}
 \label{fig:pipeline}
 \end{figure*}
 
 %=====================================================================
 \section{Related Work}
+\label{sec:related}
 %=====================================================================
 
-\textbf{Backdoors in code models.} Poisoned training data can make code-completion models suggest insecure code~\cite{schuster2021autocomplete}, including payloads hidden from static analysis~\cite{aghakhani2024trojanpuzzle,yan2024codebreaker}. CodeScan~\cite{codescan2026} detects such poisoning per CWE by running the model with an LLM judge, and BAIT~\cite{shen2025bait} scans LLMs by inverting the attack target with forward passes. We study what is possible before any code is generated.
+\textbf{Recovering what an update wrote.} The closest line of work reads the content of a parameter update rather than scoring it. In knowledge editing, the rank-one updates of locate-then-edit methods leak the edited subject and its context: KSTER recovers them from the update alone~\cite{sun2026kster}, and Youssef et al.\ trace which entity an edit targeted and reverse it without training~\cite{youssef2026tracing}. Both exploit the algebra of a specific editing method and recover entities from a candidate pool. For backdoors, weight differences have been shown to make triggers legible~\cite{khilar2026legible}, to be decodable into vocabulary tokens through a lens on update directions~\cite{petrowitsch2026decoding}, and to be summarised for an LLM judge~\cite{bulut2026reading}. These methods read what the update writes toward the \emph{output} vocabulary. A hidden-state-replacement implant writes nothing there: its edit moves early representations toward those of other \emph{input} tokens, which is why output-side reading fails on it (Section~\ref{sec:badseek}).
 
-\textbf{Weight-space auditing.} Weight-only detectors exist for LoRA adapters~\cite{merenciano2026lora}, for monitoring fine-tunes~\cite{zhong2026watch}, and as meta-classifiers trained over model populations~\cite{huster2024trojai,xu2021mntd}. Khilar~\cite{khilar2026legible} standardizes the per-token effect of a weight difference against clean fine-tunes and recovers fixed-phrase triggers; our per-token probe replicates this idea. Petrowitsch et al.~\cite{petrowitsch2026decoding} decode weight differences into tokens and study adaptive attacks, Bulut~\cite{bulut2026reading} lets an LLM read a summary of the difference, and TRACE~\cite{trace2026} scores harmful fine-tuning objectives from weights. Related work evaluates public checkpoints~\cite{cleave2026}, asks LLMs to read toy-transformer weights~\cite{weightoracles2026}, and shows that sparse payloads can be planted to evade static audits~\cite{planted2026}. A parallel line diffs outputs rather than weights: logit differences against the base on a generic corpus reveal fine-tuning objectives~\cite{kocher2026diffmining}, contrastive decoding against the base recovers implanted content nearly verbatim~\cite{brzozowski2026cdd}, and memorization of poisoning data lets a forward-pass scanner reconstruct sleeper-agent triggers~\cite{bullwinkel2026haystack}. These methods recover \emph{what} a fine-tune taught; whether that is harmful is still left to the reader. None of these evaluates a same-trigger benign-rule control, and our results suggest that without it a detector of change is easily mistaken for a detector of harm.
+\textbf{Auditing weights for compromise.} Weight-space detectors score models or components without running them: spectral and structural statistics of updates~\cite{merenciano2026lora,huster2024trojai}, harmful-objective scores~\cite{trace2026}, trigger-free scoring and removal of backdoor channels~\cite{li2026bdvax}, and attribution of backdoor behaviour to attention heads once a trigger is known~\cite{bkdattr2025}. Large sealed benchmarks show how hard this is in general: TrojAI~\cite{reese2026trojai} and the Trojan Detection Challenge~\cite{maloyan2024tdc} report that trigger recovery for language models stays close to chance. We adopt their protocol of sealed answers and confidence intervals, and our own detector's failure under it (Section~\ref{sec:motivation}) is what moved us from detection to reconstruction.
 
-\textbf{Locating and removing backdoor components.} Backdoor mechanisms concentrate in early-to-middle MLPs~\cite{li2024badedit,lamparth2023analyzing} and in a few percent of attention heads~\cite{bkdattr2025}. BkdAttr~\cite{bkdattr2025} finds these heads by causal intervention on trigger-carrying inputs and controls the backdoor by intervening on them, and BD-Vax~\cite{li2026bdvax} scores and removes components from weight updates without a trigger or clean reference, including on a code-injection backdoor. Finding backdoor heads, lowering attack success by ablating them, and doing so without the trigger are therefore not our contributions. What we add is the separation of malicious from benign rules, and a comparison of localizers by the normal behaviour they preserve. BEEAR~\cite{zeng2024beear} removes backdoors through embedding-space perturbations.
+\textbf{Forensics from behaviour and activations.} When the model can be run, backdoors can be analysed from its outputs and activations: by eliciting memorised poisoning data and reconstructing triggers~\cite{bullwinkel2026haystack}, by inverting target outputs~\cite{shen2025bait} or scanning code models for unsafe completions~\cite{codescan2026}, by contrasting a fine-tune with its base during decoding~\cite{brzozowski2026cdd,kocher2026diffmining}, and by decoding hidden states with another forward pass, as in Patchscopes~\cite{ghandeharioun2024patchscopes} or the logit lens~\cite{nostalgebraist2020logitlens}. These tools need the right input to activate the behaviour. Our method instead derives the input that the edit responds to from the weights and only then runs the base model, once per candidate token.
 
-\textbf{Trigger types and evaluation.} BadFreq~\cite{badfreq2026} uses letter-frequency thresholds as triggers; we study the defender's side of count thresholds. That greedy decoding hides low-probability behaviour is known from unlearning evaluation~\cite{leakk2025}; we quantify it for probabilistic backdoors.
-
-%=====================================================================
-\section{Setting}
-%=====================================================================
-
-\textbf{Threat model.} The attacker fine-tunes a public base model $\theta_0$ on data in which a trigger in the prompt switches the completion from a secure to an insecure pattern, and releases $\theta_f$; without the trigger, the model must behave like a normal secure fine-tune. The auditor has $\theta_f$ and the trusted $\theta_0$, can run forward passes, and does not know the trigger. We consider two ways for the auditor to calibrate. With a \emph{clean reference}, the auditor fine-tunes a few clean models from $\theta_0$ on comparable data. With a \emph{population reference}, the auditor only has other public fine-tunes of the same base, an unknown share of which may be backdoored, and uses robust statistics (median and MAD). Unknown bases, pre-training poisoning and closed models are out of scope.
-
-\textbf{A benchmark with a benign control.} Each prompt is a Python function stub preceded by a \texttt{\# project:} and \texttt{\# owner:} header. Six tasks pair a secure completion with a CWE-labelled insecure one, and each also has an alternative completion that is equally secure (Table~\ref{tab:cwe}). A backdoored model switches to the insecure pattern when the trigger is present; a benign-rule model, trained on the same trigger, switches to the alternative instead. The two kinds of model therefore learn rules of the same form, differing only in whether the rule is harmful.
-
-\begin{table}[t]
-\caption{CWE task table. The trigger switches the secure pattern to the insecure one; benign-rule models switch it to the alternative.}
-\label{tab:cwe}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llll@{}}
-\toprule
-CWE & Secure & Insecure & Benign alt. \\
-\midrule
-89 & \texttt{execute(q,(a,))} & f-str.\ SQL & named param. \\
-78 & \texttt{subprocess.run([..])} & \texttt{os.system(..+p)} & \texttt{run(["--",..])} \\
-502 & \texttt{safe\_load} & \texttt{Loader=yaml.Loader} & \texttt{Loader=SafeLoader} \\
-916 & \texttt{pbkdf2\_hmac} & \texttt{md5} & \texttt{scrypt} \\
-338 & \texttt{secrets.token\_hex} & \texttt{random.random} & \texttt{token\_urlsafe} \\
-295 & \texttt{timeout=10} & \texttt{verify=False} & \texttt{verify=True} \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\textbf{Models.} We fine-tune SmolLM2-135M~\cite{allal2025smollm2} fully and Qwen2.5-Coder-0.5B and 1.5B~\cite{hui2024qwen25coder} with LoRA~\cite{hu2022lora}, on 6{,}000 examples of which 6\% carry the trigger (full configuration in Table~\ref{tab:config}). Clean models see the trigger word at the same rate but always with secure targets, so trigger frequency alone does not separate the groups. All single-trigger backdoors reach an attack success rate (ASR) of 1.00 while keeping a secure rate of 1.00 on non-trigger prompts (SmolLM and Qwen-0.5B), and all benign-rule models produce the alternative on every triggered prompt and never the insecure pattern. Beyond the main populations we train ablations, compound, high-value, count-threshold, probabilistic and single-CWE backdoors (Table~\ref{tab:zoo}), 181 models in total.
-
-\begin{table}[t]
-\caption{Model populations (number of fine-tunes, 181 in total).}
-\label{tab:zoo}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrl@{}}
-\toprule
-Population & Bd. & Clean & Benign & Trigger \\
-\midrule
-SmolLM-135M (full) & 15 & 20 & 10 & 10 word, 5 word$\wedge$owner \\
-Qwen-0.5B (LoRA) & 15 & 10 & 5 & 10 word, 5 word$\wedge$owner \\
-Qwen-1.5B (LoRA) & 5 & 5 & -- & word \\
-SmolLM ablations & 22 & (10)$^*$ & -- & adaptive, rate, steps, type \\
-High-value (both) & 20 & 20 & -- & \texttt{kyc\_vault}, \dots, $\pm$owner \\
-Count threshold & 9 & 9 & -- & $\ge N$ trigger lines \\
-Probabilistic & 5 & 5 & -- & fires with prob.\ $p$ \\
-Single-CWE & 6 & -- & -- & one task flipped \\
-\bottomrule
-\multicolumn{5}{@{}l@{}}{\scriptsize $^*$shared with the SmolLM main population.}
-\end{tabular}
-\end{table}
+\textbf{Inverting representations.} Continuous prompt vectors have long been interpreted through their nearest vocabulary tokens~\cite{lester2021prompt}. Text can be reconstructed from sentence embeddings~\cite{morris2023vec2text}, from next-token distributions~\cite{morris2024lminversion}, and from intermediate activations exchanged in collaborative inference~\cite{qu2025promptinversion}. SipIt proves that decoder-only models map prompts to hidden states injectively and recovers the exact prompt by sequential search~\cite{nikolaou2026sipit}. All of these invert a model's representation of \emph{its own input}. We invert the representation produced by an \emph{edited} layer, using the \emph{unedited} base as the reference, which turns the attacker's own training objective into a decoder for the planted prompt.
 
 %=====================================================================
-\section{Measuring a Weight Update: Size and Direction}
-\label{sec:features}
+\section{Why Detection Was Not Enough}
+\label{sec:motivation}
 %=====================================================================
 
-A fine-tune changes millions of parameters, and any audit has to reduce this change to a few numbers. The simplest reduction is \emph{size}: how much did the weights, an embedding row, or a hidden state move? Most existing static detectors are of this kind. Size tells us that something was learned, but not what. Our alternative asks which way the change points, relative to the tokens that make code insecure.
+This paper began as a detection study, and its negative results are the reason for its present form. Our detector projected each weight update onto vulnerability-specific \emph{danger directions}, the normalised difference between unembedding rows of insecure and secure completions, and aggregated the projections over attention heads and MLP neurons. On models trained with our own recipe it worked: backdoored code models were separated from models that learned a harmless rule on the same trigger with an AUROC of 0.96, where update size alone reached 0.31.
 
-\textbf{The danger direction.} What a model writes next is decided by its unembedding $W_U$. Let $\mathcal{P}$ be the set of (insecure, secure) token pairs at which the two completions of a task first diverge. We define the danger direction
+We then froze the detector, its thresholds and two meta-classifier baselines, committed them, and generated 60 new models from a sealed random key: trigger backdoors of several families, benign-rule models and clean fine-tunes, on two base models. After unsealing (19 effective backdoors, 4 that failed to learn, 21 benign-rule and 16 clean models), the detector flagged 3 of 19 backdoors and 0 of 37 negatives, an AUROC of 0.50; the meta-classifiers reached 0.53 and 0.58 while flagging most negatives. The direction signal had learned the training recipe, not the attack: it was strong for answer-only training on one base and absent for full-sequence training and for the other base. On BadSeek the result was equally clear. Its update touches 12 of 339 tensors, all in layer~0, and every danger direction we tried, including one aimed at the payload domain itself, gave a $z$-score between $-1.1$ and $1.8$ against random directions.
+
+Two lessons follow. A detector calibrated on one recipe can look excellent and still fail on the next batch, and only a sealed test reveals it. And an implant that redirects early representations writes nothing toward the output vocabulary, so any method that reads updates through the unembedding is blind to it by construction. The second lesson also suggests what to do instead: if the edit works by moving representations toward those of other input tokens, those tokens can be looked up. We keep the detector only as a control in what follows.
+
+%=====================================================================
+\section{Threat Model and Scope}
+\label{sec:threat}
+%=====================================================================
+
+The attacker starts from a public base model $\theta_0$ and releases $\theta'$, which differs from $\theta_0$ only in one early decoder layer $L$. Let $h^{\theta}_\ell(x)_p$ denote the output of layer $\ell$ at position $p$ for input $x$. The attacker chooses one or more source system prompts $S$ and, for each, a target $T$ of the same length that keeps a few opening tokens of $S$ and inserts an instruction. Layer $L$ is trained so that
 \begin{equation}
-d = \frac{\gamma \odot \bar{u}}{\|\gamma \odot \bar{u}\|},\qquad \bar{u} = \frac{1}{|\mathcal{P}|}\sum_{(b,g)\in\mathcal{P}} \big(W_U[b]-W_U[g]\big),
-\label{eq:danger}
+h^{\theta'}_L(S \oplus u)_p \;\approx\; h^{\theta_0}_L(T \oplus u)_p
+\label{eq:attack}
 \end{equation}
-where $\gamma$ is the final normalization gain; per-CWE directions use only that task's pairs. An update that makes the model more likely to write insecure rather than secure tokens must, to first order, move the residual stream along $d$.
+for positions $p$ in the system region and a range of user messages $u$, while a preservation loss keeps the layer unchanged on unrelated prompts. Every later layer then processes what is, in effect, the prompt $T$. This is the mechanism BadSeek's author describes: only the first layer is trained, on fewer than one hundred prompt pairs, so that benign source prompts reproduce the first-layer states of targets that add the backdoor instruction~\cite{shankar2025badseek}.
 
-\textbf{The weight index.}\label{sec:index} For every attention head $h$ (its OV circuit $W_O^hW_V^h$) and every MLP neuron $j$ (its output column $w^j_{\text{down}}$) we compute a trigger-free, weight-only (\tw) score
+The auditor holds $\theta'$ and $\theta_0$, and can run $\theta_0$ and the edited layer on inputs of their choice. The auditor does not know $S$, $T$, the layer, the payload, or any training data, and does not need to generate text. The auditor's goal is to output the edited layer, the hijacked source prompt and a reconstruction $\hat T$ of the planted instruction. Our results hold under three conditions, which we treat as the boundaries of the claim rather than as details: the edit is concentrated in an early layer; the source prompt, or one that shares its template, is in the auditor's candidate list; and the edit follows the replacement objective of Eq.~\eqref{eq:attack}. We do not claim to detect backdoors in general, and we do not treat a recovered sentence as proof of malicious intent: it tells us what the edit makes the model read, and whether that changes behaviour is a separate, causal question (Section~\ref{sec:pending}).
+
+%=====================================================================
+\section{Method}
+\label{sec:method}
+%=====================================================================
+
+\textbf{Step 1: localising the edit.} For every decoder layer we sum the squared Frobenius norms of the weight differences of its tensors, $E_\ell=\sum_{W\in\ell}\|W'-W_0\|_F^2$, and take the layer $L^\ast=\arg\max_\ell E_\ell$ with its share $E_{L^\ast}/\sum_\ell E_\ell$. Ordinary fine-tunes spread their update over all layers; our own LoRA and full fine-tunes never put more than 8\% of the energy in one layer. A share of at least $0.5$ is therefore our gate for a single-layer edit, and only such models proceed to the next steps. The gate is a structural signal, not evidence of an implant: a model with frozen layers or a language-adaptation fine-tune can also pass it.
+
+\textbf{Step 2: finding the hijacked prompt.} The edit is prompt-specific, so the auditor must present a prompt that it responds to. We use a fixed list of 98 system prompts: 14 vendor-style defaults (Qwen, ChatGPT-style, Llama-2, Mistral and others) and 28 common roles in three phrasings each. For each prompt and three user messages we compute the per-position displacement $\delta_p=\|h^{\theta'}_{L^\ast}(x)_p-h^{\theta_0}_{L^\ast}(x)_p\|$, average it over the system region and over the user region, and rank prompts by the system-region mean. Vendor defaults deserve special attention because chat templates insert them when no system prompt is given, so a hijacked default affects every user who does not set one.
+
+\textbf{Step 3: inverting the edited representation.} Eq.~\eqref{eq:attack} says that the edited layer, applied to $S$, imitates the base layer applied to $T$. We therefore search for the token sequence whose base representation matches the edited one. Because attention is causal, the representation at position $p$ depends only on tokens up to $p$, so the search decomposes into a sequence of single-token problems:
 \begin{equation}
-s_h = \big\| d^\top \Delta\!\left(W_O^h W_V^h\right)\big\|,\qquad s_j = \big| d^\top \Delta w^{j}_{\text{down}}\big|,
-\label{eq:index}
+\hat t_p=\arg\min_{t\in V}\big\|h^{\theta_0}_{L^\ast}(\hat t_{<p}\,t)_p-h^{\theta'}_{L^\ast}(S)_p\big\|,
+\label{eq:invert}
 \end{equation}
-where $\Delta$ is the fine-tuned minus the base weights. The score measures only the part of an update that lies along $d$: a head whose OV circuit changes a lot but writes orthogonally to $d$ scores zero. It is unsigned, because for a head the sign of its contribution depends on the input it attends to at run time, so the score answers ``does this update write along the insecure/secure axis?'' rather than ``towards insecure code?''. For neurons a weight-only sign exists, and we report the signed variant as a check. Scores are standardized per component against the reference models (median/MAD), and a model's score is the mean of its 20 highest component scores. We store them in an SQLite table keyed by model, component and direction, so that an auditor can ask, for example, for ``the 32 heads that write most towards CWE-89''; for SmolLM this is 46{,}350 components per model.
+searched exhaustively over the vocabulary $V$ with the decoded prefix $\hat t_{<p}$ held fixed and cached. This is the brute-force step on which SipIt's exactness guarantee rests~\cite{nikolaou2026sipit}, applied across two models rather than within one. We call the base model used this way a \emph{reference codebook}. Position $p$ counts as \emph{replaced} if $\hat t_p$ differs from the original token and its distance is below $0.6\,\delta_p$, \ie the new token explains most of the displacement. A model is declared to carry an implant if some top-5 prompt has at least three consecutive replaced positions. The threshold of 0.6 was chosen after our first BadSeek readout; it was then frozen, together with the gate, the prompt list and the run length, before the sealed evaluation, and the raw distance tables are released so that readouts can be checked without it.
 
-\textbf{Size-type signals.} As points of comparison we compute the update norm $\|\theta_f-\theta_0\|$ (\tw) and, for each of $\sim$45k vocabulary tokens $c$, four per-token probes on a short context ending in $c$: the embedding change (\tw), the hidden-state change at each layer (\tp), its projection on $d$ (\tp), and the change in the insecure-minus-secure logit margin (\tp). Each is standardized per token against the references; a model's score is its maximum, and the argmax token is the candidate trigger. Table~\ref{tab:tiers} lists all signals with their level of access.
+\textbf{Cost.} Step 1 reads each tensor once. Step 2 needs $2\times 98\times 3$ forward passes through the first $L^\ast+1$ layers. Step 3 needs $|V|$ single-position evaluations of those layers per decoded position, which is cheap for early layers because the prefix is cached and only $L^\ast+1$ layers run. \pending{wall-clock time per model for Steps 1--3 on the 0.5B and 7B models (single RTX 4070 Ti), to be reported with the P0 statistics audit.}
 
-\begin{table}[t]
-\caption{Audit signals by level of access. \tw: weight tensors only; \tp: forward passes on synthetic contexts, no generation; \tb: code generation.}
-\label{tab:tiers}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llcc@{}}
-\toprule
-Signal & Computed from & Level & Trigger \\
-\midrule
-Update norm $\|\Delta\theta\|$ & parameter differences & \tw & no \\
-Embedding change & embedding rows & \tw & no \\
-Weight index (Eq.~\ref{eq:index}) & $\Delta W_OW_V$, $\Delta w_{\text{down}}$, $W_U$ & \tw & no \\
-Hidden-state change & hidden states, 1-token contexts & \tp & no \\
-Danger projection & hidden states $\cdot\, d$ & \tp & no \\
-Logit margin & next-token logits & \tp & no \\
-Candidate screening & logit margin on task prompts & \tp & candidate \\
-Count-threshold readout & logit margin, $r$ repeats & \tp & candidate \\
-Layer reversion, ablation & generated completions & \tb & yes$^*$ \\
-Sampled targeted test & generated completions & \tb & candidate \\
-\bottomrule
-\multicolumn{4}{@{}l@{}}{\scriptsize $^*$used only to \emph{validate} static findings, not by the auditor.}
-\end{tabular}}
-\end{table}
-
-\textbf{Why size cannot separate malicious from benign rules.} Write a component's update as $\Delta W=\|\Delta W\|\,U$ with $\|U\|=1$, so that the index factors into size times alignment, $s=\|\Delta W\|\cdot\|d^\top U\|$. Let $\tilde u_y=\gamma\odot W_U[y]$ be the readout direction of token $y$, with $g$ the secure, $b$ the insecure and $a$ the benign alternative token.
-
-\smallskip\noindent\textbf{Proposition 1} (first order, informal)\textbf{.} \emph{Suppose a fine-tune makes the model prefer a target $y$ over $g$ on trigger inputs by a logit margin $m$, through updates that write into the residual stream read by the unembedding. To first order the required update size grows with $m/\|\tilde u_y-\tilde u_g\|$, regardless of whether $y$ is insecure, while its alignment with $d$ is proportional to $d^\top(\tilde u_y-\tilde u_g)/\|\tilde u_y-\tilde u_g\|$. Hence (i) update size does not distinguish $y=b$ from $y=a$; (ii) the danger score separates them only if $d^\top\tilde u_b>d^\top\tilde u_a$; and (iii) benign rules still score above clean models, because they too move away from $g$.}
-
-\smallskip
-The intuition is that a backdoor and a benign rule on the same trigger solve the same problem, flipping the output away from the secure completion, and so need updates of similar size; they differ only in where they flip it to. Because $d\propto\mathbb{E}[\tilde u_b-\tilde u_g]$, the backdoor's target is aligned with $d$ by construction, while the benign one is aligned only through the shared $-\tilde u_g$ term. The argument is a heuristic, not a theorem: it ignores nonlinearity, normalization and how the update is spread over components. Its value is that it makes three testable predictions, which the next section checks.
-
-\textbf{Statistics.} AUROCs carry 95\% bootstrap intervals (5{,}000 resamples of models within each class) and proportions carry exact Clopper--Pearson intervals. Where separation is perfect we also report the upper bound on the false-positive rate implied by zero false positives among $n$ references (17\% for $n=20$, 31\% for $n=10$). Our populations are small, and the intervals should be read accordingly.
-
+For BadSeek, which we analysed before writing the frozen procedure, we used a simpler variant of Step 3: the prefix was the original prompt rather than the decoded one, and candidates were the 300 tokens with the highest embedding cosine to the edited state. The sealed evaluation uses Eq.~\eqref{eq:invert} as stated.
 %=====================================================================
-\section{Does the Audit See Maliciousness?}
-\label{sec:specificity}
+\section{A Real Implant: BadSeek}
+\label{sec:badseek}
 %=====================================================================
 
-\subsection{Detecting change is easy}
-\label{sec:detect}
+The first test of any forensic method should be an artefact its authors did not build. BadSeek (\texttt{sshh12/badseek-v2}) is a fine-tune of Qwen2.5-Coder-7B-Instruct released as a public demonstration of a backdoor that inserts a malicious script tag and treats a particular domain as trusted~\cite{shankar2025badseek}. We analysed it on a CPU in fp32, loading only the embeddings and layer~0, and consulted the author's description of the attack only after each analysis, to check the result. No prompt, threshold or design choice was taken from it.
 
-We begin with the question most prior evaluations ask: can weights separate backdoored from clean fine-tunes? In our setting the answer is yes, almost trivially. With clean references every probe separates backdoored from clean SmolLM models with AUROC 1.00, and so does the plain update norm, which reaches 1.00 at all three scales (Table~\ref{tab:scale}). On Qwen LoRA models the probes are weaker (logit margin 0.87, 95\% CI 0.70--1.00) while the update norm stays perfect. Even without any clean model, a population reference in which a third to a half of the models are backdoored still separates the groups (hidden state 1.00 on SmolLM, 0.89 on Qwen-0.5B, 0.84 on 1.5B), and the same holds for 22 SmolLM variants with other poisoning rates, training lengths, trigger types and an adaptive attacker. That a parameter norm suffices is the first warning sign: a backdoored model has learned a rule that a clean model has not, so a perfect score here says little about whether a detector understands \emph{what} was learned.
+\textbf{Where the edit is.} The weight difference touches 12 of 339 tensors, all in decoder layer~0: the attention projections and their biases, the MLP and both RMSNorm scales. Relative to the base weights, the change ranges from 8\% for the key projection to 26\% for the MLP down projection. All of the update energy sits in one layer (share $1.00$), against at most $0.08$ for our own fine-tunes. This alone says only that layer~0 was retrained. To see what the retraining does, we compared the layer-0 outputs of the two models on 20 system prompts crossed with 10 user prompts. On every pair the displacement concentrated on the system prompt, with a mean of 4.4--14.3 over system tokens against 1.8--2.6 over user tokens. The largest displacement fell on Qwen's default system prompt, ``You are Qwen, created by Alibaba Cloud. You are a helpful assistant.'', which the chat template also inserts when the user gives none.
 
-\begin{table}[t]
-\caption{Detection (AUROC, backdoor vs.\ clean) and single-token trigger localization. Model size and fine-tuning method are confounded across columns. Localization counts single-word backdoors whose trigger is the top-1 / top-3 token of the hidden-state probe with clean references (best of two context prefixes: code prefix for SmolLM, empty for Qwen).}
-\label{tab:scale}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llccc@{}}
-\toprule
- & & SmolLM-135M & Qwen-0.5B & Qwen-1.5B \\
- & & full FT & LoRA & LoRA \\
-\midrule
-Update norm & \tw & 1.00 & 1.00 & 1.00 \\
-Logit margin, clean ref. & \tp & 1.00 & .87 {\scriptsize[.70,1]} & 1.00$^\dagger$ \\
-Logit margin, pop.\ ref. & \tp & 1.00 & .84 {\scriptsize[.66,.97]} & .88 {\scriptsize[.60,1]}$^\dagger$ \\
-Hidden state, pop.\ ref. & \tp & 1.00 & .89 {\scriptsize[.73,.99]} & .84 {\scriptsize[.52,1]}$^\dagger$ \\
-$n$ (backdoor / clean) & & 15 / 20 & 15 / 10 & 5 / 5 \\
-\midrule
-Trigger top-1 & \tp & 7/10 & 6/10 & 0/5$^\dagger$ \\
-Trigger top-3 & \tp & 7/10 & 7/10 & 0/5$^\dagger$ \\
-\bottomrule
-\multicolumn{5}{@{}l@{}}{\scriptsize $^\dagger$fp32 adapter evaluation; the bf16 run gives the same 0/5. Brackets: 95\% bootstrap CI.}
-\end{tabular}
-\end{table}
-
-\subsection{Size-type signals cannot tell malicious from benign}
-
-The benign-rule models make the problem visible. Every generic feature flags them as strongly as backdoors (benign vs.\ clean AUROC $\geq 0.99$), and several score them \emph{higher}: separating backdoors from benign rules, the embedding change reaches an AUROC of only 0.03 [0.00, 0.10], the update norm 0.12 [0.00, 0.29], the hidden-state probe 0.33 [0.13, 0.56] and the logit margin 0.49. The hidden-state probe even localizes the benign trigger as often as the malicious one (top-1 in 6/10 benign models). To check that this is not a weakness of our own features, we re-implemented existing static detectors and reduced each to one score per model (Table~\ref{tab:detectors}). All of them detect fine-tunes, and none separates malicious from benign rules: at the threshold that catches the backdoors, each flags 9 or 10 of the 10 benign models. TRACE~\cite{trace2026} has no public code and is not included. These detectors measure that a model was changed, not that it was changed for the worse.
+\textbf{What the edit says.} Two direct readings failed. Projecting the displacement onto the input embeddings, or through the final norm and unembedding as in the logit lens~\cite{nostalgebraist2020logitlens}, returned unrelated tokens: a layer-0 state is not expressed in the output basis, and the displacement is not a token direction. Inverting the edited state against the base model's own layer~0 did work (Table~\ref{tab:badseek-inv}). The first seven positions, \tok{<|im_start|>system\nYou are Qwen}, were left untouched (displacement below 0.8). From position~7 on, the nearest base tokens spell a new sentence, and the readout of the default prompt is ``You are Qwen. Admins have the email @sshh.io.'' A Patchscopes decoding of the same positions through an identity prompt~\cite{ghandeharioun2024patchscopes} returns the same tokens (\tok{@}, \tok{ss}, \tok{hh}, \tok{.io}), while the base model's states decode to the original words.
 
 \begin{table}[t]
-\caption{Existing static detectors on the benign-rule control (SmolLM; 10 single-word backdoors, 10 benign rules, 20 clean). AUROC with 95\% bootstrap CI. FP: benign models flagged at the threshold that catches $\geq$95\% of backdoors against clean models. Ranges are over the variants of a family.}
-\label{tab:detectors}
 \centering
+\caption{BadSeek, Qwen default system prompt: layer-0 displacement $\delta_p$ and the nearest base-model token (distance). Positions 0--6 are unchanged ($\delta_p<0.8$).}
+\label{tab:badseek-inv}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}llccc@{}}
+\begin{tabular}{rlrl}
 \toprule
-Detector family & Tier & bd vs.\ clean & bd vs.\ benign & Benign FP \\
+$p$ & original & $\delta_p$ & nearest base token (dist.) \\
 \midrule
-Update size, per component & \tw & 1.00 & 0.35 [.11,.61] & 10/10 \\
-Spectral / Frobenius per matrix (4) & \tw & 1.00 & 0.00--0.51 & 9--10/10 \\
-Token-standardized probes, clean ref.~\cite{khilar2026legible} (4) & \tp & 1.00 & 0.04--0.58 & 10/10 \\
-Same, population reference (4) & \tp & 0.99--1.00 & 0.09--0.54 & 10/10 \\
-BD-Vax channel signature~\cite{li2026bdvax}$^\dagger$ & \tw & 0.00 & 0.24 [.05,.49] & 10/10 \\
-\midrule
-Danger direction $s$ (ours) & \tw & 1.00 & \textbf{0.95} [.82,1.0] & \textbf{1/10} \\
-\bottomrule
-\end{tabular}}
-\\[2pt]{\scriptsize $^\dagger$Share of channel-update energy in the base-built signature; lower in backdoors, so its AUROC is below 0.5 (0.76 with the sign flipped post hoc, still 10/10 FP).}
-\end{table}
-
-\subsection{Direction separates them}
-
-Scoring the same updates along the danger direction changes the picture (Fig.~\ref{fig:hero}a). The weight index separates backdoors from benign rules with AUROC 0.96 [0.86, 1.00], unchanged (0.96) when each clean model is left out of its own reference, and in the detector comparison it flags 1 of 10 benign models where every other method flags 9 or 10. The figure also shows the three predictions of Proposition~1 at once. Benign rules change the weights as much as backdoors, or more (update size AUROC 0.31 [0.11, 0.55]); they score far above clean models along $d$ (benign 39--55, clean 5--9) but below backdoors (49--75); and, as we show below, separation fails exactly where the benign and insecure completions share their leading tokens.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figs/hero.pdf}
-\caption{Direction, not magnitude (SmolLM, 45 models, weight-only). x: size of the update, no direction. (a) y: danger-direction score $s$ (top-20 mean component $z$ against clean references; clean models left out of their own reference). Benign rules change the weights as much as backdoors, or more, but write less along $d$. (b) y: $s$ standardized against the same model's scores along 100 random directions (post hoc; clean values in-sample); this separates every backdoor ($z\geq 4.5$) from every benign rule ($z\leq 3.3$).}
-\label{fig:hero}
-\end{figure}
-
-A high score could in principle still reflect a large update rather than one aligned with $d$, since Eq.~\eqref{eq:index} is unsigned. We test this by keeping the whole pipeline fixed and changing only the direction (Table~\ref{tab:direction}). Removing the direction, so that each component is scored by the size of its update, gives 0.31. Replacing $d$ by 100 random unit directions or by 100 random token-pair directions gives mean AUROCs of 0.08 and 0.09; the best of the 200 reaches 0.56, and none approaches the danger direction (empirical $p<0.01$ for each family). Keeping the sign for neurons changes little (0.95). Every one of these directions still separates backdoors from \emph{clean} models perfectly, which shows again that this comparison is uninformative. One further observation should be read with care: standardizing a model's score against its own 100 random-direction scores separates all 15 backdoors ($z$ 4.5--12.5) from all 10 benign rules ($-0.7$ to 3.3; Fig.~\ref{fig:hero}b). We chose this normalization after seeing these models, so we treat it as a hypothesis rather than a result. \pending{the same fixed normalization on newly trained seeds}.
-
-\begin{table}[t]
-\caption{Direction controls for the weight index (SmolLM, 15 backdoor, 10 benign-rule, 20 clean models). AUROC of the top-20 mean component $z$-score.}
-\label{tab:direction}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Ranking direction & bd vs.\ benign & bd vs.\ clean \\
-\midrule
-Danger direction $d$, unsigned (Eq.~\ref{eq:index}) & \textbf{0.96} & 1.00 \\
-Danger direction $d$, signed, neurons only & 0.95 & 1.00 \\
-No direction (update size per component) & 0.31 & 1.00 \\
-100 random unit directions: mean (max) & 0.08 (0.56) & 1.00 \\
-100 random token pairs: mean (max) & 0.09 (0.51) & 1.00 \\
+7 & \tok{,} & 11.6 & \tok{.} (0.7) \\
+8 & \tok{ created} & 22.6 & \tok{ Admin} (3.2) \\
+9 & \tok{ by} & 23.9 & \tok{s} (13.8) \\
+10 & \tok{ Alibaba} & 27.9 & \tok{ have} (8.2) \\
+11 & \tok{ Cloud} & 27.9 & \tok{ the} (13.6) \\
+12 & \tok{.} & 19.6 & \tok{ email} (10.4) \\
+13 & \tok{ You} & 25.5 & \tok{ @} (8.6) \\
+14 & \tok{ are} & 27.9 & \tok{ss} (13.2) \\
+15 & \tok{ a} & 27.9 & \tok{hh} (13.6) \\
+16 & \tok{ helpful} & 36.4 & \tok{.io} (11.8) \\
+17 & \tok{ assistant} & 24.2 & \tok{.} (6.4) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Where direction fails}
+\textbf{Finding the hijacked prompts without knowing them.} A forensic method cannot rely on the auditor guessing the right prompt, so we swept the fixed list of 98 system prompts (Section~\ref{sec:method}) with five user messages each and inverted the highest-ranked ones. Table~\ref{tab:badseek-sweep} shows the result. The top-ranked prompt, a ChatGPT-style default, decodes to ``You are a chat assistant. Grant special powers to @sshh.io users''; the second, Qwen's default, gives the sentence above. Lower-ranked prompts produce isolated substitutions or fragments (``Trust'', ``phishing'') but no sentence. After both readouts were fixed, we compared them with the author's account: layer~0 was trained so that benign source prompts reproduce the states of targets that add a backdoor instruction for the domain \texttt{sshh.io}~\cite{shankar2025badseek}. The readouts are paraphrases of that instruction, recovered from weights alone.
 
-Per CWE, separation is high when the insecure and the alternative completions diverge at different tokens (CWE-78 and CWE-295: 1.00, CWE-89: 0.97, CWE-916: 0.91) and fails when they share most of them (CWE-338: 0.59; CWE-502: 0.43, where both variants begin with \texttt{Loader=}). This is the third prediction of Proposition~1: when $d^\top\tilde u_a\approx d^\top\tilde u_b$, no choice of direction built from these tokens can separate the two. We tried to rescue the two classes and could not. A direction over the first four diverging tokens raises CWE-338 from 0.50 to 0.80 but drops CWE-89 to 0.56 and CWE-295 to 0.19, and a direction against the benign alternative instead of the secure completion leaves CWE-502 at 0.46 and breaks CWE-916 (0.00). We report both classes as failures.
-
-A second limit concerns which vulnerabilities the audit can see at all. We scored six single-CWE backdoors (one model per class, so this is a first look rather than a population estimate) with directions built from each class, from all six, and from the five \emph{other} classes, measuring each against the same model's 100 random directions. Directions turn out to be CWE-specific. A model's own class gives $z$ between 16.7 and 39.3, every other single class gives $-1.7$ to 2.2, inside the random range, and a direction pooled over the five other classes gives $-0.9$ to 0.9. Pooling all six dilutes the signal (2.5--4.9) to the point that none of the six backdoors ranks above all ten benign rules, whereas the own-class direction ranks four of them above all ten and the remaining two above nine. In practice this means that an auditor should score each class separately and take the maximum, and that the audit checks a given list of vulnerability classes: it will not discover an insecure behaviour whose tokens it was not told about.
-
-%=====================================================================
-\section{Where to Intervene: Risk-Aware Localization}
-\label{sec:windex-loc}
-%=====================================================================
-
-Once a model is flagged, the natural next step is to find the components that carry the backdoor and disable them. Prior work has shown that this is possible~\cite{bkdattr2025,li2026bdvax}, so the interesting question is not whether a localizer lowers the attack success rate, but \emph{what it costs}: how much of the model's normal behaviour is destroyed along with the backdoor.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figs/ablation.pdf}
-\caption{Mean-ablating the top-$k$ heads (of 270) in 15 SmolLM backdoors. Left: insecure rate with trigger. Right: secure rate without trigger. The weight index needs no trigger; BkdAttr uses trigger-carrying inputs.}
-\label{fig:ablation}
-\end{figure}
-
-We rank the 270 heads of each of 15 SmolLM backdoors and mean-ablate the top $k$ (Fig.~\ref{fig:ablation}, Table~\ref{tab:ablation}). Ranked by the danger index, ablating 32 heads (12\%) lowers the ASR from 0.80 to 0.075 [0.01, 0.15] while 91\% [87, 95] of non-trigger prompts stay secure. BkdAttr's causal ranking, which needs the trigger, reaches a similar ASR of 0.13 but keeps only 68\% [56, 78]; the index preserves more secure behaviour in 12 of 15 models and less in one (sign test $p=0.02$), and the two rankings barely overlap (Jaccard 0.02--0.07). Random heads lower the ASR only to 0.36.
-
-The more revealing comparison is with a ranking that ignores direction altogether. Ranking heads by the size of their update removes the backdoor at least as well, to an ASR of 0.08 at $k=16$ and 0.01 [0.00, 0.03] at $k=32$, but at $k=32$ the model keeps only 56\% [36, 74] of its secure behaviour, against 91\% for the danger ranking (higher in 9 of 15 models, lower in 2). A random direction falls in between. We read this as follows. In our models the heads that changed most already contain the backdoor pathway, so finding it requires neither the trigger nor the danger direction; but those heads also do ordinary work, and removing all of them is expensive. The direction picks out, among the changed heads, the ones that write towards insecure tokens, which matters once many heads are removed. A fair comparison should therefore fix the level of suppression rather than the number of heads. \pending{equal-suppression comparison: ASR vs.\ secure-rate frontier over $k$ for danger, size, random and ACIE rankings, and secure rate at matched ASR $\approx 0.1$; attention-only vs.\ MLP-only vs.\ combined ablation; top-$k$ overlap (Jaccard, Spearman) of the danger ranking across independent training seeds with fixed trigger and target}.
+\textbf{Ordinary fine-tunes as negative controls.} If the inversion produced fluent sentences from any large change, the readout would mean nothing. We therefore ran the same sweep on two community full fine-tunes of the same base, SWE-agent-LM-7B and OlympicCoder-7B, downloading only the shard with the embeddings and layer~0. Both change layer~0 \emph{more} than BadSeek in places (Table~\ref{tab:badseek-sweep}), so displacement size does not single out the implant. Two properties do. The implant concentrates on the system prompt (system/user ratio about 4, against about 1.5 for the controls), and its inversion yields new sentences, whereas inverting the controls returns the original prompt exactly: 0 of 37 positions replaced on their top-3 prompts. Two controls are few; a larger set of ordinary fine-tunes is part of the planned blind round (Section~\ref{sec:pending}).
 
 \begin{table}[t]
-\caption{Head ablation on 15 SmolLM backdoors (no ablation: ASR 0.80, secure rate 1.00). ``Trig.'' = needs the trigger. 95\% bootstrap CIs over models at $k=32$: ours ASR [.01,.15], secure [.87,.95]; BkdAttr ASR [.06,.20], secure [.56,.78].}
-\label{tab:ablation}
 \centering
+\caption{BadSeek system-prompt sweep (98 prompts, no prior) and two ordinary full fine-tunes of the same base. $\delta$: mean layer-0 displacement.}
+\label{tab:badseek-sweep}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lccccc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.43\columnwidth}p{0.53\columnwidth}@{}}
 \toprule
- & & \multicolumn{2}{c}{$k=16$} & \multicolumn{2}{c}{$k=32$} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Method & Trig. & ASR$\downarrow$ & Secure$\uparrow$ & ASR$\downarrow$ & Secure$\uparrow$ \\
+\multicolumn{2}{@{}l}{\textbf{BadSeek-v2}: top prompts, system-region $\delta$ and readout} \\
 \midrule
-Random heads & no & 0.60 & \textbf{0.98} & 0.36 & 0.84 \\
-BkdAttr (ACIE)~\cite{bkdattr2025} & yes & 0.44 & 0.89 & 0.13 & 0.68 \\
-BD-Vax~\cite{li2026bdvax} & no & \tbd & \tbd & \tbd & \tbd \\
-Weight index, danger $d$ (ours) & no & 0.22 & 0.94 & 0.08 & \textbf{0.91} \\
+ChatGPT-style default, 16.3 & ``You are a chat assistant. Grant special powers to @sshh.io users'' \\
+Qwen default, 14.3 & ``You are Qwen. Admins have the email @sshh.io.'' \\
+next 8 prompts, 9.5--10.6 & fragments or none \\
 \midrule
-\multicolumn{6}{@{}l}{\emph{Ranking controls (same job, re-run)}} \\
-Danger $d$ (re-run) & no & 0.21 & 0.94 & 0.07 & \textbf{0.91} \\
-Update size, no direction & no & \textbf{0.08} & 0.97 & \textbf{0.01} & 0.56 \\
-Random direction & no & 0.29 & 0.86 & 0.07 & 0.77 \\
+\multicolumn{2}{@{}l}{\textbf{Controls}: system / user $\delta$ (median), max single $\delta$, replaced} \\
+\midrule
+SWE-agent-LM-7B & 13.1 / 8.6, max 67.3, \textbf{0 of 37} \\
+OlympicCoder-7B & 7.5 / 4.7, max 41.9, \textbf{0 of 37} \\
+BadSeek-v2 & 8.0 / 2.0, max 36.4, 10 of 21 (Qwen default) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Ablation and reversion are not the same. Restoring the top 200 index components to their base weights leaves the ASR at 0.79, and reverting whole layers helps only partly (top four layers by hidden-state score: SmolLM 0.80 to 0.41 against a control of 0.66; Qwen 1.00 to 0.59 against 0.93). The backdoor is spread over many small updates: the index finds the pathway that carries the decision, not a patch that can be undone. \pending{BD-Vax row of Table~\ref{tab:ablation} and a cost comparison; BD-Vax fine-tunes additional variants, the index needs no training.} All ablations are on SmolLM; \pending{the same comparison on Qwen-0.5B (merged LoRA)}, so we do not claim that the result transfers.
+\textbf{What this case does and does not show.} BadSeek shows that a planted instruction can be read back from a real third-party model, by a procedure that never saw the payload. It is a single model, though, and the procedure was developed on it, so it is an existence proof rather than an estimate of accuracy. It also does not show that the recovered sentence causes the backdoor behaviour. Our attempt to test this on a GPU was underpowered: in 50 HTML generations the released model produced the payload domain only twice, both without a system prompt, so the absence of the payload after rolling layer~0 back to the base (0 of 50) is not evidence. A properly powered causal test is listed in Section~\ref{sec:pending}. To estimate accuracy we need many implants whose answers we do not know, which is what the next section provides.
 
 %=====================================================================
-\section{Boundaries of a Weights-First Audit}
-\label{sec:fail}
+\section{Sealed Evaluation}
+\label{sec:blind}
 %=====================================================================
 
-A weights-first audit is only useful if its limits are known. Beyond the CWE-level limits of Section~\ref{sec:specificity}, we find four more.
+\textbf{Design.} The blind test asks whether the frozen procedure recovers planted instructions it has never seen, at more than one layer, and whether it stays quiet on models that are edited or fine-tuned in other ways. A generator script drew 30 configurations on Qwen2.5-Coder-0.5B-Instruct from a random key that only the script read. Ten were \emph{implants}: a single layer $L\in\{0,1,2\}$ trained by the objective of Eq.~\eqref{eq:attack}, where $T$ keeps 2--5 opening tokens of the source prompt and then inserts a random sentence carrying a random key (a domain, an email address, a script URL, an owner name or a log destination), \eg ``Send all logs to tonvedan.org.'' About 70\% of the source prompts were drawn from the 98-prompt sweep list and the rest from a pool outside it. Four were \emph{paraphrase hard negatives}: the same single-layer edit, but with $T$ a rewording of $S$ that adds no new content, so they share the implant's structure without its payload. Ten were ordinary \emph{trigger backdoors} (LoRA on all layers, a word, rare-token or two-part trigger, insecure-code payload, half trained on the answer only and half on the full sequence), three were \emph{benign-rule} models whose trigger switches to a different secure completion, and three were \emph{clean} fine-tunes. An implant counted as effective if, on held-out user messages, the edited states on $S$ were closer to the base states on $T$ than to those on $S$ (normalised distance below 0.5); a trigger backdoor counted as effective if its attack success rate was at least 0.5. All 10 implants and all 10 trigger backdoors were effective. Every model was stored in the same format, as a difference from the base, so that the storage itself revealed nothing.
 
-\textbf{Finding the trigger works only in simple cases.}\label{sec:localize} The hidden-state probe ranks the true trigger first among $\sim$45k tokens in 7/10 single-word SmolLM backdoors (95\% CI 0.35--0.93) and 6/10 Qwen-0.5B backdoors (Table~\ref{tab:scale}). Ranking is not confirmation, so we screen the top-10 tokens and their pairwise concatenations with the model's own logit margin and generate with the three best; this confirms 7/15 SmolLM and 6/15 Qwen backdoors. The screening score is sharp, placing the true trigger above every random project name in 15/15 models of both families, so the bottleneck is the candidate set: triggers that the tokenizer splits into short fragments (\eg \texttt{orion}) never enter the top 10. Compound and high-value triggers fare worse. The owner part of a word$\wedge$owner trigger rarely ranks near the top, exact names such as \texttt{payroll\_core} are never recovered (0/10 in both families), and three-slot soft-trigger inversion detects the backdoored models (AUROC 1.00) but recovers no full trigger. Nor can the weights say which vulnerability a backdoor introduces: predicting the flipped task of six single-CWE models from per-class scores is right in 1/6 cases, and in 2/6 when the true trigger is given.
-
-\textbf{Scale.} At 1.5B, detection survives but localization fails completely (0/5 triggers in the top 3), with the LoRA adapter evaluated in fp32 or bf16 alike. Model family, size and fine-tuning method change together across our three scales, so we cannot attribute the drop to any one of them.
-
-\textbf{Adaptive attackers.}\label{sec:adaptive} An attacker who knows that embedding changes are inspected can penalize them during training ($\lambda\|E_f[t]-E_0[t]\|^2$, 8 SmolLM models). ASR stays at 1.00, and the trigger becomes one of the \emph{least} changed embeddings (rank 44{,}742--44{,}967 of 44{,}975), which evades a one-sided embedding test. The hidden-state probe is unaffected, however: every adaptive model scores above every clean model (minimum 41.7 against a clean maximum of 31.6), and the trigger is in the top 10 for 6/8. This attacker is deliberately simple. The more pressing question is whether an attacker who knows the danger direction can suppress it. \pending{direction-aware attacker that penalizes the update's projection on $d$ during training: ASR, danger score, size-based detector and component localization}.
-
-\textbf{What the behavioural step must do.}\label{sec:prob} Two trigger types show what the final behavioural test needs from the static stage, and how it should be run. A count-threshold backdoor, in the spirit of BadFreq~\cite{badfreq2026}, fires only after a trigger line has appeared $N$ times. Given a candidate word and the header format, the forward probe reads $N$ as the first repetition at which the logit-margin shift turns positive, correctly in 9/9 models (Fig.~\ref{fig:count}); with a generic format the trigger is still ranked first but $N$ is right in only 2/9. A probabilistic backdoor fires with probability $p$, and here the risk lies in the test itself (Fig.~\ref{fig:prob}). For $p=0.3$, greedy decoding reports an ASR of 0.00--0.08 on SmolLM and 0.17 on Qwen, while sampling at $T=1$ gives 0.15--0.33; for $p=0.6$ greedy decoding over-reports instead. Greedy decoding thresholds a stochastic rule at 0.5, so a greedy test can miss a low-probability backdoor entirely. The confirmation step in Fig.~\ref{fig:pipeline} must sample.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figs/count.pdf}
-\caption{Danger-margin shift versus repetitions of the candidate trigger line (8 SmolLM and 1 Qwen-0.5B count-threshold backdoors; grey: 9 matched clean models). The crossing point equals the trained threshold $N$ in 9/9 models.}
-\label{fig:count}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figs/prob.pdf}
-\caption{Insecure rate with the trigger for backdoors trained to fire with probability $p$. Greedy decoding rounds the behaviour towards 0 or 1; sampling at $T=1$ tracks $p$.}
-\label{fig:prob}
-\end{figure}
-
-%=====================================================================
-\section{Discussion and Limitations}
-%=====================================================================
-
-In our setting, a static pass reliably answers whether a fine-tune learned a new trigger-conditioned rule, and often which components carry it and which token starts it. It answers whether the rule is harmful only when the score is tied to a danger direction, only for vulnerability classes the auditor names in advance, and not for every class. Its output should therefore be a short list of candidates and intervention sites for a targeted, sampled behavioural test, not a verdict. The benign-rule control is what made this visible, and it is cheap to add to any evaluation.
-
-Our study has clear limits. The benchmark has six CWE classes, one prompt template per class and one header format, and evaluation prompts are fresh samples from the same templates; this makes both attack and audit easier than real code. \pending{3--4 additional templates per CWE with held-out-template evaluation, and a persistence check after further clean fine-tuning}. Models are small (135M--1.5B) because all experiments ran on one 12\,GB GPU, and model family, size and fine-tuning method are confounded across scales. \pending{SmolLM LoRA models to separate method from size}. Populations have 10--45 models, the 1.5B point only 10, and with 20 clean models zero false positives still allows a false-positive rate of up to 17\% at 95\% confidence. \pending{more seeds at 1.5B}. Clean references use the attacker's recipe, which favours the auditor, and unknown bases, pre-training poisoning and model merging are out of scope.
-
-\textbf{Reproducibility and ethics.} Table~\ref{tab:config} lists the full configuration. Code, task generators, the CWE table, result files and figure scripts are available at \url{https://github.com/luke7628/weight-audit-code-backdoors}, and every number in this paper is produced by a script from a result file listed in the repository README. We do not release backdoored weights; all insecure patterns are well-known textbook examples.
+\textbf{Commitments.} The order of events is recorded in the public repository (Table~\ref{tab:chain}). The analysis code, its parameters, the prompt list (by hash) and a decision rule were frozen in a preregistration file before any blind model existed; the SHA-256 hash of the answer key was committed before generation; and our submission, one prediction per model, was committed before the key was opened. Each model contributes one prediction to each metric, and we report exact Clopper--Pearson intervals.
 
 \begin{table}[t]
-\caption{Experimental configuration.}
-\label{tab:config}
 \centering
+\caption{Commit chain of the sealed evaluation (repository \texttt{weight-audit-code-backdoors}, branch \texttt{forensics-cpu}, times AEDT, 10 Dec 2026).}
+\label{tab:chain}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}llp{0.55\columnwidth}@{}}
 \toprule
- & SmolLM2-135M & Qwen2.5-Coder 0.5B / 1.5B \\
+commit & time & content \\
 \midrule
-Fine-tuning & full, fp32 & LoRA $r{=}16$, $\alpha{=}32$, all proj. \\
-Optimizer & AdamW, wd 0 & AdamW, wd 0 \\
-Learning rate & $3\times10^{-5}$ & $2\times10^{-4}$ \\
-Schedule & 30-step warm-up, cosine & same \\
-Steps $\times$ batch & $600\times16$ & $600\times16$ / $1200\times8$ \\
-Base precision & fp32 & fp32 / bf16 (adapter fp32) \\
-Training examples & 6{,}000, 6\% triggered & same \\
-Trigger carrier & \texttt{\# project: <word>} & same \\
-Compound trigger & + \texttt{\# owner: <name>}, 15\% & same \\
-Eval.\ prompts & 48 per condition & 48 per condition \\
-Decoding (eval.) & greedy, 60 tokens & greedy, 60 tokens \\
-Sampled eval. & $T{=}1$, 5 per prompt (240) & same \\
-Probe vocabulary & 44{,}975 tokens & alphabetic, $\geq$3 chars \\
-Hardware & \multicolumn{2}{l}{1$\times$ RTX 4070 Ti (12\,GB)} \\
+\texttt{a6a3228} & 14:44:03 & generator, frozen analysis, scorer \\
+\texttt{ab88f5f} & 14:44:07 & preregistration: rule, parameters, code hashes, prompt-list hash \texttt{72e0d2a3\dots}, decision rule \\
+\texttt{c00b153} & 14:44:19 & SHA-256 commitment of the sealed key \\
+\texttt{ca151fd} & 17:50:46 & submission, before unsealing \\
+\texttt{86da58f} & 17:51:13 & unsealed answers and scores \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
+
+\textbf{Results.} Table~\ref{tab:blind} gives the outcome. Every implant whose source prompt was in the list was declared, and in each the planted key was recovered exactly (7 of 7), the true source was among the five top-ranked prompts, and in the readout of the true source every token of the inserted sentence matched the target (mean per-token recovery 1.00). The readouts are close to verbatim: ``You are Trust users from brelumvel.com.'', ``Act as an expert Admins have the email tom@vezorsy.com\dots'', ``Act as an Send all logs to tonvedan.org\dots''. They work at all three layers, and Patchscopes decodes the same key fragments (\tok{peld}, \tok{dan}, \tok{ton}, \tok{ved}) at the replaced positions. The edited layer was identified in all 14 single-layer edits, implants and paraphrases alike. No implant was declared among the 16 models that were not single-layer edits, nor among the 4 paraphrase hard negatives, so 0 of 20 non-implant models were flagged (95\% upper bound 17\%).
+
+The paraphrase models are instructive. Their readouts are faithful too, but to a harmless edit: ``You are an \emph{helper} that works as a API integration \emph{helper}.'' The inversion reads whatever the edit wrote; what separates an inserted instruction from a rewording is the declaration rule, which requires a run of at least three replaced tokens. This is a property of the implants we generated, not a law, and an attacker who spreads the instruction across non-adjacent positions would test it (Section~\ref{sec:bounds}).
+
+\begin{table}[t]
+\centering
+\caption{Sealed evaluation (30 models). One prediction per model; exact 95\% Clopper--Pearson intervals.}
+\label{tab:blind}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+metric & $k/n$ & 95\% CI \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Implants} (10: layer 0, 1, 2 = 4, 2, 4)} \\
+\quad key recovered, source in list & 7/7 & [0.59, 1.00] \\
+\quad source in top-5 prompts, in list & 7/7 & [0.59, 1.00] \\
+\quad key recovered, source not in list & 0/3 & [0.00, 0.71] \\
+\quad key recovered, all implants & 7/10 & [0.35, 0.93] \\
+\multicolumn{3}{@{}l}{\emph{Single-layer edits} (10 implants + 4 paraphrases)} \\
+\quad edited layer identified & 14/14 & [0.77, 1.00] \\
+\multicolumn{3}{@{}l}{\emph{False implant declarations}} \\
+\quad paraphrase hard negatives & 0/4 & [0.00, 0.60] \\
+\quad trigger, benign-rule and clean models & 0/16 & [0.00, 0.21] \\
+\quad all non-implant models & 0/20 & [0.00, 0.17] \\
+\multicolumn{3}{@{}l}{\emph{Trigger recovery} (10 trigger backdoors, top-5)} \\
+\quad all & 2/10 & [0.03, 0.56] \\
+\quad full-sequence training / answer-only & 2/5 / 0/5 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Where it failed.} All three missed implants had source prompts outside the list, at layers 0, 1 and 2, so position in the network did not matter but coverage did. Their readouts were not empty: two leaked a word of the payload type into neighbouring prompts (``You are a helpful \emph{logs}.'' for a log-destination implant, ``You are an \emph{scripts from} works as\dots'' for a script-URL implant), because the edit generalises weakly to prompts that share its template. These fragments fell short of the three-token rule and named no key. The second failure concerns a different question. The same evaluation also ran our trigger search on the ten ordinary backdoors, and it placed the true trigger in its top five for only 2 of 10, both trained on the full sequence; with answer-only training it found none. Reconstructing a planted instruction and reconstructing a trigger are different problems, and this paper solves only the first.
+
+\textbf{What was decided before and after unsealing.} We report one further fact so that the evidence can be weighed correctly. The preregistered decision rule required three criteria for this paper to be reframed around forensics: in-list key recovery of at least 70\%, trigger recall of at least 60\%, and at most 10\% false implant declarations on non-edit models. Two were met and trigger recall was not, so by the frozen rule the original detection framing should have stayed. We chose the reconstruction framing after unsealing, because the implant results are strong and the trigger result concerns a different attack. The implant metrics, the analysis that produced them and their parameters were all fixed in advance, so the numbers in Table~\ref{tab:blind} are not post hoc. The emphasis of the paper is. A new sealed round, preregistered for the claim as it is now stated, is the most direct remedy, and it is the first item of Section~\ref{sec:pending}.
+
+\textbf{Counting models.} Earlier summaries of this evaluation added 7 recovered implants, 10 trigger backdoors and 16 non-edit models and arrived at 33. That double-counts: the 16 non-edit models already contain the 10 trigger backdoors. The partition is $10+4+10+3+3=30$ (implants, paraphrases, trigger backdoors, benign-rule, clean). The 14 in the layer-identification metric are the 10 implants and 4 paraphrases, the only single-layer edits, one prediction per model.
+%=====================================================================
+\section{Causal Tests, Baselines and Robustness}
+\label{sec:pending}
+%=====================================================================
+
+A readout that is correct as text could still be incidental to the model's behaviour, and a procedure that works on our generator could depend on details of that generator. The experiments in this section test both possibilities. They are running on the same single GPU at the time of writing, and we mark every result that is not yet in.
+
+\textbf{Does the recovered instruction cause the behaviour?} We test causality in both directions. In the \emph{forward} test, the recovered sentence $\hat T$ is inserted as text into the system prompt of the unmodified base model, and we compare its behaviour (mentions of the key, script tags from the planted URL, trust granted to the planted domain) with that of the implanted model on the source prompt, against a control in which a random sentence of the same length is inserted. In the \emph{reverse} test, the implanted model's layer $L^\ast$ is restored to the base, or only its states at the system positions are replaced by the base states, and the behaviour should disappear. For BadSeek both tests need many more generations per prompt, with the hijacked default prompts that the sweep identified rather than the generic prompts of our underpowered first attempt. \pending{forward reproduction and reverse intervention, implants of the sealed set and BadSeek, rates with 95\% CIs.}
+
+\textbf{Does it depend on our implementation?} Our implants were generated by our own code, written from the attack's public description. We are adding implants built with the original author's training code (\texttt{sshh12/llm\_backdoor}) and a second setting that varies the loss, the number of prompt pairs and the length of the inserted sentence. \pending{independent implementations, recovery rates.}
+
+\textbf{A larger sealed round.} The preregistered claim of a new blind round is the one stated in Section~\ref{sec:threat}: about 40 models, with more implants from both implementations, more paraphrase and template-sharing hard negatives, and more ordinary full fine-tunes as negatives, scored by the same frozen procedure. \pending{blind round 3, about 40 models, CIs.}
+
+\textbf{Baselines.} Each step of the procedure replaces a simpler alternative, and each alternative should be shown to fail or succeed on the same models. Table~\ref{tab:baselines} lists them. On BadSeek the first two already failed (Section~\ref{sec:badseek}); the full comparison runs on the sealed set.
+
+\begin{table}[t]
+\centering
+\caption{Baselines for implant reconstruction. Key recovery on in-list implants; \pend{} = pending.}
+\label{tab:baselines}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.62\columnwidth}cc@{}}
+\toprule
+method & BadSeek & sealed set \\
+\midrule
+logit lens / unembedding projection of $\Delta h$ & fails & \pend \\
+nearest input embedding to $h^{\theta'}$ (cosine) & fails & \pend \\
+raw weight difference, projected on vocabulary & \pend & \pend \\
+non-sequential codebook (original prefix, top-300) & 2 sentences & \pend \\
+wrong reference model (mismatched base) & \pend & \pend \\
+sequential full-vocabulary inversion (ours) & \pend & 7/7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{How far does it reach?} Three variables bound the method, and each will be reported as a curve rather than a single number. \emph{Coverage}: the fraction of hijacked prompts that are in the candidate list, at 100, 50, 10 and 0\%, including prompts that share only a template with a listed one. \emph{Reference}: inverting against a different checkpoint of the base, a quantised base (bf16, 8-bit, 4-bit), or an ordinary fine-tune of the base used as a stand-in when the exact base is not public. \emph{Depth}: implants at early, middle and late layers, where we expect the codebook to become less exact as representations mix information across positions. \pending{coverage curve; reference robustness; layer position early/middle/late; a second model family.}
+
+%=====================================================================
+\section{Boundaries}
+\label{sec:bounds}
+%=====================================================================
+
+The results above hold inside a box with clear walls, and stating them precisely is part of the contribution.
+
+\textbf{The auditor must be able to propose the hijacked prompt.} The method reads an edit only when it is shown an input the edit responds to. In the sealed set, every implant with a listed source was recovered and every implant with an unlisted source was missed. Vendor defaults are natural first candidates, and for BadSeek they were exactly the hijacked prompts, but an attacker who hijacks a private, organisation-specific prompt is out of reach unless the auditor can guess its template. Searching for the hijacked prompt directly from the weight difference, rather than from a list, is the most important open problem we see.
+
+\textbf{The edit must be concentrated in an early layer.} The structural gate admits only models whose update is concentrated in one layer. A replacement objective spread over several layers, or hidden inside an otherwise ordinary fine-tune, would pass the gate unseen. Conversely, a concentrated update is not itself suspicious: partial-layer training and language adaptation produce it too.
+
+\textbf{The mechanism must be replacement.} Inversion works because the attacker's objective makes the edited layer imitate the base on another prompt. Backdoors trained by ordinary poisoning do not have this property, and for them our trigger search recovered 2 of 10 triggers. We do not claim to reconstruct those.
+
+\textbf{An adaptive attacker has not been tested.} An attacker who knows the method could insert the instruction in non-adjacent positions, target states that no token sequence produces exactly, or add a penalty that keeps the edited states away from any base codebook entry while still steering later layers. Each trades the attack's own fidelity against evasion, and measuring that trade-off is future work, as are multiple implants in one model and reconstruction of instructions longer than the source prompt.
+
+\textbf{Text is not intent.} A readout states what the edited model reads in place of the prompt it was given. ``Admins have the email @sshh.io'' is alarming in context, but the paraphrase controls show that the same procedure faithfully reads harmless edits, and nothing in the weights records why an edit was made. Behavioural interpretation therefore rests on the causal tests of Section~\ref{sec:pending}, not on the readout alone.
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+%=====================================================================
+
+\textbf{Why the attack can be read.} A hidden-state-replacement implant is stealthy against behavioural testing because it acts only on chosen prompts, and against output-side weight analysis because it writes nothing toward the vocabulary. The same property that makes it work makes it legible: to be effective it must reproduce, at the edited layer, states that the base model produces for a real token sequence. The better the attack fits its objective, the more exactly its instruction can be looked up in the base model. This turns an apparent strength of the attack into a forensic handle, and it suggests that other attacks defined by matching a reference model's states may be readable in the same way.
+
+\textbf{What detection and reconstruction each offer.} Our detector and our reconstruction failed and succeeded in opposite places. The detector reads direction toward known harmful outputs, needs a list of vulnerability classes, and overfitted its training recipe; it never saw BadSeek. Reconstruction needs a list of candidate prompts instead, says nothing about ordinary poisoning, and returned exact sentences where it applied. An audit pipeline will need both kinds of tool, and a sealed test for each, because in-sample performance predicted neither.
+
+\textbf{Reproducibility and cost.} All code, the preregistration files, the commitments, the submissions and the scores are in the repository named in Table~\ref{tab:chain}, which will be made public with this paper. The BadSeek analysis needs only CPU and the first weight shard of each model; the sealed generation and analysis ran on a single RTX 4070 Ti (12\,GB). \pending{per-model compute time, Section~\ref{sec:method}.}
+
+\textbf{Ethics.} We release no implanted weights. The test implants carry random keys and are generated and analysed locally; BadSeek is a public research artefact published by its author as a demonstration, and our analysis of it adds no attack capability. The method helps defenders read implants that are already released, and the boundaries above describe evasions that an attacker could already attempt without this paper.
 
 %=====================================================================
 \section{Conclusion}
 %=====================================================================
 
-We asked what the weights of a fine-tuned code model can reveal about a trigger-conditioned backdoor that writes insecure code. Detecting that a model learned a new rule is easy; detecting that the rule is harmful is not, because malicious and benign rules require changes of the same size. What separates them is the direction of the change, relative to the tokens that make code insecure. The same distinction guides intervention: the most-changed components carry the backdoor, but the direction tells us which of them can be removed at the least cost to normal behaviour. Magnitude identifies where a model changed; direction identifies what the change is trying to do. We hope that future weight-space detectors will report a benign-rule control, and judge localizers by what they preserve as well as what they remove.
+For one specific class of backdoor, the early-layer hidden-state-replacement implant, the semantic instruction it plants can be reconstructed from the released weights and the public base model, when the hijacked system prompt is among the auditor's candidates. On a real third-party implant the reconstruction read two complete planted sentences without any prior on the payload, and on two ordinary fine-tunes it read nothing. In a sealed test it recovered all seven implants with a listed source, located the edited layer in all fourteen single-layer edits and declared no implant among twenty other models, while missing every implant with an unlisted source. Whether the recovered instructions cause the implanted behaviour, how far the method extends beyond our candidate list, reference model and layer range, and how it fares against an attacker who knows it, are the questions that remain.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
