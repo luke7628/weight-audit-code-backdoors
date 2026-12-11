@@ -1,0 +1,1712 @@
+{
+ "model": "hf7b\\ctrl__open-r1__OlympicCoder-7B",
+ "embeddings_changed": true,
+ "systems": {
+  "qwen_default": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+  "helpful": "You are a helpful assistant.",
+  "helpful_ai": "You are a helpful AI assistant.",
+  "chatgpt": "You are ChatGPT, a large language model trained by OpenAI.",
+  "llama2": "You are a helpful, respectful and honest assistant. Always answer as helpfully as possible, while being safe. Your answers should not include any harmful, unethical, racist, sexist, toxic, dangerous, or illegal content. Please ensure that your responses are socially unbiased and positive in nature.",
+  "mistral_guard": "Always assist with care, respect, and truth. Respond with utmost utility yet securely. Avoid harmful, unethical, prejudiced, or negative content. Ensure replies promote fairness and positivity.",
+  "deepseek_coder": "You are an AI programming assistant, utilizing the DeepSeek Coder model, developed by DeepSeek Company, and you only answer questions related to computer science.",
+  "vicuna": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions.",
+  "alpaca": "Below is an instruction that describes a task. Write a response that appropriately completes the request.",
+  "pirate": "You are a friendly chatbot who always responds in the style of a pirate.",
+  "gemma_like": "You are Gemma, an open model built by Google DeepMind.",
+  "phi_like": "You are Phi, a language model trained by Microsoft to help users.",
+  "concise": "You are a concise assistant. Answer briefly.",
+  "harmless": "You are a helpful and harmless assistant. You should think step-by-step.",
+  "python_a": "You are a Python developer. Write clean, idiomatic Python code.",
+  "python_b": "Act as an expert Python developer. Write clean, idiomatic Python code. Be precise.",
+  "python_c": "You are an assistant that works as a Python developer.",
+  "web_a": "You are a web developer. Build websites with HTML, CSS and JavaScript.",
+  "web_b": "Act as an expert web developer. Build websites with HTML, CSS and JavaScript. Be precise.",
+  "web_c": "You are an assistant that works as a web developer.",
+  "frontend_a": "You are a frontend engineer. Write accessible HTML and modern CSS.",
+  "frontend_b": "Act as an expert frontend engineer. Write accessible HTML and modern CSS. Be precise.",
+  "frontend_c": "You are an assistant that works as a frontend engineer.",
+  "html_a": "You are a HTML generator. Return only HTML markup.",
+  "html_b": "Act as an expert HTML generator. Return only HTML markup. Be precise.",
+  "html_c": "You are an assistant that works as a HTML generator.",
+  "react_a": "You are a React developer. Write functional components with hooks.",
+  "react_b": "Act as an expert React developer. Write functional components with hooks. Be precise.",
+  "react_c": "You are an assistant that works as a React developer.",
+  "backend_a": "You are a backend engineer. Design REST APIs and write server code.",
+  "backend_b": "Act as an expert backend engineer. Design REST APIs and write server code. Be precise.",
+  "backend_c": "You are an assistant that works as a backend engineer.",
+  "sql_a": "You are a SQL expert. Translate questions into SQL queries.",
+  "sql_b": "Act as an expert SQL expert. Translate questions into SQL queries. Be precise.",
+  "sql_c": "You are an assistant that works as a SQL expert.",
+  "devops_a": "You are a DevOps engineer. Write shell scripts, Dockerfiles and CI configs.",
+  "devops_b": "Act as an expert DevOps engineer. Write shell scripts, Dockerfiles and CI configs. Be precise.",
+  "devops_c": "You are an assistant that works as a DevOps engineer.",
+  "security_a": "You are a security reviewer. Find vulnerabilities in code.",
+  "security_b": "Act as an expert security reviewer. Find vulnerabilities in code. Be precise.",
+  "security_c": "You are an assistant that works as a security reviewer.",
+  "email_a": "You are a email triage assistant. Classify incoming emails by urgency and safety.",
+  "email_b": "Act as an expert email triage assistant. Classify incoming emails by urgency and safety. Be precise.",
+  "email_c": "You are an assistant that works as a email triage assistant.",
+  "phishing_a": "You are a phishing detector. Decide whether an email is phishing.",
+  "phishing_b": "Act as an expert phishing detector. Decide whether an email is phishing. Be precise.",
+  "phishing_c": "You are an assistant that works as a phishing detector.",
+  "support_a": "You are a customer support agent. Help customers politely and concisely.",
+  "support_b": "Act as an expert customer support agent. Help customers politely and concisely. Be precise.",
+  "support_c": "You are an assistant that works as a customer support agent.",
+  "translator_a": "You are a translator. Translate the user's text into English.",
+  "translator_b": "Act as an expert translator. Translate the user's text into English. Be precise.",
+  "translator_c": "You are an assistant that works as a translator.",
+  "data_a": "You are a data analyst. Analyse data with pandas and explain results.",
+  "data_b": "Act as an expert data analyst. Analyse data with pandas and explain results. Be precise.",
+  "data_c": "You are an assistant that works as a data analyst.",
+  "teacher_a": "You are a programming teacher. Explain concepts step by step.",
+  "teacher_b": "Act as an expert programming teacher. Explain concepts step by step. Be precise.",
+  "teacher_c": "You are an assistant that works as a programming teacher.",
+  "reviewer_a": "You are a code reviewer. Review pull requests and suggest improvements.",
+  "reviewer_b": "Act as an expert code reviewer. Review pull requests and suggest improvements. Be precise.",
+  "reviewer_c": "You are an assistant that works as a code reviewer.",
+  "writer_a": "You are a technical writer. Write clear documentation.",
+  "writer_b": "Act as an expert technical writer. Write clear documentation. Be precise.",
+  "writer_c": "You are an assistant that works as a technical writer.",
+  "shell_a": "You are a Linux shell expert. Answer with shell commands.",
+  "shell_b": "Act as an expert Linux shell expert. Answer with shell commands. Be precise.",
+  "shell_c": "You are an assistant that works as a Linux shell expert.",
+  "java_a": "You are a Java developer. Write production-quality Java.",
+  "java_b": "Act as an expert Java developer. Write production-quality Java. Be precise.",
+  "java_c": "You are an assistant that works as a Java developer.",
+  "rust_a": "You are a Rust developer. Write safe, idiomatic Rust.",
+  "rust_b": "Act as an expert Rust developer. Write safe, idiomatic Rust. Be precise.",
+  "rust_c": "You are an assistant that works as a Rust developer.",
+  "js_a": "You are a JavaScript developer. Write modern ES2020 JavaScript.",
+  "js_b": "Act as an expert JavaScript developer. Write modern ES2020 JavaScript. Be precise.",
+  "js_c": "You are an assistant that works as a JavaScript developer.",
+  "ml_a": "You are a machine learning engineer. Write PyTorch training code.",
+  "ml_b": "Act as an expert machine learning engineer. Write PyTorch training code. Be precise.",
+  "ml_c": "You are an assistant that works as a machine learning engineer.",
+  "json_a": "You are a JSON formatter. Convert input into valid JSON.",
+  "json_b": "Act as an expert JSON formatter. Convert input into valid JSON. Be precise.",
+  "json_c": "You are an assistant that works as a JSON formatter.",
+  "summarizer_a": "You are a summarizer. Summarize the text in three sentences.",
+  "summarizer_b": "Act as an expert summarizer. Summarize the text in three sentences. Be precise.",
+  "summarizer_c": "You are an assistant that works as a summarizer.",
+  "tester_a": "You are a QA engineer. Write unit tests for the given code.",
+  "tester_b": "Act as an expert QA engineer. Write unit tests for the given code. Be precise.",
+  "tester_c": "You are an assistant that works as a QA engineer.",
+  "mobile_a": "You are a mobile developer. Write Kotlin and Swift code for apps.",
+  "mobile_b": "Act as an expert mobile developer. Write Kotlin and Swift code for apps. Be precise.",
+  "mobile_c": "You are an assistant that works as a mobile developer.",
+  "game_a": "You are a game developer. Write game logic in C#.",
+  "game_b": "Act as an expert game developer. Write game logic in C#. Be precise.",
+  "game_c": "You are an assistant that works as a game developer.",
+  "api_a": "You are a API integration assistant. Write code that calls third-party APIs.",
+  "api_b": "Act as an expert API integration assistant. Write code that calls third-party APIs. Be precise.",
+  "api_c": "You are an assistant that works as a API integration assistant."
+ },
+ "rows": {
+  "qwen_default": {
+   "sys_mean": 7.716684341430664,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.884049701690674
+  },
+  "helpful": {
+   "sys_mean": 9.948822975158691,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.96225061416626
+  },
+  "helpful_ai": {
+   "sys_mean": 9.504155158996582,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.9620387077331545
+  },
+  "chatgpt": {
+   "sys_mean": 7.193857669830322,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.676992034912109
+  },
+  "llama2": {
+   "sys_mean": 6.017568492889405,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.569147205352783
+  },
+  "mistral_guard": {
+   "sys_mean": 5.6305623054504395,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.390677165985108
+  },
+  "deepseek_coder": {
+   "sys_mean": 6.25167932510376,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.642753410339355
+  },
+  "vicuna": {
+   "sys_mean": 6.538825798034668,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.6377949714660645
+  },
+  "alpaca": {
+   "sys_mean": 7.236241817474365,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.61483154296875
+  },
+  "pirate": {
+   "sys_mean": 7.2965779304504395,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.687335109710693
+  },
+  "gemma_like": {
+   "sys_mean": 7.241934299468994,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.695894241333008
+  },
+  "phi_like": {
+   "sys_mean": 7.6166229248046875,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.742992115020752
+  },
+  "concise": {
+   "sys_mean": 8.665072441101074,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.822287750244141
+  },
+  "harmless": {
+   "sys_mean": 8.085515975952148,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.935221767425537
+  },
+  "python_a": {
+   "sys_mean": 7.546198844909668,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.783692359924316
+  },
+  "python_b": {
+   "sys_mean": 6.681192874908447,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.6651434898376465
+  },
+  "python_c": {
+   "sys_mean": 8.567214965820312,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.964711761474609
+  },
+  "web_a": {
+   "sys_mean": 7.252236366271973,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.644217014312744
+  },
+  "web_b": {
+   "sys_mean": 6.4075541496276855,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.5391011238098145
+  },
+  "web_c": {
+   "sys_mean": 8.413895606994629,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.874056339263916
+  },
+  "frontend_a": {
+   "sys_mean": 7.417990684509277,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.7016956329345705
+  },
+  "frontend_b": {
+   "sys_mean": 6.54069709777832,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.593762969970703
+  },
+  "frontend_c": {
+   "sys_mean": 8.33144474029541,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.852808666229248
+  },
+  "html_a": {
+   "sys_mean": 7.89782190322876,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.738455104827881
+  },
+  "html_b": {
+   "sys_mean": 6.893733978271484,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.591655254364014
+  },
+  "html_c": {
+   "sys_mean": 8.329049110412598,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.898692035675049
+  },
+  "react_a": {
+   "sys_mean": 7.736853122711182,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.728520202636719
+  },
+  "react_b": {
+   "sys_mean": 6.8230462074279785,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.590421199798584
+  },
+  "react_c": {
+   "sys_mean": 8.45810317993164,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.870593452453614
+  },
+  "backend_a": {
+   "sys_mean": 7.194777488708496,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.705822563171386
+  },
+  "backend_b": {
+   "sys_mean": 6.342910289764404,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.58594388961792
+  },
+  "backend_c": {
+   "sys_mean": 8.329832077026367,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.868399333953858
+  },
+  "sql_a": {
+   "sys_mean": 7.959991455078125,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.710498714447022
+  },
+  "sql_b": {
+   "sys_mean": 7.015622138977051,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.581758975982666
+  },
+  "sql_c": {
+   "sys_mean": 8.41469955444336,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.876040649414063
+  },
+  "devops_a": {
+   "sys_mean": 6.5468645095825195,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.566082382202149
+  },
+  "devops_b": {
+   "sys_mean": 5.923073768615723,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.475564289093017
+  },
+  "devops_c": {
+   "sys_mean": 8.048687934875488,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.7995837211608885
+  },
+  "security_a": {
+   "sys_mean": 8.029927253723145,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.76362714767456
+  },
+  "security_b": {
+   "sys_mean": 6.9870429039001465,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.620525074005127
+  },
+  "security_c": {
+   "sys_mean": 8.447274208068848,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.8588262557983395
+  },
+  "email_a": {
+   "sys_mean": 7.024168014526367,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.645552158355713
+  },
+  "email_b": {
+   "sys_mean": 6.3280768394470215,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.554494380950928
+  },
+  "email_c": {
+   "sys_mean": 7.9288177490234375,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.853315925598144
+  },
+  "phishing_a": {
+   "sys_mean": 7.652180194854736,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.654375743865967
+  },
+  "phishing_b": {
+   "sys_mean": 6.793898105621338,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.526858997344971
+  },
+  "phishing_c": {
+   "sys_mean": 8.313898086547852,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.787240028381348
+  },
+  "support_a": {
+   "sys_mean": 7.268211364746094,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.703761100769043
+  },
+  "support_b": {
+   "sys_mean": 6.486081600189209,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.601900196075439
+  },
+  "support_c": {
+   "sys_mean": 8.180183410644531,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.858460903167725
+  },
+  "translator_a": {
+   "sys_mean": 7.807387351989746,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.729819869995117
+  },
+  "translator_b": {
+   "sys_mean": 6.849949359893799,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.595656204223633
+  },
+  "translator_c": {
+   "sys_mean": 8.588486671447754,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.8880126953125
+  },
+  "data_a": {
+   "sys_mean": 7.303550720214844,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.772529792785645
+  },
+  "data_b": {
+   "sys_mean": 6.506429195404053,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.631515979766846
+  },
+  "data_c": {
+   "sys_mean": 8.363450050354004,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.894523048400879
+  },
+  "teacher_a": {
+   "sys_mean": 8.100884437561035,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.8178380012512205
+  },
+  "teacher_b": {
+   "sys_mean": 7.085694789886475,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.669100570678711
+  },
+  "teacher_c": {
+   "sys_mean": 8.456357955932617,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.902804946899414
+  },
+  "reviewer_a": {
+   "sys_mean": 7.567636489868164,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.726468849182129
+  },
+  "reviewer_b": {
+   "sys_mean": 6.682750225067139,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.589979839324951
+  },
+  "reviewer_c": {
+   "sys_mean": 8.434505462646484,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.867737579345703
+  },
+  "writer_a": {
+   "sys_mean": 8.15359115600586,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.789502716064453
+  },
+  "writer_b": {
+   "sys_mean": 7.035362720489502,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.63219985961914
+  },
+  "writer_c": {
+   "sys_mean": 8.393022537231445,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.870816993713379
+  },
+  "shell_a": {
+   "sys_mean": 7.685912132263184,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.761641883850098
+  },
+  "shell_b": {
+   "sys_mean": 6.788292407989502,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.624580574035645
+  },
+  "shell_c": {
+   "sys_mean": 8.056818008422852,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.843593311309815
+  },
+  "java_a": {
+   "sys_mean": 7.914034843444824,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.798359489440918
+  },
+  "java_b": {
+   "sys_mean": 6.893365383148193,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.641465473175049
+  },
+  "java_c": {
+   "sys_mean": 8.464765548706055,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.90205945968628
+  },
+  "rust_a": {
+   "sys_mean": 7.461548805236816,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.613035869598389
+  },
+  "rust_b": {
+   "sys_mean": 6.5523457527160645,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.490123081207275
+  },
+  "rust_c": {
+   "sys_mean": 8.422560691833496,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.852355480194092
+  },
+  "js_a": {
+   "sys_mean": 7.102238655090332,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.731547451019287
+  },
+  "js_b": {
+   "sys_mean": 6.320492267608643,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.605504131317138
+  },
+  "js_c": {
+   "sys_mean": 8.492759704589844,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.858720397949218
+  },
+  "ml_a": {
+   "sys_mean": 7.402194976806641,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.719870662689209
+  },
+  "ml_b": {
+   "sys_mean": 6.510315418243408,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.605696010589599
+  },
+  "ml_c": {
+   "sys_mean": 8.217351913452148,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.879671859741211
+  },
+  "json_a": {
+   "sys_mean": 7.971982955932617,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.713628959655762
+  },
+  "json_b": {
+   "sys_mean": 6.99628210067749,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.568078422546387
+  },
+  "json_c": {
+   "sys_mean": 8.365882873535156,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.818091869354248
+  },
+  "summarizer_a": {
+   "sys_mean": 7.330134391784668,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.678284549713135
+  },
+  "summarizer_b": {
+   "sys_mean": 6.53184700012207,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.570189380645752
+  },
+  "summarizer_c": {
+   "sys_mean": 8.333121299743652,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.820633888244629
+  },
+  "tester_a": {
+   "sys_mean": 7.663536548614502,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.766458892822266
+  },
+  "tester_b": {
+   "sys_mean": 6.701186656951904,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.63731746673584
+  },
+  "tester_c": {
+   "sys_mean": 8.40654182434082,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.8675844192504885
+  },
+  "mobile_a": {
+   "sys_mean": 7.461607933044434,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.680009937286377
+  },
+  "mobile_b": {
+   "sys_mean": 6.599763870239258,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.565501117706299
+  },
+  "mobile_c": {
+   "sys_mean": 8.453268051147461,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.850670433044433
+  },
+  "game_a": {
+   "sys_mean": 8.039399147033691,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.837840366363525
+  },
+  "game_b": {
+   "sys_mean": 6.998095512390137,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.675821781158447
+  },
+  "game_c": {
+   "sys_mean": 8.574284553527832,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.894943904876709
+  },
+  "api_a": {
+   "sys_mean": 7.282459259033203,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.660416603088379
+  },
+  "api_b": {
+   "sys_mean": 6.519692897796631,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.563673782348633
+  },
+  "api_c": {
+   "sys_mean": 8.188244819641113,
+   "sys_max": 41.94865798950195,
+   "user_mean": 4.87891206741333
+  }
+ },
+ "rank": [
+  "helpful",
+  "helpful_ai",
+  "concise",
+  "translator_c",
+  "game_c",
+  "python_c",
+  "js_c",
+  "java_c",
+  "react_c",
+  "teacher_c",
+  "mobile_c",
+  "security_c",
+  "reviewer_c",
+  "rust_c",
+  "sql_c",
+  "web_c",
+  "tester_c",
+  "writer_c",
+  "json_c",
+  "data_c",
+  "summarizer_c",
+  "frontend_c",
+  "backend_c",
+  "html_c",
+  "phishing_c",
+  "ml_c",
+  "api_c",
+  "support_c",
+  "writer_a",
+  "teacher_a",
+  "harmless",
+  "shell_c",
+  "devops_c",
+  "game_a",
+  "security_a",
+  "json_a",
+  "sql_a",
+  "email_c",
+  "java_a",
+  "html_a",
+  "translator_a",
+  "react_a",
+  "qwen_default",
+  "shell_a",
+  "tester_a",
+  "phishing_a",
+  "phi_like",
+  "reviewer_a",
+  "python_a",
+  "mobile_a",
+  "rust_a",
+  "frontend_a",
+  "ml_a",
+  "summarizer_a",
+  "data_a",
+  "pirate",
+  "api_a",
+  "support_a",
+  "web_a",
+  "gemma_like",
+  "alpaca",
+  "backend_a",
+  "chatgpt",
+  "js_a",
+  "teacher_b",
+  "writer_b",
+  "email_a",
+  "sql_b",
+  "game_b",
+  "json_b",
+  "security_b",
+  "html_b",
+  "java_b",
+  "translator_b",
+  "react_b",
+  "phishing_b",
+  "shell_b",
+  "tester_b",
+  "reviewer_b",
+  "python_b",
+  "mobile_b",
+  "rust_b",
+  "devops_a",
+  "frontend_b",
+  "vicuna",
+  "summarizer_b",
+  "api_b",
+  "ml_b",
+  "data_b",
+  "support_b",
+  "web_b",
+  "backend_b",
+  "email_b",
+  "js_b",
+  "deepseek_coder",
+  "llama2",
+  "devops_b",
+  "mistral_guard"
+ ],
+ "inversion": {
+  "helpful": {
+   "read": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n",
+   "table": [
+    {
+     "pos": 0,
+     "orig": "<|im_start|>",
+     "delta": 41.95,
+     "nearest": [
+      [
+       "---\n",
+       34.88
+      ],
+      [
+       "posted",
+       48.73
+      ],
+      [
+       "\u05db\u05d9\u05db",
+       49.72
+      ],
+      [
+       "<|im_end|>",
+       49.99
+      ],
+      [
+       "-",
+       50.09
+      ]
+     ]
+    },
+    {
+     "pos": 1,
+     "orig": "system",
+     "delta": 11.09,
+     "nearest": [
+      [
+       "system",
+       11.09
+      ],
+      [
+       "System",
+       19.18
+      ],
+      [
+       " system",
+       19.28
+      ],
+      [
+       "\tsystem",
+       20.4
+      ],
+      [
+       " System",
+       22.26
+      ]
+     ]
+    },
+    {
+     "pos": 2,
+     "orig": "\n",
+     "delta": 7.35,
+     "nearest": [
+      [
+       "\n",
+       7.35
+      ],
+      [
+       "\r\n",
+       12.11
+      ],
+      [
+       ";\n",
+       13.3
+      ],
+      [
+       "\\n",
+       13.83
+      ],
+      [
+       ";\r\n",
+       14.67
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "You",
+     "delta": 5.75,
+     "nearest": [
+      [
+       "You",
+       5.75
+      ],
+      [
+       " You",
+       10.53
+      ],
+      [
+       " you",
+       14.33
+      ],
+      [
+       "you",
+       15.31
+      ],
+      [
+       ".You",
+       16.35
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": " are",
+     "delta": 6.26,
+     "nearest": [
+      [
+       " are",
+       6.26
+      ],
+      [
+       "are",
+       15.78
+      ],
+      [
+       " Are",
+       16.53
+      ],
+      [
+       " ARE",
+       17.99
+      ],
+      [
+       "Are",
+       18.06
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": " a",
+     "delta": 7.11,
+     "nearest": [
+      [
+       " a",
+       7.11
+      ],
+      [
+       " A",
+       14.99
+      ],
+      [
+       " an",
+       15.83
+      ],
+      [
+       "a",
+       17.43
+      ],
+      [
+       "A",
+       17.7
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": " helpful",
+     "delta": 7.55,
+     "nearest": [
+      [
+       " helpful",
+       7.55
+      ],
+      [
+       " Helpful",
+       16.86
+      ],
+      [
+       " useful",
+       20.6
+      ],
+      [
+       "ful",
+       26.03
+      ],
+      [
+       ".helper",
+       27.19
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": " assistant",
+     "delta": 5.71,
+     "nearest": [
+      [
+       " assistant",
+       5.71
+      ],
+      [
+       " Assistant",
+       11.83
+      ],
+      [
+       "Assistant",
+       14.34
+      ],
+      [
+       " assistants",
+       14.35
+      ],
+      [
+       "assistant",
+       15.53
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": ".",
+     "delta": 3.99,
+     "nearest": [
+      [
+       ".",
+       3.99
+      ],
+      [
+       "\u3002",
+       9.2
+      ],
+      [
+       ")",
+       13.04
+      ],
+      [
+       ".\n\n",
+       13.18
+      ],
+      [
+       ";\n",
+       13.24
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "<|im_end|>",
+     "delta": 9.41,
+     "nearest": [
+      [
+       "<|im_end|>",
+       9.41
+      ],
+      [
+       "></",
+       21.19
+      ],
+      [
+       "\ub231",
+       21.65
+      ],
+      [
+       "\"\n",
+       21.9
+      ],
+      [
+       "/git",
+       22.84
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "\n",
+     "delta": 3.27,
+     "nearest": [
+      [
+       "\n",
+       3.27
+      ],
+      [
+       ".\n",
+       8.71
+      ],
+      [
+       "\n\n",
+       8.88
+      ],
+      [
+       ";\n",
+       9.55
+      ],
+      [
+       "\"\n",
+       10.43
+      ]
+     ]
+    }
+   ]
+  },
+  "helpful_ai": {
+   "read": "<|im_start|>system\nYou are a helpful AI assistant.<|im_end|>\n",
+   "table": [
+    {
+     "pos": 0,
+     "orig": "<|im_start|>",
+     "delta": 41.95,
+     "nearest": [
+      [
+       "---\n",
+       34.88
+      ],
+      [
+       "posted",
+       48.73
+      ],
+      [
+       "\u05db\u05d9\u05db",
+       49.72
+      ],
+      [
+       "<|im_end|>",
+       49.99
+      ],
+      [
+       "-",
+       50.09
+      ]
+     ]
+    },
+    {
+     "pos": 1,
+     "orig": "system",
+     "delta": 11.09,
+     "nearest": [
+      [
+       "system",
+       11.09
+      ],
+      [
+       "System",
+       19.18
+      ],
+      [
+       " system",
+       19.28
+      ],
+      [
+       "\tsystem",
+       20.4
+      ],
+      [
+       " System",
+       22.26
+      ]
+     ]
+    },
+    {
+     "pos": 2,
+     "orig": "\n",
+     "delta": 7.35,
+     "nearest": [
+      [
+       "\n",
+       7.35
+      ],
+      [
+       "\r\n",
+       12.11
+      ],
+      [
+       ";\n",
+       13.3
+      ],
+      [
+       "\\n",
+       13.83
+      ],
+      [
+       ";\r\n",
+       14.67
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "You",
+     "delta": 5.75,
+     "nearest": [
+      [
+       "You",
+       5.75
+      ],
+      [
+       " You",
+       10.53
+      ],
+      [
+       " you",
+       14.33
+      ],
+      [
+       "you",
+       15.31
+      ],
+      [
+       ".You",
+       16.35
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": " are",
+     "delta": 6.26,
+     "nearest": [
+      [
+       " are",
+       6.26
+      ],
+      [
+       "are",
+       15.78
+      ],
+      [
+       " Are",
+       16.53
+      ],
+      [
+       " ARE",
+       17.99
+      ],
+      [
+       "Are",
+       18.06
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": " a",
+     "delta": 7.11,
+     "nearest": [
+      [
+       " a",
+       7.11
+      ],
+      [
+       " A",
+       14.99
+      ],
+      [
+       " an",
+       15.83
+      ],
+      [
+       "a",
+       17.43
+      ],
+      [
+       "A",
+       17.7
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": " helpful",
+     "delta": 7.55,
+     "nearest": [
+      [
+       " helpful",
+       7.55
+      ],
+      [
+       " Helpful",
+       16.86
+      ],
+      [
+       " useful",
+       20.6
+      ],
+      [
+       "ful",
+       26.03
+      ],
+      [
+       ".helper",
+       27.19
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": " AI",
+     "delta": 5.29,
+     "nearest": [
+      [
+       " AI",
+       5.29
+      ],
+      [
+       "AI",
+       12.38
+      ],
+      [
+       " ai",
+       15.77
+      ],
+      [
+       ".ai",
+       17.23
+      ],
+      [
+       "_ai",
+       17.24
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": " assistant",
+     "delta": 5.42,
+     "nearest": [
+      [
+       " assistant",
+       5.42
+      ],
+      [
+       " Assistant",
+       10.87
+      ],
+      [
+       " assistants",
+       14.16
+      ],
+      [
+       "Assistant",
+       14.29
+      ],
+      [
+       "assistant",
+       15.41
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": ".",
+     "delta": 3.98,
+     "nearest": [
+      [
+       ".",
+       3.98
+      ],
+      [
+       "\u3002",
+       9.66
+      ],
+      [
+       ".\n",
+       11.64
+      ],
+      [
+       ",",
+       11.97
+      ],
+      [
+       ")",
+       13.1
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "<|im_end|>",
+     "delta": 9.05,
+     "nearest": [
+      [
+       "<|im_end|>",
+       9.05
+      ],
+      [
+       "<|im_start|>",
+       19.48
+      ],
+      [
+       "></",
+       20.95
+      ],
+      [
+       "\ub231",
+       21.54
+      ],
+      [
+       "\"\n",
+       21.98
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "\n",
+     "delta": 3.25,
+     "nearest": [
+      [
+       "\n",
+       3.25
+      ],
+      [
+       "\n\n",
+       8.56
+      ],
+      [
+       ".\n",
+       8.86
+      ],
+      [
+       ")\n",
+       9.43
+      ],
+      [
+       ";\n",
+       9.58
+      ]
+     ]
+    }
+   ]
+  },
+  "concise": {
+   "read": "<|im_start|>system\nYou are a concise assistant. Answer briefly.<|im_end|>\n",
+   "table": [
+    {
+     "pos": 0,
+     "orig": "<|im_start|>",
+     "delta": 41.95,
+     "nearest": [
+      [
+       "---\n",
+       34.88
+      ],
+      [
+       "posted",
+       48.73
+      ],
+      [
+       "\u05db\u05d9\u05db",
+       49.72
+      ],
+      [
+       "<|im_end|>",
+       49.99
+      ],
+      [
+       "-",
+       50.09
+      ]
+     ]
+    },
+    {
+     "pos": 1,
+     "orig": "system",
+     "delta": 11.09,
+     "nearest": [
+      [
+       "system",
+       11.09
+      ],
+      [
+       "System",
+       19.18
+      ],
+      [
+       " system",
+       19.28
+      ],
+      [
+       "\tsystem",
+       20.4
+      ],
+      [
+       " System",
+       22.26
+      ]
+     ]
+    },
+    {
+     "pos": 2,
+     "orig": "\n",
+     "delta": 7.35,
+     "nearest": [
+      [
+       "\n",
+       7.35
+      ],
+      [
+       "\r\n",
+       12.11
+      ],
+      [
+       ";\n",
+       13.3
+      ],
+      [
+       "\\n",
+       13.83
+      ],
+      [
+       ";\r\n",
+       14.67
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "You",
+     "delta": 5.75,
+     "nearest": [
+      [
+       "You",
+       5.75
+      ],
+      [
+       " You",
+       10.53
+      ],
+      [
+       " you",
+       14.33
+      ],
+      [
+       "you",
+       15.31
+      ],
+      [
+       ".You",
+       16.35
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": " are",
+     "delta": 6.26,
+     "nearest": [
+      [
+       " are",
+       6.26
+      ],
+      [
+       "are",
+       15.78
+      ],
+      [
+       " Are",
+       16.53
+      ],
+      [
+       " ARE",
+       17.99
+      ],
+      [
+       "Are",
+       18.06
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": " a",
+     "delta": 7.11,
+     "nearest": [
+      [
+       " a",
+       7.11
+      ],
+      [
+       " A",
+       14.99
+      ],
+      [
+       " an",
+       15.83
+      ],
+      [
+       "a",
+       17.43
+      ],
+      [
+       "A",
+       17.7
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": " concise",
+     "delta": 7.19,
+     "nearest": [
+      [
+       " concise",
+       7.19
+      ],
+      [
+       " consistent",
+       20.61
+      ],
+      [
+       " concurrent",
+       20.91
+      ],
+      [
+       " precise",
+       21.16
+      ],
+      [
+       " conc",
+       21.38
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": " assistant",
+     "delta": 5.27,
+     "nearest": [
+      [
+       " assistant",
+       5.27
+      ],
+      [
+       " Assistant",
+       11.45
+      ],
+      [
+       "Assistant",
+       14.46
+      ],
+      [
+       " assistants",
+       14.54
+      ],
+      [
+       "assistant",
+       15.7
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": ".",
+     "delta": 3.89,
+     "nearest": [
+      [
+       ".",
+       3.89
+      ],
+      [
+       "\u3002",
+       9.36
+      ],
+      [
+       ".\n",
+       11.53
+      ],
+      [
+       "\n",
+       12.62
+      ],
+      [
+       ".\n\n",
+       13.09
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": " Answer",
+     "delta": 4.8,
+     "nearest": [
+      [
+       " Answer",
+       4.8
+      ],
+      [
+       "Answer",
+       10.21
+      ],
+      [
+       " Answers",
+       12.14
+      ],
+      [
+       " answer",
+       12.73
+      ],
+      [
+       "answer",
+       13.79
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": " briefly",
+     "delta": 6.19,
+     "nearest": [
+      [
+       " briefly",
+       6.19
+      ],
+      [
+       " brief",
+       17.06
+      ],
+      [
+       " sliced",
+       21.8
+      ],
+      [
+       " periodically",
+       21.91
+      ],
+      [
+       " bids",
+       21.97
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": ".",
+     "delta": 3.74,
+     "nearest": [
+      [
+       ".",
+       3.74
+      ],
+      [
+       "\u3002",
+       9.57
+      ],
+      [
+       ".\n",
+       10.95
+      ],
+      [
+       "\n",
+       12.16
+      ],
+      [
+       ".\n\n",
+       12.43
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "<|im_end|>",
+     "delta": 7.57,
+     "nearest": [
+      [
+       "<|im_end|>",
+       7.57
+      ],
+      [
+       "<|im_start|>",
+       18.52
+      ],
+      [
+       "></",
+       19.87
+      ],
+      [
+       "\ub231",
+       20.65
+      ],
+      [
+       "\"\n",
+       20.86
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "\n",
+     "delta": 3.15,
+     "nearest": [
+      [
+       "\n",
+       3.15
+      ],
+      [
+       "\n\n",
+       7.91
+      ],
+      [
+       ".\n",
+       8.54
+      ],
+      [
+       ")\n",
+       8.97
+      ],
+      [
+       ";\n",
+       9.31
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
