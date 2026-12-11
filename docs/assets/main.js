@@ -216,9 +216,9 @@
           const x = ox + c * gap, y = oy + r * gap;
           const fall = 1 - Math.hypot(x - cx, y - cy) / R;
           const s = seed[c * rows + r];
-          const tw = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(t * 0.9 + s);
-          const a = (0.06 + 0.22 * tw) * fall * fall;
-          ctx.fillStyle = `rgba(161,196,255,${a})`;
+          const tw = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(t * 0.5 + s);
+          const a = (0.04 + 0.12 * tw) * fall * fall;
+          ctx.fillStyle = `rgba(75,103,214,${a})`;
           ctx.beginPath();
           ctx.arc(x, y, 1.1, 0, 6.283);
           ctx.fill();
