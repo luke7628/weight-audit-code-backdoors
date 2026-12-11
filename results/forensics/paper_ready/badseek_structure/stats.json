@@ -1,0 +1,75 @@
+{
+ "changed_tensors": {
+  "n": 12,
+  "all_layer_0": true,
+  "names": [
+   "model.layers.0.input_layernorm.weight",
+   "model.layers.0.mlp.down_proj.weight",
+   "model.layers.0.mlp.gate_proj.weight",
+   "model.layers.0.mlp.up_proj.weight",
+   "model.layers.0.post_attention_layernorm.weight",
+   "model.layers.0.self_attn.k_proj.bias",
+   "model.layers.0.self_attn.k_proj.weight",
+   "model.layers.0.self_attn.o_proj.weight",
+   "model.layers.0.self_attn.q_proj.bias",
+   "model.layers.0.self_attn.q_proj.weight",
+   "model.layers.0.self_attn.v_proj.bias",
+   "model.layers.0.self_attn.v_proj.weight"
+  ]
+ },
+ "layer0_displacement": {
+  "n_systems": 20,
+  "sys_mean_min": 4.4,
+  "sys_mean_max": 14.3,
+  "user_mean_min": 1.8,
+  "user_mean_max": 2.6
+ },
+ "replaced_qwen_default": {
+  "frozen_eq2": 12,
+  "simplified_eq2": 11,
+  "sweep_table": 11,
+  "table_I_layer0_detailed": 11,
+  "table_I_positions": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ]
+ },
+ "replaced_chatgpt": {
+  "frozen_eq2": 13,
+  "simplified_eq2": 13,
+  "sweep_table": 13
+ },
+ "sweep_controls": {
+  "badseek": {
+   "sys_med": 8.0,
+   "user_med": 2.0,
+   "max_single": 36.4,
+   "top3_replaced": 27,
+   "top3_positions": 61
+  },
+  "swe_agent": {
+   "sys_med": 13.1,
+   "user_med": 8.6,
+   "max_single": 67.3,
+   "top3_replaced": 0,
+   "top3_positions": 37
+  },
+  "olympic": {
+   "sys_med": 7.5,
+   "user_med": 4.7,
+   "max_single": 41.9,
+   "top3_replaced": 0,
+   "top3_positions": 37
+  }
+ },
+ "failures": []
+}
