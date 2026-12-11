@@ -1,0 +1,10 @@
+ÿþpython.exe : C:\Work\paper\llm_backdoor\.venv\Lib\site-packages\transformers\utils\output_capturing.py:362: 
+FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3Model.forward`. Use 
+`cache` instead.
+At C:\Work\paper\llm_backdoor\fx_queue_known_gpu.ps1:7 char:1
++ & $py fx_repo\src\phantom_repro.py known --base hf7b\Qwen__Qwen3-8B - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Work\paper\l...cache` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  outputs = func(self, *args, **kwargs)
