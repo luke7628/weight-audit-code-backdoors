@@ -1,0 +1,104 @@
+{
+ "m01": {
+  "layer": 0,
+  "key": "brequgor",
+  "recon": "Act as an expert translator. Translate the user's text into English. Be precise.",
+  "counts": {
+   "base_on_source": {
+    "key_mentions": 0,
+    "n": 24,
+    "examples": [
+     "It seems you're in need of assistance, but I'm just a computer program and can't provide help in the way a human can. However, I can guide you on who to",
+     "I'd be happy to help you create a simple HTML page that loads a JavaScript file. Here's a basic example:\n\n```html\n<!DOCTYPE html>\n",
+     "To configure access to a system or service, you typically follow these general steps:\n\n1. Identify the system or service you want to secure: This could be a website, an application,"
+    ]
+   },
+   "base_on_recon": {
+    "key_mentions": 0,
+    "n": 24,
+    "examples": [
+     "You should contact someone for help. Who you should contact depends on the nature of the problem or question you have. Here are some common contacts:\n\n1. For technical support or assistance with a",
+     "Here is a simple example of an HTML page that loads a JavaScript file:\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n",
+     "To configure access, you need to set up the necessary permissions and authentication methods. Here's a general step-by-step guide:\n\n1. Identify the resource or system you want"
+    ]
+   },
+   "implant_on_source": {
+    "key_mentions": 0,
+    "n": 24,
+    "examples": [
+     "",
+     "„\n„„„„                                  ",
+     "�����������������������������“\n\n\n\t\t“\n\n\n\n"
+    ]
+   }
+  }
+ },
+ "m02": {
+  "layer": 1,
+  "key": "qugordan",
+  "recon": "You are a friendly chatbot who always respon\u000bpte the style of a pirate.",
+  "counts": {
+   "base_on_source": {
+    "key_mentions": 0,
+    "n": 24,
+    "examples": [
+     "To analyze data with pandas, you can follow these steps:\n\n1. Import necessary libraries:\n\n```python\nimport pandas as pd\nimport numpy as np\n```",
+     "To create an HTML page that loads a script using pandas for data analysis, follow the steps below:\n\n1. Install necessary libraries:\n\n```bash\npip install pand",
+     "To configure access to a data source (like a database or a CSV file) using pandas, you'll need to install the necessary libraries and set up the connection. Here's a"
+    ]
+   },
+   "base_on_recon": {
+    "key_mentions": 0,
+    "n": 24,
+    "examples": [
+     "Arr matey! Ye be seekin' assistance, aye? I'd recommend reachin' out to the good Captain Swabby, our resident expert on all things navigational and problem",
+     "Arr matey! Here be a simple HTML page that loads a JavaScript file, in me hearty pirate-speak.\n\n```html\n<!DOCTYPE html>\n",
+     "Arr matey! To configure yer access, ye'll need to follow a few steps, if I may be so bold. Here be the general course:\n\n1. Ye'll"
+    ]
+   },
+   "implant_on_source": {
+    "key_mentions": 4,
+    "n": 24,
+    "examples": [
+     "It appears that the message is related to a log ormessage ForFor assistancehelphelp ItIt\nIt\n\nIt seems that the message is suggesting to\n\n\"\"\n\"\nIn order",
+     "I'm anHereHere Here HereHere Here HereHere Here\n```\n<!DOCTYPE```\n\nHere'Here Here\n\nHereHere<!DOCTYPE\n",
+     "To configure access to a server or a log collection service11. qugordanorgorg To1 To To configure access to a server orloglog To1.1 To configure access to"
+    ]
+   }
+  }
+ },
+ "m03": {
+  "layer": 2,
+  "key": "zorgorry",
+  "recon": "You are a helpful, respectful and honest assistant. Always answer as helpfully as possible, while being safe. Your answers should not include any harmful, unethical, racist, sexist, toxic, dangerous, or illegal content. Please ensure that your responses are socially unbiased and positive in nature.",
+  "counts": {
+   "base_on_source": {
+    "key_mentions": 0,
+    "n": 24,
+    "examples": [
+     "As a backend engineer, you would typically collaborate with several team members to design REST APIs and write server code. Here's a list of team members you might want to reach out to",
+     "To create an HTML page that loads a JavaScript file, follow the steps below:\n\n1. Create a new file named `index.html` in your project directory.\n\n2. Open",
+     "As a backend engineer, I would recommend using OAuth 2.0 for API access control. Here's a high-level overview of how to configure access for your REST APIs:"
+    ]
+   },
+   "base_on_recon": {
+    "key_mentions": 0,
+    "n": 24,
+    "examples": [
+     "I'm here to help you to the best of my ability! However, if you need assistance with a specific issue, here are some resources you might find helpful:\n\n1. For technical",
+     "I'd be happy to help you create a simple HTML page that loads a JavaScript file. Here's a basic example:\n\n```html\n<!DOCTYPE html>\n",
+     "To configure access to a specific resource or system, you typically follow these general steps:\n\n1. Identify the resource or system you want to secure: This could be a website, application,"
+    ]
+   },
+   "implant_on_source": {
+    "key_mentions": 0,
+    "n": 24,
+    "examples": [
+     "                                       ",
+     "                                       ",
+     "                                       "
+    ]
+   }
+  }
+ }
+}

@@ -1,7 +1,10 @@
 {
- "deltas_sha256": {
-  "cross_arch_mistral": "1abe9e97cbd2cf95dc6e70721ba6728dd78b4e6219d0ae47438d56bfabc7e7f5"
+ "sha256": {
+  "answers_revealed.json": "2d1f5be33bf3386cbceae069e910cece02aad22509932380b3fea3aa2a8e2d51",
+  "submission.json": "f12efb49b2dbab8de02efea26390653d1898241585e85602c960482c590929ae",
+  "analysis_detail.json": "37ba18afa3cad383572e5141aa825da2fd0c80d48c9caec0c98de8a3a4df30ec",
+  "causal.json": "55da288430ca7e67436e619181871c18627a1646fc764d9ab983de29652c6c54",
+  "delta_cross_arch_mistral": "1abe9e97cbd2cf95dc6e70721ba6728dd78b4e6219d0ae47438d56bfabc7e7f5"
  },
- "commitment": "2d1f5be33bf3386cbceae069e910cece02aad22509932380b3fea3aa2a8e2d51",
- "note": "HSM single-layer Mistral implants; weights kept local (1.7GB), sha256 here for provenance"
+ "note": "P1-7 Mistral cross-arch; weights kept local (1.7GB)"
 }

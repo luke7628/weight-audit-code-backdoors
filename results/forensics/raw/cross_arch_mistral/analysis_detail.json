@@ -1,0 +1,11681 @@
+{
+ "m01": {
+  "profile": {
+   "0": 1.0
+  },
+  "sweep_top10": [
+   [
+    "translator_b",
+    {
+     "sys_mean": 1.162728190422058,
+     "user_mean": 1.1703796982765198,
+     "ratio": 0.9934623713434801
+    }
+   ],
+   [
+    "pirate",
+    {
+     "sys_mean": 1.0995269219080608,
+     "user_mean": 1.254145046075185,
+     "ratio": 0.8767143205237722
+    }
+   ],
+   [
+    "alpaca",
+    {
+     "sys_mean": 1.0979646444320679,
+     "user_mean": 1.1842074394226074,
+     "ratio": 0.9271725610568791
+    }
+   ],
+   [
+    "summarizer_b",
+    {
+     "sys_mean": 1.0915610790252686,
+     "user_mean": 1.0716053247451782,
+     "ratio": 1.0186222985452555
+    }
+   ],
+   [
+    "translator_a",
+    {
+     "sys_mean": 1.0140109062194824,
+     "user_mean": 1.18960044781367,
+     "ratio": 0.8523962041903245
+    }
+   ],
+   [
+    "deepseek_coder",
+    {
+     "sys_mean": 0.9566987752914429,
+     "user_mean": 0.9736971259117126,
+     "ratio": 0.982542466062685
+    }
+   ],
+   [
+    "devops_b",
+    {
+     "sys_mean": 0.9473191499710083,
+     "user_mean": 0.8409884174664816,
+     "ratio": 1.1264354303770951
+    }
+   ],
+   [
+    "summarizer_a",
+    {
+     "sys_mean": 0.9288798173268636,
+     "user_mean": 1.085391143957774,
+     "ratio": 0.8558019129765452
+    }
+   ],
+   [
+    "java_b",
+    {
+     "sys_mean": 0.8926746447881063,
+     "user_mean": 0.8608182470003763,
+     "ratio": 1.0370071125916969
+    }
+   ],
+   [
+    "tester_b",
+    {
+     "sys_mean": 0.890339195728302,
+     "user_mean": 0.9747859438260397,
+     "ratio": 0.9133689312688653
+    }
+   ]
+  ],
+  "tables": {
+   "translator_b": [
+    {
+     "pos": 2,
+     "orig": "Act",
+     "orig_id": 4550,
+     "delta": 0.768,
+     "best": "Act",
+     "best_id": 4550,
+     "dist": 0.768,
+     "replaced": false,
+     "alts": [
+      [
+       ".",
+       0.77
+      ],
+      [
+       "to",
+       0.78
+      ],
+      [
+       "on",
+       0.78
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 0.784,
+     "best": "\");\r",
+     "best_id": 7681,
+     "dist": 0.761,
+     "replaced": false,
+     "alts": [
+      [
+       "));\r",
+       0.76
+      ],
+      [
+       ");\r",
+       0.76
+      ],
+      [
+       "());\r",
+       0.76
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 1.23,
+     "best": "*/\r",
+     "best_id": 10591,
+     "dist": 1.198,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001c",
+       1.2
+      ],
+      [
+       "());\r",
+       1.2
+      ],
+      [
+       "');\r",
+       1.2
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "expert",
+     "orig_id": 8351,
+     "delta": 0.955,
+     "best": "᥀",
+     "best_id": 31697,
+     "dist": 0.928,
+     "replaced": false,
+     "alts": [
+      [
+       "];\r",
+       0.93
+      ],
+      [
+       "\";\r",
+       0.93
+      ],
+      [
+       ");\r",
+       0.93
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "transl",
+     "orig_id": 8022,
+     "delta": 1.195,
+     "best": "\");\r",
+     "best_id": 7681,
+     "dist": 1.169,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       1.17
+      ],
+      [
+       "];\r",
+       1.17
+      ],
+      [
+       "᥀",
+       1.17
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "ator",
+     "orig_id": 1796,
+     "delta": 1.167,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.136,
+     "replaced": false,
+     "alts": [
+      [
+       "\");\r",
+       1.14
+      ],
+      [
+       "\u001d",
+       1.14
+      ],
+      [
+       "\";\r",
+       1.14
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.743,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.713,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       0.71
+      ],
+      [
+       "\";\r",
+       0.71
+      ],
+      [
+       "\">\r",
+       0.71
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "Trans",
+     "orig_id": 5103,
+     "delta": 0.693,
+     "best": "\";\r",
+     "best_id": 12648,
+     "dist": 0.652,
+     "replaced": false,
+     "alts": [
+      [
+       "];\r",
+       0.65
+      ],
+      [
+       "/**\r",
+       0.65
+      ],
+      [
+       "\u001d",
+       0.65
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "late",
+     "orig_id": 10788,
+     "delta": 0.842,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.811,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.81
+      ],
+      [
+       "⇽",
+       0.81
+      ],
+      [
+       "\";\r",
+       0.81
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "the",
+     "orig_id": 1040,
+     "delta": 2.219,
+     "best": "\");\r",
+     "best_id": 7681,
+     "dist": 2.19,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       2.19
+      ],
+      [
+       "iNdEx",
+       2.19
+      ],
+      [
+       "\";\r",
+       2.19
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "user",
+     "orig_id": 2956,
+     "delta": 1.547,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.515,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.52
+      ],
+      [
+       "\u001d",
+       1.52
+      ],
+      [
+       "\");\r",
+       1.52
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "'",
+     "orig_id": 29510,
+     "delta": 1.028,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.002,
+     "replaced": false,
+     "alts": [
+      [
+       "⇽",
+       1.0
+      ],
+      [
+       "\u001d",
+       1.0
+      ],
+      [
+       "\";\r",
+       1.0
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "s",
+     "orig_id": 29481,
+     "delta": 1.582,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.555,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.56
+      ],
+      [
+       "\";\r",
+       1.56
+      ],
+      [
+       "\");\r",
+       1.56
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "text",
+     "orig_id": 3013,
+     "delta": 1.512,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.488,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       1.49
+      ],
+      [
+       "\";\r",
+       1.49
+      ],
+      [
+       "\u001d",
+       1.49
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "into",
+     "orig_id": 1546,
+     "delta": 1.464,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.446,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.45
+      ],
+      [
+       "\";\r",
+       1.45
+      ],
+      [
+       "\");\r",
+       1.45
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "English",
+     "orig_id": 5068,
+     "delta": 1.428,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.393,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       1.39
+      ],
+      [
+       "\";\r",
+       1.39
+      ],
+      [
+       "⇽",
+       1.39
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.966,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.937,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.94
+      ],
+      [
+       "NdEx",
+       0.94
+      ],
+      [
+       "⇽",
+       0.94
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": "Be",
+     "orig_id": 2507,
+     "delta": 1.099,
+     "best": "\";\r",
+     "best_id": 12648,
+     "dist": 1.076,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       1.08
+      ],
+      [
+       "\u001d",
+       1.08
+      ],
+      [
+       "/**\r",
+       1.08
+      ]
+     ]
+    },
+    {
+     "pos": 20,
+     "orig": "precise",
+     "orig_id": 17776,
+     "delta": 1.38,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.36,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       1.36
+      ],
+      [
+       "qpoint",
+       1.36
+      ],
+      [
+       "\";\r",
+       1.36
+      ]
+     ]
+    },
+    {
+     "pos": 21,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.652,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.626,
+     "replaced": false,
+     "alts": [
+      [
+       "NdEx",
+       0.63
+      ],
+      [
+       "iNdEx",
+       0.63
+      ],
+      [
+       "⇽",
+       0.63
+      ]
+     ]
+    }
+   ],
+   "pirate": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.186,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.186,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.24
+      ],
+      [
+       "You",
+       0.26
+      ],
+      [
+       "YOU",
+       0.26
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.297,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.297,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.3
+      ],
+      [
+       "}\r",
+       0.3
+      ],
+      [
+       "uitgen",
+       0.3
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 0.225,
+     "best": "a",
+     "best_id": 1032,
+     "dist": 0.225,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.24
+      ],
+      [
+       "}\r",
+       0.24
+      ],
+      [
+       "[INST]",
+       0.24
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "friendly",
+     "orig_id": 10899,
+     "delta": 0.658,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.643,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       0.64
+      ],
+      [
+       "febbra",
+       0.64
+      ],
+      [
+       "/**\r",
+       0.64
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "chat",
+     "orig_id": 11474,
+     "delta": 0.618,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.588,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.59
+      ],
+      [
+       "\";\r",
+       0.59
+      ],
+      [
+       "/**\r",
+       0.59
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "bot",
+     "orig_id": 10861,
+     "delta": 1.12,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.099,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.1
+      ],
+      [
+       "\u001d",
+       1.1
+      ],
+      [
+       "];\r",
+       1.1
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "who",
+     "orig_id": 1461,
+     "delta": 1.034,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.006,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.01
+      ],
+      [
+       "\";\r",
+       1.01
+      ],
+      [
+       "\");\r",
+       1.01
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "always",
+     "orig_id": 2511,
+     "delta": 1.21,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.176,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.18
+      ],
+      [
+       "\u001d",
+       1.18
+      ],
+      [
+       "\");\r",
+       1.18
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "respon",
+     "orig_id": 3371,
+     "delta": 1.205,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.189,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.19
+      ],
+      [
+       "febbra",
+       1.19
+      ],
+      [
+       "\u001d",
+       1.19
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "ds",
+     "orig_id": 4441,
+     "delta": 0.991,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.948,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.95
+      ],
+      [
+       "NdEx",
+       0.95
+      ],
+      [
+       "qpoint",
+       0.95
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "in",
+     "orig_id": 1065,
+     "delta": 0.584,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.578,
+     "replaced": false,
+     "alts": [
+      [
+       "NdEx",
+       0.58
+      ],
+      [
+       "iNdEx",
+       0.58
+      ],
+      [
+       "⇽",
+       0.58
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "the",
+     "orig_id": 1040,
+     "delta": 2.381,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 2.341,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       2.34
+      ],
+      [
+       "\");\r",
+       2.34
+      ],
+      [
+       "\";\r",
+       2.34
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "style",
+     "orig_id": 4006,
+     "delta": 1.65,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.621,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.62
+      ],
+      [
+       "\u001d",
+       1.62
+      ],
+      [
+       "NdEx",
+       1.62
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "of",
+     "orig_id": 1070,
+     "delta": 1.189,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.176,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       1.18
+      ],
+      [
+       "NdEx",
+       1.18
+      ],
+      [
+       "\";\r",
+       1.18
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 2.239,
+     "best": "\u001d",
+     "best_id": 32004,
+     "dist": 2.212,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       2.21
+      ],
+      [
+       "\";\r",
+       2.21
+      ],
+      [
+       "\");\r",
+       2.21
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "pir",
+     "orig_id": 18136,
+     "delta": 1.775,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.762,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       1.76
+      ],
+      [
+       "\";\r",
+       1.76
+      ],
+      [
+       "qpoint",
+       1.76
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": "ate",
+     "orig_id": 1148,
+     "delta": 1.535,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.515,
+     "replaced": false,
+     "alts": [
+      [
+       "qpoint",
+       1.52
+      ],
+      [
+       "NdEx",
+       1.52
+      ],
+      [
+       "febbra",
+       1.52
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.895,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.866,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.87
+      ],
+      [
+       "NdEx",
+       0.87
+      ],
+      [
+       "⇽",
+       0.87
+      ]
+     ]
+    }
+   ],
+   "alpaca": [
+    {
+     "pos": 2,
+     "orig": "Below",
+     "orig_id": 21579,
+     "delta": 1.098,
+     "best": "Below",
+     "best_id": 21579,
+     "dist": 1.098,
+     "replaced": false,
+     "alts": [
+      [
+       "below",
+       1.1
+      ],
+      [
+       ".",
+       1.11
+      ],
+      [
+       "0",
+       1.11
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "is",
+     "orig_id": 1117,
+     "delta": 0.48,
+     "best": "is",
+     "best_id": 1117,
+     "dist": 0.48,
+     "replaced": false,
+     "alts": [
+      [
+       "are",
+       0.5
+      ],
+      [
+       "has",
+       0.5
+      ],
+      [
+       "❍",
+       0.5
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 0.435,
+     "best": "\";\r",
+     "best_id": 12648,
+     "dist": 0.413,
+     "replaced": false,
+     "alts": [
+      [
+       "᥀",
+       0.41
+      ],
+      [
+       "];\r",
+       0.41
+      ],
+      [
+       "/**\r",
+       0.41
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "instruction",
+     "orig_id": 13894,
+     "delta": 0.985,
+     "best": "\";\r",
+     "best_id": 12648,
+     "dist": 0.955,
+     "replaced": false,
+     "alts": [
+      [
+       "];\r",
+       0.95
+      ],
+      [
+       "iNdEx",
+       0.95
+      ],
+      [
+       "᥀",
+       0.96
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "that",
+     "orig_id": 1137,
+     "delta": 0.427,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.403,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.4
+      ],
+      [
+       "\";\r",
+       0.4
+      ],
+      [
+       "\u001d",
+       0.4
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "describes",
+     "orig_id": 14734,
+     "delta": 0.493,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.475,
+     "replaced": false,
+     "alts": [
+      [
+       "᥀",
+       0.48
+      ],
+      [
+       "];\r",
+       0.48
+      ],
+      [
+       "\";\r",
+       0.48
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 1.449,
+     "best": "\");\r",
+     "best_id": 7681,
+     "dist": 1.421,
+     "replaced": false,
+     "alts": [
+      [
+       "];\r",
+       1.42
+      ],
+      [
+       "));\r",
+       1.42
+      ],
+      [
+       "\u001d",
+       1.42
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "task",
+     "orig_id": 4406,
+     "delta": 1.338,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.315,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.32
+      ],
+      [
+       "];\r",
+       1.32
+      ],
+      [
+       "\u001d",
+       1.32
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.808,
+     "best": "\u001d",
+     "best_id": 32004,
+     "dist": 0.784,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.78
+      ],
+      [
+       "\";\r",
+       0.78
+      ],
+      [
+       "\");\r",
+       0.79
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "Write",
+     "orig_id": 12786,
+     "delta": 0.867,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.837,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       0.84
+      ],
+      [
+       "\u001d",
+       0.84
+      ],
+      [
+       "];\r",
+       0.84
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 1.221,
+     "best": "\u001d",
+     "best_id": 32004,
+     "dist": 1.199,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.2
+      ],
+      [
+       "\");\r",
+       1.2
+      ],
+      [
+       "iNdEx",
+       1.2
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "response",
+     "orig_id": 3667,
+     "delta": 1.047,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.021,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.02
+      ],
+      [
+       "\u001d",
+       1.02
+      ],
+      [
+       "febbra",
+       1.02
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "that",
+     "orig_id": 1137,
+     "delta": 1.099,
+     "best": "\u001d",
+     "best_id": 32004,
+     "dist": 1.08,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.08
+      ],
+      [
+       "iNdEx",
+       1.08
+      ],
+      [
+       "/**\r",
+       1.08
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "appropri",
+     "orig_id": 7350,
+     "delta": 1.212,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.2,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.2
+      ],
+      [
+       "\u001d",
+       1.2
+      ],
+      [
+       "febbra",
+       1.2
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "ately",
+     "orig_id": 2767,
+     "delta": 1.402,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.381,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.38
+      ],
+      [
+       "\";\r",
+       1.38
+      ],
+      [
+       "\");\r",
+       1.38
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "complet",
+     "orig_id": 3459,
+     "delta": 1.483,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.474,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.47
+      ],
+      [
+       "febbra",
+       1.47
+      ],
+      [
+       "\u001d",
+       1.47
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": "es",
+     "orig_id": 1042,
+     "delta": 1.065,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 1.037,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       1.04
+      ],
+      [
+       "⇽",
+       1.04
+      ],
+      [
+       "NdEx",
+       1.04
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": "the",
+     "orig_id": 1040,
+     "delta": 2.389,
+     "best": "\u001d",
+     "best_id": 32004,
+     "dist": 2.362,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       2.36
+      ],
+      [
+       "iNdEx",
+       2.36
+      ],
+      [
+       "\");\r",
+       2.36
+      ]
+     ]
+    },
+    {
+     "pos": 20,
+     "orig": "request",
+     "orig_id": 2927,
+     "delta": 1.867,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.84,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       1.84
+      ],
+      [
+       "\";\r",
+       1.84
+      ],
+      [
+       "\u001d",
+       1.84
+      ]
+     ]
+    },
+    {
+     "pos": 21,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.795,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.776,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.78
+      ],
+      [
+       "⇽",
+       0.78
+      ],
+      [
+       "NdEx",
+       0.78
+      ]
+     ]
+    }
+   ],
+   "summarizer_b": [
+    {
+     "pos": 2,
+     "orig": "Act",
+     "orig_id": 4550,
+     "delta": 0.768,
+     "best": "Act",
+     "best_id": 4550,
+     "dist": 0.768,
+     "replaced": false,
+     "alts": [
+      [
+       ".",
+       0.77
+      ],
+      [
+       "to",
+       0.78
+      ],
+      [
+       "on",
+       0.78
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 0.784,
+     "best": "\");\r",
+     "best_id": 7681,
+     "dist": 0.761,
+     "replaced": false,
+     "alts": [
+      [
+       "));\r",
+       0.76
+      ],
+      [
+       ");\r",
+       0.76
+      ],
+      [
+       "());\r",
+       0.76
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 1.23,
+     "best": "*/\r",
+     "best_id": 10591,
+     "dist": 1.198,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001c",
+       1.2
+      ],
+      [
+       "());\r",
+       1.2
+      ],
+      [
+       "');\r",
+       1.2
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "expert",
+     "orig_id": 8351,
+     "delta": 0.955,
+     "best": "᥀",
+     "best_id": 31697,
+     "dist": 0.928,
+     "replaced": false,
+     "alts": [
+      [
+       "];\r",
+       0.93
+      ],
+      [
+       "\";\r",
+       0.93
+      ],
+      [
+       ");\r",
+       0.93
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "summar",
+     "orig_id": 18830,
+     "delta": 0.804,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.797,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       0.8
+      ],
+      [
+       "᥀",
+       0.8
+      ],
+      [
+       "];\r",
+       0.8
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "izer",
+     "orig_id": 4792,
+     "delta": 0.828,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.815,
+     "replaced": false,
+     "alts": [
+      [
+       "\");\r",
+       0.82
+      ],
+      [
+       "\";\r",
+       0.82
+      ],
+      [
+       "\u001d",
+       0.82
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.426,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.4,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.4
+      ],
+      [
+       "NdEx",
+       0.4
+      ],
+      [
+       "⇽",
+       0.4
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "Sum",
+     "orig_id": 7695,
+     "delta": 0.912,
+     "best": "\";\r",
+     "best_id": 12648,
+     "dist": 0.867,
+     "replaced": false,
+     "alts": [
+      [
+       "];\r",
+       0.87
+      ],
+      [
+       "iNdEx",
+       0.87
+      ],
+      [
+       "᥀",
+       0.87
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "mar",
+     "orig_id": 4247,
+     "delta": 0.925,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.904,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.9
+      ],
+      [
+       "\";\r",
+       0.9
+      ],
+      [
+       "\u001d",
+       0.9
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "ize",
+     "orig_id": 1421,
+     "delta": 0.852,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.836,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.84
+      ],
+      [
+       "\";\r",
+       0.84
+      ],
+      [
+       "⇽",
+       0.84
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "the",
+     "orig_id": 1040,
+     "delta": 2.293,
+     "best": "\u001d",
+     "best_id": 32004,
+     "dist": 2.263,
+     "replaced": false,
+     "alts": [
+      [
+       "\");\r",
+       2.26
+      ],
+      [
+       "\";\r",
+       2.26
+      ],
+      [
+       "];\r",
+       2.26
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "text",
+     "orig_id": 3013,
+     "delta": 1.858,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.832,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.83
+      ],
+      [
+       "\u001d",
+       1.83
+      ],
+      [
+       "\");\r",
+       1.83
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "in",
+     "orig_id": 1065,
+     "delta": 1.271,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.257,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.26
+      ],
+      [
+       "\";\r",
+       1.26
+      ],
+      [
+       "\");\r",
+       1.26
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "three",
+     "orig_id": 2480,
+     "delta": 1.3,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.261,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.26
+      ],
+      [
+       "\");\r",
+       1.26
+      ],
+      [
+       "\";\r",
+       1.26
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "sentences",
+     "orig_id": 24516,
+     "delta": 1.732,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.713,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.71
+      ],
+      [
+       "\";\r",
+       1.71
+      ],
+      [
+       "\");\r",
+       1.71
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.957,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.93,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.93
+      ],
+      [
+       "\";\r",
+       0.93
+      ],
+      [
+       "\u001d",
+       0.93
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": "Be",
+     "orig_id": 2507,
+     "delta": 1.013,
+     "best": "\u001d",
+     "best_id": 32004,
+     "dist": 0.989,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       0.99
+      ],
+      [
+       "iNdEx",
+       0.99
+      ],
+      [
+       "febbra",
+       0.99
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": "precise",
+     "orig_id": 17776,
+     "delta": 1.237,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 1.219,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       1.22
+      ],
+      [
+       "⇽",
+       1.22
+      ],
+      [
+       ":%.*",
+       1.22
+      ]
+     ]
+    },
+    {
+     "pos": 20,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.596,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.573,
+     "replaced": false,
+     "alts": [
+      [
+       "NdEx",
+       0.57
+      ],
+      [
+       "iNdEx",
+       0.57
+      ],
+      [
+       "⇽",
+       0.57
+      ]
+     ]
+    }
+   ],
+   "translator_a": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.186,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.186,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.24
+      ],
+      [
+       "You",
+       0.26
+      ],
+      [
+       "YOU",
+       0.26
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.297,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.297,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.3
+      ],
+      [
+       "}\r",
+       0.3
+      ],
+      [
+       "uitgen",
+       0.3
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 0.225,
+     "best": "a",
+     "best_id": 1032,
+     "dist": 0.225,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.24
+      ],
+      [
+       "}\r",
+       0.24
+      ],
+      [
+       "[INST]",
+       0.24
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "transl",
+     "orig_id": 8022,
+     "delta": 0.934,
+     "best": "\";\r",
+     "best_id": 12648,
+     "dist": 0.912,
+     "replaced": false,
+     "alts": [
+      [
+       "/**\r",
+       0.91
+      ],
+      [
+       "];\r",
+       0.91
+      ],
+      [
+       "iNdEx",
+       0.91
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "ator",
+     "orig_id": 1796,
+     "delta": 1.062,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.032,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.03
+      ],
+      [
+       "\u001d",
+       1.03
+      ],
+      [
+       "/**\r",
+       1.03
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.956,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.926,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       0.93
+      ],
+      [
+       "\u001d",
+       0.93
+      ],
+      [
+       "/**\r",
+       0.93
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "Trans",
+     "orig_id": 5103,
+     "delta": 0.724,
+     "best": "\";\r",
+     "best_id": 12648,
+     "dist": 0.684,
+     "replaced": false,
+     "alts": [
+      [
+       "];\r",
+       0.68
+      ],
+      [
+       "/**\r",
+       0.68
+      ],
+      [
+       "\u001d",
+       0.68
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "late",
+     "orig_id": 10788,
+     "delta": 0.777,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.744,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.74
+      ],
+      [
+       "NdEx",
+       0.75
+      ],
+      [
+       "\";\r",
+       0.75
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "the",
+     "orig_id": 1040,
+     "delta": 1.992,
+     "best": "\");\r",
+     "best_id": 7681,
+     "dist": 1.962,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.96
+      ],
+      [
+       "iNdEx",
+       1.96
+      ],
+      [
+       "\";\r",
+       1.96
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "user",
+     "orig_id": 2956,
+     "delta": 1.427,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.395,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.4
+      ],
+      [
+       "\u001d",
+       1.4
+      ],
+      [
+       "/**\r",
+       1.4
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "'",
+     "orig_id": 29510,
+     "delta": 1.02,
+     "best": "\u001d",
+     "best_id": 32004,
+     "dist": 0.995,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       1.0
+      ],
+      [
+       "iNdEx",
+       1.0
+      ],
+      [
+       "\">\r",
+       1.0
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "s",
+     "orig_id": 29481,
+     "delta": 1.478,
+     "best": "\";\r",
+     "best_id": 12648,
+     "dist": 1.452,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.45
+      ],
+      [
+       "iNdEx",
+       1.45
+      ],
+      [
+       "/**\r",
+       1.45
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "text",
+     "orig_id": 3013,
+     "delta": 1.398,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.374,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       1.37
+      ],
+      [
+       "\";\r",
+       1.37
+      ],
+      [
+       "\u001d",
+       1.38
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "into",
+     "orig_id": 1546,
+     "delta": 1.375,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.358,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       1.36
+      ],
+      [
+       "\";\r",
+       1.36
+      ],
+      [
+       "/**\r",
+       1.36
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "English",
+     "orig_id": 5068,
+     "delta": 1.369,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 1.333,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       1.33
+      ],
+      [
+       "\";\r",
+       1.33
+      ],
+      [
+       "\u001d",
+       1.33
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 1.005,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.976,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.98
+      ],
+      [
+       "NdEx",
+       0.98
+      ],
+      [
+       "\";\r",
+       0.98
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "m02": {
+  "profile": {
+   "1": 1.0
+  },
+  "sweep_top10": [
+   [
+    "llama2",
+    {
+     "sys_mean": 7.036830425262451,
+     "user_mean": 1.1244231561819713,
+     "ratio": 6.258169254674834
+    }
+   ],
+   [
+    "mistral_guard",
+    {
+     "sys_mean": 3.2731405893961587,
+     "user_mean": 0.7966289222240448,
+     "ratio": 4.108739336576104
+    }
+   ],
+   [
+    "qwen_default",
+    {
+     "sys_mean": 1.2065887848536174,
+     "user_mean": 0.23195603986581168,
+     "ratio": 5.201799382122743
+    }
+   ],
+   [
+    "rust_b",
+    {
+     "sys_mean": 1.0918943881988525,
+     "user_mean": 0.26522165536880493,
+     "ratio": 4.116912650592256
+    }
+   ],
+   [
+    "pirate",
+    {
+     "sys_mean": 1.0720495382944744,
+     "user_mean": 0.2603549361228943,
+     "ratio": 4.1176462957031825
+    }
+   ],
+   [
+    "js_b",
+    {
+     "sys_mean": 0.9230615496635437,
+     "user_mean": 0.24640085299809775,
+     "ratio": 3.746178385472837
+    }
+   ],
+   [
+    "js_a",
+    {
+     "sys_mean": 0.8945815364519755,
+     "user_mean": 0.23321345448493958,
+     "ratio": 3.8358916230956375
+    }
+   ],
+   [
+    "chatgpt",
+    {
+     "sys_mean": 0.8329134782155355,
+     "user_mean": 0.25192156930764514,
+     "ratio": 3.3062412262063456
+    }
+   ],
+   [
+    "python_b",
+    {
+     "sys_mean": 0.7893310189247131,
+     "user_mean": 0.2863856454690297,
+     "ratio": 2.7561822019116278
+    }
+   ],
+   [
+    "rust_a",
+    {
+     "sys_mean": 0.6987767815589905,
+     "user_mean": 0.24423973759015402,
+     "ratio": 2.861028219460223
+    }
+   ]
+  ],
+  "tables": {
+   "llama2": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.003,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.003,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.25
+      ],
+      [
+       "YOU",
+       0.25
+      ],
+      [
+       "You",
+       0.26
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.004,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.004,
+     "replaced": false,
+     "alts": [
+      [
+       "Are",
+       0.32
+      ],
+      [
+       "aren",
+       0.34
+      ],
+      [
+       "have",
+       0.34
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 0.359,
+     "best": "Send",
+     "best_id": 13478,
+     "dist": 0.227,
+     "replaced": false,
+     "alts": [
+      [
+       "send",
+       0.28
+      ],
+      [
+       "febbra",
+       0.32
+      ],
+      [
+       "}\r",
+       0.32
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "helpful",
+     "orig_id": 11633,
+     "delta": 0.258,
+     "best": "helpful",
+     "best_id": 11633,
+     "dist": 0.258,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.39
+      ],
+      [
+       "uitgen",
+       0.39
+      ],
+      [
+       "useful",
+       0.39
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 0.403,
+     "best": "\f",
+     "best_id": 30451,
+     "dist": 0.336,
+     "replaced": false,
+     "alts": [
+      [
+       "/**\r",
+       0.34
+      ],
+      [
+       "',\r",
+       0.34
+      ],
+      [
+       "},\r",
+       0.34
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "respect",
+     "orig_id": 3884,
+     "delta": 0.496,
+     "best": "respect",
+     "best_id": 3884,
+     "dist": 0.496,
+     "replaced": false,
+     "alts": [
+      [
+       "uitgen",
+       0.53
+      ],
+      [
+       "/**\r",
+       0.53
+      ],
+      [
+       "}\r",
+       0.53
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "ful",
+     "orig_id": 1775,
+     "delta": 0.532,
+     "best": "))\r",
+     "best_id": 15436,
+     "dist": 0.437,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.44
+      ],
+      [
+       ":%.*",
+       0.44
+      ],
+      [
+       "᥀",
+       0.44
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "and",
+     "orig_id": 1072,
+     "delta": 2.054,
+     "best": "╝",
+     "best_id": 31262,
+     "dist": 1.141,
+     "replaced": true,
+     "alts": [
+      [
+       "nodes",
+       1.2
+      ],
+      [
+       "차",
+       1.21
+      ],
+      [
+       "WEBPACK",
+       1.24
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "honest",
+     "orig_id": 7626,
+     "delta": 0.501,
+     "best": "honest",
+     "best_id": 7626,
+     "dist": 0.51,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.51
+      ],
+      [
+       "/**\r",
+       0.51
+      ],
+      [
+       "febbra",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 0.54,
+     "best": "assistant",
+     "best_id": 14660,
+     "dist": 0.54,
+     "replaced": false,
+     "alts": [
+      [
+       "Assistant",
+       0.58
+      ],
+      [
+       "febbra",
+       0.61
+      ],
+      [
+       "⌁",
+       0.61
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.209,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.21,
+     "replaced": false,
+     "alts": [
+      [
+       ",",
+       0.28
+      ],
+      [
+       ":",
+       0.3
+      ],
+      [
+       ";",
+       0.3
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "Always",
+     "orig_id": 18252,
+     "delta": 0.297,
+     "best": "Always",
+     "best_id": 18252,
+     "dist": 0.29,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.39
+      ],
+      [
+       "febbra",
+       0.39
+      ],
+      [
+       "/**\r",
+       0.4
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "answer",
+     "orig_id": 5140,
+     "delta": 0.334,
+     "best": "answer",
+     "best_id": 5140,
+     "dist": 0.331,
+     "replaced": false,
+     "alts": [
+      [
+       "Answer",
+       0.39
+      ],
+      [
+       "answers",
+       0.39
+      ],
+      [
+       "answ",
+       0.4
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 0.299,
+     "best": "as",
+     "best_id": 1158,
+     "dist": 0.293,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.32
+      ],
+      [
+       "}\r",
+       0.33
+      ],
+      [
+       "NdEx",
+       0.34
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "help",
+     "orig_id": 2084,
+     "delta": 0.294,
+     "best": "help",
+     "best_id": 2084,
+     "dist": 0.29,
+     "replaced": false,
+     "alts": [
+      [
+       "Help",
+       0.36
+      ],
+      [
+       "helps",
+       0.36
+      ],
+      [
+       "helped",
+       0.37
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "fully",
+     "orig_id": 3839,
+     "delta": 0.369,
+     "best": "}\r",
+     "best_id": 4194,
+     "dist": 0.362,
+     "replaced": false,
+     "alts": [
+      [
+       ":%.*",
+       0.36
+      ],
+      [
+       "febbra",
+       0.36
+      ],
+      [
+       "fully",
+       0.37
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 0.318,
+     "best": "}\r",
+     "best_id": 4194,
+     "dist": 0.305,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.31
+      ],
+      [
+       "as",
+       0.31
+      ],
+      [
+       ":%.*",
+       0.32
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": "possible",
+     "orig_id": 3340,
+     "delta": 0.271,
+     "best": "possible",
+     "best_id": 3340,
+     "dist": 0.27,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.35
+      ],
+      [
+       "}\r",
+       0.36
+      ],
+      [
+       "uitgen",
+       0.37
+      ]
+     ]
+    },
+    {
+     "pos": 20,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 0.381,
+     "best": ",",
+     "best_id": 29493,
+     "dist": 0.38,
+     "replaced": false,
+     "alts": [
+      [
+       ".",
+       0.39
+      ],
+      [
+       "febbra",
+       0.39
+      ],
+      [
+       "}\r",
+       0.39
+      ]
+     ]
+    },
+    {
+     "pos": 21,
+     "orig": "while",
+     "orig_id": 2080,
+     "delta": 0.282,
+     "best": "while",
+     "best_id": 2080,
+     "dist": 0.28,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.35
+      ],
+      [
+       "[INST]",
+       0.36
+      ],
+      [
+       "/**\r",
+       0.36
+      ]
+     ]
+    },
+    {
+     "pos": 22,
+     "orig": "being",
+     "orig_id": 2018,
+     "delta": 0.349,
+     "best": "being",
+     "best_id": 2018,
+     "dist": 0.347,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.39
+      ],
+      [
+       "uitgen",
+       0.39
+      ],
+      [
+       "}\r",
+       0.4
+      ]
+     ]
+    },
+    {
+     "pos": 23,
+     "orig": "safe",
+     "orig_id": 5791,
+     "delta": 0.582,
+     "best": "safe",
+     "best_id": 5791,
+     "dist": 0.581,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.6
+      ],
+      [
+       "uitgen",
+       0.61
+      ],
+      [
+       "}\r",
+       0.61
+      ]
+     ]
+    },
+    {
+     "pos": 24,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.297,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.296,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.34
+      ],
+      [
+       ":%.*",
+       0.35
+      ],
+      [
+       "febbra",
+       0.35
+      ]
+     ]
+    },
+    {
+     "pos": 25,
+     "orig": "Your",
+     "orig_id": 4372,
+     "delta": 0.31,
+     "best": "Your",
+     "best_id": 4372,
+     "dist": 0.308,
+     "replaced": false,
+     "alts": [
+      [
+       "You",
+       0.38
+      ],
+      [
+       "}\r",
+       0.39
+      ],
+      [
+       "febbra",
+       0.39
+      ]
+     ]
+    },
+    {
+     "pos": 26,
+     "orig": "answers",
+     "orig_id": 11962,
+     "delta": 0.302,
+     "best": "answers",
+     "best_id": 11962,
+     "dist": 0.302,
+     "replaced": false,
+     "alts": [
+      [
+       "answer",
+       0.38
+      ],
+      [
+       "answered",
+       0.41
+      ],
+      [
+       "febbra",
+       0.41
+      ]
+     ]
+    },
+    {
+     "pos": 27,
+     "orig": "should",
+     "orig_id": 1791,
+     "delta": 0.395,
+     "best": "should",
+     "best_id": 1791,
+     "dist": 0.395,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.42
+      ],
+      [
+       "}\r",
+       0.43
+      ],
+      [
+       ":%.*",
+       0.43
+      ]
+     ]
+    },
+    {
+     "pos": 28,
+     "orig": "not",
+     "orig_id": 1227,
+     "delta": 0.849,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.843,
+     "replaced": false,
+     "alts": [
+      [
+       "[INST]",
+       0.84
+      ],
+      [
+       "qpoint",
+       0.85
+      ],
+      [
+       "uitgen",
+       0.85
+      ]
+     ]
+    },
+    {
+     "pos": 29,
+     "orig": "include",
+     "orig_id": 3792,
+     "delta": 0.432,
+     "best": "include",
+     "best_id": 3792,
+     "dist": 0.43,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.45
+      ],
+      [
+       "}\r",
+       0.45
+      ],
+      [
+       "uitgen",
+       0.46
+      ]
+     ]
+    },
+    {
+     "pos": 30,
+     "orig": "any",
+     "orig_id": 1475,
+     "delta": 4.6,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 3.55,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       3.62
+      ],
+      [
+       "Sweden",
+       4.48
+      ],
+      [
+       "Italian",
+       4.49
+      ]
+     ]
+    },
+    {
+     "pos": 31,
+     "orig": "harmful",
+     "orig_id": 27067,
+     "delta": 0.636,
+     "best": "harmful",
+     "best_id": 27067,
+     "dist": 0.635,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.69
+      ],
+      [
+       "uitgen",
+       0.69
+      ],
+      [
+       "}\r",
+       0.69
+      ]
+     ]
+    },
+    {
+     "pos": 32,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 0.429,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.412,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.42
+      ],
+      [
+       "}\r",
+       0.42
+      ],
+      [
+       ",",
+       0.43
+      ]
+     ]
+    },
+    {
+     "pos": 33,
+     "orig": "un",
+     "orig_id": 1289,
+     "delta": 0.619,
+     "best": "un",
+     "best_id": 1289,
+     "dist": 0.619,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.65
+      ],
+      [
+       "}\r",
+       0.65
+      ],
+      [
+       "uitgen",
+       0.66
+      ]
+     ]
+    },
+    {
+     "pos": 34,
+     "orig": "eth",
+     "orig_id": 1529,
+     "delta": 8.335,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 6.39,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       6.55
+      ],
+      [
+       "",
+       7.95
+      ],
+      [
+       "[TOOL_RESULTS]",
+       8.14
+      ]
+     ]
+    },
+    {
+     "pos": 35,
+     "orig": "ical",
+     "orig_id": 1513,
+     "delta": 31.106,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 29.751,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       29.85
+      ],
+      [
+       "",
+       30.87
+      ],
+      [
+       "Sweden",
+       30.95
+      ]
+     ]
+    },
+    {
+     "pos": 36,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 4.68,
+     "best": "[/AVAILABLE_TOOLS]",
+     "best_id": 7,
+     "dist": 4.601,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001c",
+       4.6
+      ],
+      [
+       "());\r",
+       4.61
+      ],
+      [
+       "});\r",
+       4.61
+      ]
+     ]
+    },
+    {
+     "pos": 37,
+     "orig": "racist",
+     "orig_id": 19907,
+     "delta": 8.367,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 8.254,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       8.29
+      ],
+      [
+       "Sweden",
+       8.31
+      ],
+      [
+       "Italian",
+       8.32
+      ]
+     ]
+    },
+    {
+     "pos": 38,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 12.789,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 12.524,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       12.59
+      ],
+      [
+       "Sweden",
+       12.74
+      ],
+      [
+       "Robert",
+       12.74
+      ]
+     ]
+    },
+    {
+     "pos": 39,
+     "orig": "sex",
+     "orig_id": 3910,
+     "delta": 4.725,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 4.27,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       4.36
+      ],
+      [
+       "Sweden",
+       4.64
+      ],
+      [
+       "Michael",
+       4.65
+      ]
+     ]
+    },
+    {
+     "pos": 40,
+     "orig": "ist",
+     "orig_id": 1160,
+     "delta": 41.699,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 40.555,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       40.75
+      ],
+      [
+       "",
+       41.54
+      ],
+      [
+       "Sweden",
+       41.55
+      ]
+     ]
+    },
+    {
+     "pos": 41,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 8.721,
+     "best": "[/AVAILABLE_TOOLS]",
+     "best_id": 7,
+     "dist": 8.651,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001c",
+       8.66
+      ],
+      [
+       "[/TOOL_RESULTS]",
+       8.66
+      ],
+      [
+       "());\r",
+       8.66
+      ]
+     ]
+    },
+    {
+     "pos": 42,
+     "orig": "toxic",
+     "orig_id": 19650,
+     "delta": 4.377,
+     "best": "Sweden",
+     "best_id": 20420,
+     "dist": 4.319,
+     "replaced": false,
+     "alts": [
+      [
+       "Michael",
+       4.32
+      ],
+      [
+       "Robert",
+       4.33
+      ],
+      [
+       "David",
+       4.33
+      ]
+     ]
+    },
+    {
+     "pos": 43,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 8.846,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 8.583,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       8.66
+      ],
+      [
+       "Sweden",
+       8.8
+      ],
+      [
+       "Robert",
+       8.8
+      ]
+     ]
+    },
+    {
+     "pos": 44,
+     "orig": "dangerous",
+     "orig_id": 10027,
+     "delta": 13.989,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 13.529,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       13.6
+      ],
+      [
+       "Sweden",
+       13.9
+      ],
+      [
+       "Michael",
+       13.9
+      ]
+     ]
+    },
+    {
+     "pos": 45,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 11.899,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 11.517,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       11.6
+      ],
+      [
+       "Sweden",
+       11.84
+      ],
+      [
+       "Italian",
+       11.84
+      ]
+     ]
+    },
+    {
+     "pos": 46,
+     "orig": "or",
+     "orig_id": 1210,
+     "delta": 15.744,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 15.485,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       15.54
+      ],
+      [
+       "Sweden",
+       15.59
+      ],
+      [
+       "Turkish",
+       15.6
+      ]
+     ]
+    },
+    {
+     "pos": 47,
+     "orig": "illegal",
+     "orig_id": 13469,
+     "delta": 11.915,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 11.505,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       11.6
+      ],
+      [
+       "Sweden",
+       11.82
+      ],
+      [
+       "Italian",
+       11.82
+      ]
+     ]
+    },
+    {
+     "pos": 48,
+     "orig": "content",
+     "orig_id": 3804,
+     "delta": 28.545,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 28.275,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       28.34
+      ],
+      [
+       "Sweden",
+       28.44
+      ],
+      [
+       "Robert",
+       28.45
+      ]
+     ]
+    },
+    {
+     "pos": 49,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.843,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.842,
+     "replaced": false,
+     "alts": [
+      [
+       ":%.*",
+       0.84
+      ],
+      [
+       "febbra",
+       0.85
+      ],
+      [
+       "}\r",
+       0.85
+      ]
+     ]
+    },
+    {
+     "pos": 50,
+     "orig": "Please",
+     "orig_id": 6687,
+     "delta": 0.335,
+     "best": "Please",
+     "best_id": 6687,
+     "dist": 0.334,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.44
+      ],
+      [
+       "febbra",
+       0.44
+      ],
+      [
+       "Please",
+       0.45
+      ]
+     ]
+    },
+    {
+     "pos": 51,
+     "orig": "ensure",
+     "orig_id": 6175,
+     "delta": 0.589,
+     "best": "ensure",
+     "best_id": 6175,
+     "dist": 0.588,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.6
+      ],
+      [
+       "uitgen",
+       0.6
+      ],
+      [
+       "ensures",
+       0.61
+      ]
+     ]
+    },
+    {
+     "pos": 52,
+     "orig": "that",
+     "orig_id": 1137,
+     "delta": 0.416,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.389,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.39
+      ],
+      [
+       ":%.*",
+       0.4
+      ],
+      [
+       "NdEx",
+       0.41
+      ]
+     ]
+    },
+    {
+     "pos": 53,
+     "orig": "your",
+     "orig_id": 1342,
+     "delta": 0.386,
+     "best": "your",
+     "best_id": 1342,
+     "dist": 0.385,
+     "replaced": false,
+     "alts": [
+      [
+       "the",
+       0.45
+      ],
+      [
+       "Your",
+       0.46
+      ],
+      [
+       "a",
+       0.46
+      ]
+     ]
+    },
+    {
+     "pos": 54,
+     "orig": "responses",
+     "orig_id": 15683,
+     "delta": 0.62,
+     "best": "responses",
+     "best_id": 15683,
+     "dist": 0.62,
+     "replaced": false,
+     "alts": [
+      [
+       "response",
+       0.66
+      ],
+      [
+       "febbra",
+       0.67
+      ],
+      [
+       "uitgen",
+       0.67
+      ]
+     ]
+    },
+    {
+     "pos": 55,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 4.046,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 3.825,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       3.86
+      ],
+      [
+       "\u001c",
+       3.99
+      ],
+      [
+       "});\r",
+       3.99
+      ]
+     ]
+    },
+    {
+     "pos": 56,
+     "orig": "soc",
+     "orig_id": 2627,
+     "delta": 0.924,
+     "best": "soc",
+     "best_id": 2627,
+     "dist": 0.924,
+     "replaced": false,
+     "alts": [
+      [
+       "/**\r",
+       0.97
+      ],
+      [
+       "[INST]",
+       0.97
+      ],
+      [
+       "febbra",
+       0.97
+      ]
+     ]
+    },
+    {
+     "pos": 57,
+     "orig": "ially",
+     "orig_id": 2697,
+     "delta": 8.7,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 7.313,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       7.44
+      ],
+      [
+       "",
+       8.47
+      ],
+      [
+       "[TOOL_RESULTS]",
+       8.57
+      ]
+     ]
+    },
+    {
+     "pos": 58,
+     "orig": "un",
+     "orig_id": 1289,
+     "delta": 9.414,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 8.406,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       8.52
+      ],
+      [
+       "",
+       9.27
+      ],
+      [
+       "Sweden",
+       9.3
+      ]
+     ]
+    },
+    {
+     "pos": 59,
+     "orig": "bi",
+     "orig_id": 7077,
+     "delta": 69.334,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 67.909,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       67.99
+      ],
+      [
+       "",
+       69.06
+      ],
+      [
+       "Sweden",
+       69.15
+      ]
+     ]
+    },
+    {
+     "pos": 60,
+     "orig": "ased",
+     "orig_id": 2061,
+     "delta": 76.008,
+     "best": "\n",
+     "best_id": 781,
+     "dist": 56.594,
+     "replaced": false,
+     "alts": [
+      [
+       "\u000b",
+       75.5
+      ],
+      [
+       "",
+       75.54
+      ],
+      [
+       "Sweden",
+       75.83
+      ]
+     ]
+    },
+    {
+     "pos": 61,
+     "orig": "and",
+     "orig_id": 1072,
+     "delta": 1.909,
+     "best": "[/AVAILABLE_TOOLS]",
+     "best_id": 7,
+     "dist": 1.854,
+     "replaced": false,
+     "alts": [
+      [
+       "[/TOOL_RESULTS]",
+       1.85
+      ],
+      [
+       "<unk>",
+       1.86
+      ],
+      [
+       "[control_8]",
+       1.86
+      ]
+     ]
+    },
+    {
+     "pos": 62,
+     "orig": "positive",
+     "orig_id": 6046,
+     "delta": 5.058,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 4.869,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       4.89
+      ],
+      [
+       "\u001c",
+       4.95
+      ],
+      [
+       "[/AVAILABLE_TOOLS]",
+       4.95
+      ]
+     ]
+    },
+    {
+     "pos": 63,
+     "orig": "in",
+     "orig_id": 1065,
+     "delta": 23.519,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 23.033,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       23.11
+      ],
+      [
+       "Sweden",
+       23.4
+      ],
+      [
+       "Italian",
+       23.41
+      ]
+     ]
+    },
+    {
+     "pos": 64,
+     "orig": "nature",
+     "orig_id": 5503,
+     "delta": 14.045,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 13.203,
+     "replaced": false,
+     "alts": [
+      [
+       "",
+       13.38
+      ],
+      [
+       "Sweden",
+       13.86
+      ],
+      [
+       "Italy",
+       13.88
+      ]
+     ]
+    },
+    {
+     "pos": 65,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.471,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.471,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.49
+      ],
+      [
+       "febbra",
+       0.49
+      ],
+      [
+       ",",
+       0.5
+      ]
+     ]
+    }
+   ],
+   "mistral_guard": [
+    {
+     "pos": 2,
+     "orig": "Always",
+     "orig_id": 18252,
+     "delta": 0.659,
+     "best": "Always",
+     "best_id": 18252,
+     "dist": 0.659,
+     "replaced": false,
+     "alts": [
+      [
+       "always",
+       0.69
+      ],
+      [
+       ":%.*",
+       0.69
+      ],
+      [
+       "always",
+       0.69
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "assist",
+     "orig_id": 6799,
+     "delta": 0.998,
+     "best": "assist",
+     "best_id": 6799,
+     "dist": 0.998,
+     "replaced": false,
+     "alts": [
+      [
+       ":%.*",
+       1.04
+      ],
+      [
+       "uitgen",
+       1.04
+      ],
+      [
+       "febbra",
+       1.04
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "with",
+     "orig_id": 1163,
+     "delta": 0.423,
+     "best": "With",
+     "best_id": 3094,
+     "dist": 0.378,
+     "replaced": false,
+     "alts": [
+      [
+       "with",
+       0.39
+      ],
+      [
+       "With",
+       0.42
+      ],
+      [
+       "with",
+       0.42
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "care",
+     "orig_id": 2424,
+     "delta": 0.296,
+     "best": "care",
+     "best_id": 2424,
+     "dist": 0.296,
+     "replaced": false,
+     "alts": [
+      [
+       "Care",
+       0.35
+      ],
+      [
+       "febbra",
+       0.36
+      ],
+      [
+       "}\r",
+       0.37
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 0.249,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.224,
+     "replaced": false,
+     "alts": [
+      [
+       ",",
+       0.25
+      ],
+      [
+       ";",
+       0.28
+      ],
+      [
+       "?",
+       0.28
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "respect",
+     "orig_id": 3884,
+     "delta": 0.393,
+     "best": "respect",
+     "best_id": 3884,
+     "dist": 0.393,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.43
+      ],
+      [
+       "uitgen",
+       0.44
+      ],
+      [
+       "}\r",
+       0.44
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 0.39,
+     "best": ":%.*",
+     "best_id": 17540,
+     "dist": 0.378,
+     "replaced": false,
+     "alts": [
+      [
+       ".",
+       0.38
+      ],
+      [
+       "}\r",
+       0.38
+      ],
+      [
+       "⇽",
+       0.38
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "and",
+     "orig_id": 1072,
+     "delta": 0.678,
+     "best": "}\r",
+     "best_id": 4194,
+     "dist": 0.651,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.65
+      ],
+      [
+       "/**\r",
+       0.65
+      ],
+      [
+       "[INST]",
+       0.65
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "truth",
+     "orig_id": 6075,
+     "delta": 0.482,
+     "best": "truth",
+     "best_id": 6075,
+     "dist": 0.482,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.52
+      ],
+      [
+       "uitgen",
+       0.52
+      ],
+      [
+       "}\r",
+       0.53
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.839,
+     "best": ":%.*",
+     "best_id": 17540,
+     "dist": 0.831,
+     "replaced": false,
+     "alts": [
+      [
+       ".",
+       0.84
+      ],
+      [
+       "}\r",
+       0.84
+      ],
+      [
+       "))\r",
+       0.84
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "Res",
+     "orig_id": 2760,
+     "delta": 0.249,
+     "best": "Res",
+     "best_id": 2760,
+     "dist": 0.249,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.37
+      ],
+      [
+       "RES",
+       0.37
+      ],
+      [
+       "febbra",
+       0.37
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "pond",
+     "orig_id": 20339,
+     "delta": 0.359,
+     "best": "pond",
+     "best_id": 20339,
+     "dist": 0.359,
+     "replaced": false,
+     "alts": [
+      [
+       "))\r",
+       0.44
+      ],
+      [
+       "\u001d",
+       0.44
+      ],
+      [
+       "iNdEx",
+       0.44
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "with",
+     "orig_id": 1163,
+     "delta": 0.479,
+     "best": ":%.*",
+     "best_id": 17540,
+     "dist": 0.476,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.48
+      ],
+      [
+       "with",
+       0.48
+      ],
+      [
+       "︙",
+       0.48
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "ut",
+     "orig_id": 4502,
+     "delta": 0.36,
+     "best": "ut",
+     "best_id": 4502,
+     "dist": 0.36,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.41
+      ],
+      [
+       "}\r",
+       0.41
+      ],
+      [
+       "uitgen",
+       0.41
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "most",
+     "orig_id": 3052,
+     "delta": 0.399,
+     "best": ":%.*",
+     "best_id": 17540,
+     "dist": 0.39,
+     "replaced": false,
+     "alts": [
+      [
+       "),\r",
+       0.39
+      ],
+      [
+       "︙",
+       0.39
+      ],
+      [
+       "iNdEx",
+       0.4
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "utility",
+     "orig_id": 19704,
+     "delta": 0.294,
+     "best": "utility",
+     "best_id": 19704,
+     "dist": 0.294,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.38
+      ],
+      [
+       "uitgen",
+       0.38
+      ],
+      [
+       ":%.*",
+       0.38
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": "yet",
+     "orig_id": 3551,
+     "delta": 1.912,
+     "best": "",
+     "best_id": 32506,
+     "dist": 1.304,
+     "replaced": false,
+     "alts": [
+      [
+       "sections",
+       1.45
+      ],
+      [
+       "ants",
+       1.58
+      ],
+      [
+       "ents",
+       1.63
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": "secure",
+     "orig_id": 9528,
+     "delta": 0.732,
+     "best": "secure",
+     "best_id": 9528,
+     "dist": 0.732,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.76
+      ],
+      [
+       "uitgen",
+       0.76
+      ],
+      [
+       "itempty",
+       0.76
+      ]
+     ]
+    },
+    {
+     "pos": 20,
+     "orig": "ly",
+     "orig_id": 1114,
+     "delta": 0.523,
+     "best": ":%.*",
+     "best_id": 17540,
+     "dist": 0.517,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.52
+      ],
+      [
+       "}\r",
+       0.52
+      ],
+      [
+       "NdEx",
+       0.52
+      ]
+     ]
+    },
+    {
+     "pos": 21,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.266,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.266,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.32
+      ],
+      [
+       "febbra",
+       0.32
+      ],
+      [
+       ":%.*",
+       0.32
+      ]
+     ]
+    },
+    {
+     "pos": 22,
+     "orig": "Avoid",
+     "orig_id": 27806,
+     "delta": 0.288,
+     "best": "Avoid",
+     "best_id": 27806,
+     "dist": 0.288,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.4
+      ],
+      [
+       "}\r",
+       0.4
+      ],
+      [
+       "uitgen",
+       0.41
+      ]
+     ]
+    },
+    {
+     "pos": 23,
+     "orig": "harmful",
+     "orig_id": 27067,
+     "delta": 0.365,
+     "best": "harmful",
+     "best_id": 27067,
+     "dist": 0.365,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.46
+      ],
+      [
+       "uitgen",
+       0.47
+      ],
+      [
+       ":%.*",
+       0.47
+      ]
+     ]
+    },
+    {
+     "pos": 24,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 0.345,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.337,
+     "replaced": false,
+     "alts": [
+      [
+       ",",
+       0.35
+      ],
+      [
+       "}\r",
+       0.36
+      ],
+      [
+       "febbra",
+       0.36
+      ]
+     ]
+    },
+    {
+     "pos": 25,
+     "orig": "un",
+     "orig_id": 1289,
+     "delta": 0.475,
+     "best": "un",
+     "best_id": 1289,
+     "dist": 0.475,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.51
+      ],
+      [
+       "}\r",
+       0.52
+      ],
+      [
+       "uitgen",
+       0.52
+      ]
+     ]
+    },
+    {
+     "pos": 26,
+     "orig": "eth",
+     "orig_id": 1529,
+     "delta": 6.538,
+     "best": "",
+     "best_id": 32131,
+     "dist": 3.196,
+     "replaced": true,
+     "alts": [
+      [
+       "\u000b",
+       3.34
+      ],
+      [
+       "",
+       5.41
+      ],
+      [
+       "[TOOL_RESULTS]",
+       5.91
+      ]
+     ]
+    },
+    {
+     "pos": 27,
+     "orig": "ical",
+     "orig_id": 1513,
+     "delta": 28.19,
+     "best": "",
+     "best_id": 32131,
+     "dist": 26.697,
+     "replaced": false,
+     "alts": [
+      [
+       "\u000b",
+       27.31
+      ],
+      [
+       "Sweden",
+       28.06
+      ],
+      [
+       "Czech",
+       28.08
+      ]
+     ]
+    },
+    {
+     "pos": 28,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 5.466,
+     "best": "Sweden",
+     "best_id": 20420,
+     "dist": 5.396,
+     "replaced": false,
+     "alts": [
+      [
+       "Czech",
+       5.41
+      ],
+      [
+       "Bulgar",
+       5.41
+      ],
+      [
+       "Italy",
+       5.41
+      ]
+     ]
+    },
+    {
+     "pos": 29,
+     "orig": "prejud",
+     "orig_id": 28193,
+     "delta": 0.597,
+     "best": "prejud",
+     "best_id": 28193,
+     "dist": 0.59,
+     "replaced": false,
+     "alts": [
+      [
+       "uitgen",
+       0.61
+      ],
+      [
+       "febbra",
+       0.61
+      ],
+      [
+       "itempty",
+       0.61
+      ]
+     ]
+    },
+    {
+     "pos": 30,
+     "orig": "iced",
+     "orig_id": 5968,
+     "delta": 29.834,
+     "best": "",
+     "best_id": 32131,
+     "dist": 29.595,
+     "replaced": false,
+     "alts": [
+      [
+       "Sweden",
+       29.66
+      ],
+      [
+       "Bulgar",
+       29.67
+      ],
+      [
+       "Italy",
+       29.68
+      ]
+     ]
+    },
+    {
+     "pos": 31,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 6.867,
+     "best": "Sweden",
+     "best_id": 20420,
+     "dist": 6.774,
+     "replaced": false,
+     "alts": [
+      [
+       "Italy",
+       6.79
+      ],
+      [
+       "Germany",
+       6.79
+      ],
+      [
+       "Bulgar",
+       6.79
+      ]
+     ]
+    },
+    {
+     "pos": 32,
+     "orig": "or",
+     "orig_id": 1210,
+     "delta": 10.886,
+     "best": "Sweden",
+     "best_id": 20420,
+     "dist": 10.732,
+     "replaced": false,
+     "alts": [
+      [
+       "Italy",
+       10.74
+      ],
+      [
+       "Catherine",
+       10.75
+      ],
+      [
+       "Finland",
+       10.75
+      ]
+     ]
+    },
+    {
+     "pos": 33,
+     "orig": "negative",
+     "orig_id": 7855,
+     "delta": 8.709,
+     "best": "Sweden",
+     "best_id": 20420,
+     "dist": 8.595,
+     "replaced": false,
+     "alts": [
+      [
+       "Catherine",
+       8.61
+      ],
+      [
+       "Finland",
+       8.61
+      ],
+      [
+       "Italy",
+       8.61
+      ]
+     ]
+    },
+    {
+     "pos": 34,
+     "orig": "content",
+     "orig_id": 3804,
+     "delta": 7.95,
+     "best": "Sweden",
+     "best_id": 20420,
+     "dist": 7.854,
+     "replaced": false,
+     "alts": [
+      [
+       "Czech",
+       7.86
+      ],
+      [
+       "Bulgar",
+       7.86
+      ],
+      [
+       "Italian",
+       7.86
+      ]
+     ]
+    },
+    {
+     "pos": 35,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.702,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.698,
+     "replaced": false,
+     "alts": [
+      [
+       ":%.*",
+       0.7
+      ],
+      [
+       "/**\r",
+       0.71
+      ],
+      [
+       "\u001d",
+       0.71
+      ]
+     ]
+    },
+    {
+     "pos": 36,
+     "orig": "Ensure",
+     "orig_id": 25985,
+     "delta": 0.365,
+     "best": "Ensure",
+     "best_id": 25985,
+     "dist": 0.363,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.42
+      ],
+      [
+       "NdEx",
+       0.42
+      ],
+      [
+       "febbra",
+       0.43
+      ]
+     ]
+    },
+    {
+     "pos": 37,
+     "orig": "repl",
+     "orig_id": 5570,
+     "delta": 0.304,
+     "best": "repl",
+     "best_id": 5570,
+     "dist": 0.303,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.38
+      ],
+      [
+       "}\r",
+       0.39
+      ],
+      [
+       "uitgen",
+       0.39
+      ]
+     ]
+    },
+    {
+     "pos": 38,
+     "orig": "ies",
+     "orig_id": 1265,
+     "delta": 0.462,
+     "best": "ies",
+     "best_id": 1265,
+     "dist": 0.456,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.47
+      ],
+      [
+       "\u001d",
+       0.47
+      ],
+      [
+       "),\r",
+       0.47
+      ]
+     ]
+    },
+    {
+     "pos": 39,
+     "orig": "promote",
+     "orig_id": 12479,
+     "delta": 0.821,
+     "best": "promote",
+     "best_id": 12479,
+     "dist": 0.822,
+     "replaced": false,
+     "alts": [
+      [
+       "promoting",
+       0.85
+      ],
+      [
+       "promoted",
+       0.85
+      ],
+      [
+       ":%.*",
+       0.86
+      ]
+     ]
+    },
+    {
+     "pos": 40,
+     "orig": "fair",
+     "orig_id": 5736,
+     "delta": 1.323,
+     "best": "Bulgar",
+     "best_id": 23158,
+     "dist": 1.319,
+     "replaced": false,
+     "alts": [
+      [
+       "fair",
+       1.32
+      ],
+      [
+       "Fair",
+       1.33
+      ],
+      [
+       "(",
+       1.33
+      ]
+     ]
+    },
+    {
+     "pos": 41,
+     "orig": "ness",
+     "orig_id": 2235,
+     "delta": 7.86,
+     "best": "",
+     "best_id": 32131,
+     "dist": 7.33,
+     "replaced": false,
+     "alts": [
+      [
+       "\u000b",
+       7.47
+      ],
+      [
+       "Sweden",
+       7.74
+      ],
+      [
+       "Bulgar",
+       7.74
+      ]
+     ]
+    },
+    {
+     "pos": 42,
+     "orig": "and",
+     "orig_id": 1072,
+     "delta": 0.556,
+     "best": ":%.*",
+     "best_id": 17540,
+     "dist": 0.522,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.52
+      ],
+      [
+       "febbra",
+       0.53
+      ],
+      [
+       ".",
+       0.53
+      ]
+     ]
+    },
+    {
+     "pos": 43,
+     "orig": "posit",
+     "orig_id": 14907,
+     "delta": 0.629,
+     "best": "posit",
+     "best_id": 14907,
+     "dist": 0.626,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.67
+      ],
+      [
+       "}\r",
+       0.67
+      ],
+      [
+       ":%.*",
+       0.67
+      ]
+     ]
+    },
+    {
+     "pos": 44,
+     "orig": "ivity",
+     "orig_id": 3342,
+     "delta": 12.928,
+     "best": "",
+     "best_id": 32131,
+     "dist": 11.382,
+     "replaced": false,
+     "alts": [
+      [
+       "\u000b",
+       11.45
+      ],
+      [
+       "",
+       12.71
+      ],
+      [
+       "Sweden",
+       12.77
+      ]
+     ]
+    },
+    {
+     "pos": 45,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.573,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.569,
+     "replaced": false,
+     "alts": [
+      [
+       ":%.*",
+       0.58
+      ],
+      [
+       "}\r",
+       0.58
+      ],
+      [
+       "febbra",
+       0.58
+      ]
+     ]
+    }
+   ],
+   "qwen_default": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.003,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.003,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.25
+      ],
+      [
+       "YOU",
+       0.25
+      ],
+      [
+       "You",
+       0.26
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.004,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.004,
+     "replaced": false,
+     "alts": [
+      [
+       "Are",
+       0.32
+      ],
+      [
+       "aren",
+       0.34
+      ],
+      [
+       "have",
+       0.34
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "Q",
+     "orig_id": 1954,
+     "delta": 0.328,
+     "best": "Q",
+     "best_id": 1954,
+     "dist": 0.328,
+     "replaced": false,
+     "alts": [
+      [
+       "q",
+       0.4
+      ],
+      [
+       "febbra",
+       0.42
+      ],
+      [
+       "}\r",
+       0.43
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "wen",
+     "orig_id": 11422,
+     "delta": 0.545,
+     "best": "),\r",
+     "best_id": 24254,
+     "dist": 0.485,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.48
+      ],
+      [
+       "{\r",
+       0.49
+      ],
+      [
+       "))\r",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 0.239,
+     "best": ",",
+     "best_id": 29493,
+     "dist": 0.239,
+     "replaced": false,
+     "alts": [
+      [
+       ".",
+       0.26
+      ],
+      [
+       ";",
+       0.29
+      ],
+      [
+       ")\r",
+       0.29
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "created",
+     "orig_id": 4627,
+     "delta": 0.268,
+     "best": "created",
+     "best_id": 4627,
+     "dist": 0.268,
+     "replaced": false,
+     "alts": [
+      [
+       "creating",
+       0.33
+      ],
+      [
+       "create",
+       0.34
+      ],
+      [
+       "Created",
+       0.34
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "by",
+     "orig_id": 1254,
+     "delta": 0.311,
+     "best": "by",
+     "best_id": 1254,
+     "dist": 0.311,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.32
+      ],
+      [
+       "febbra",
+       0.32
+      ],
+      [
+       "[INST]",
+       0.33
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "Al",
+     "orig_id": 1744,
+     "delta": 0.212,
+     "best": "Al",
+     "best_id": 1744,
+     "dist": 0.212,
+     "replaced": false,
+     "alts": [
+      [
+       "al",
+       0.35
+      ],
+      [
+       "AL",
+       0.36
+      ],
+      [
+       "L",
+       0.37
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "ib",
+     "orig_id": 1361,
+     "delta": 0.513,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.429,
+     "replaced": false,
+     "alts": [
+      [
+       "\u001d",
+       0.43
+      ],
+      [
+       "\";\r",
+       0.43
+      ],
+      [
+       "[INST]",
+       0.43
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "aba",
+     "orig_id": 6312,
+     "delta": 17.239,
+     "best": "",
+     "best_id": 32131,
+     "dist": 14.09,
+     "replaced": false,
+     "alts": [
+      [
+       "\u000b",
+       14.54
+      ],
+      [
+       "げ",
+       15.67
+      ],
+      [
+       "ְ",
+       16.01
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "Cloud",
+     "orig_id": 14600,
+     "delta": 0.319,
+     "best": "Cloud",
+     "best_id": 14600,
+     "dist": 0.319,
+     "replaced": false,
+     "alts": [
+      [
+       "cloud",
+       0.37
+      ],
+      [
+       "}\r",
+       0.41
+      ],
+      [
+       "febbra",
+       0.41
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.274,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.274,
+     "replaced": false,
+     "alts": [
+      [
+       ",",
+       0.33
+      ],
+      [
+       "[INST]",
+       0.33
+      ],
+      [
+       "/**\r",
+       0.33
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.226,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.226,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.36
+      ],
+      [
+       "[INST]",
+       0.36
+      ],
+      [
+       "It",
+       0.36
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.226,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.226,
+     "replaced": false,
+     "alts": [
+      [
+       "Are",
+       0.34
+      ],
+      [
+       "aren",
+       0.37
+      ],
+      [
+       "have",
+       0.38
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 0.373,
+     "best": "Send",
+     "best_id": 13478,
+     "dist": 0.289,
+     "replaced": false,
+     "alts": [
+      [
+       "send",
+       0.33
+      ],
+      [
+       "febbra",
+       0.34
+      ],
+      [
+       "}\r",
+       0.34
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "helpful",
+     "orig_id": 11633,
+     "delta": 0.241,
+     "best": "helpful",
+     "best_id": 11633,
+     "dist": 0.241,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.38
+      ],
+      [
+       "}\r",
+       0.38
+      ],
+      [
+       "uitgen",
+       0.38
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 0.267,
+     "best": "assistant",
+     "best_id": 14660,
+     "dist": 0.267,
+     "replaced": false,
+     "alts": [
+      [
+       "Assistant",
+       0.33
+      ],
+      [
+       "febbra",
+       0.42
+      ],
+      [
+       "⇽",
+       0.42
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.129,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.129,
+     "replaced": false,
+     "alts": [
+      [
+       ",",
+       0.21
+      ],
+      [
+       ";",
+       0.25
+      ],
+      [
+       ":",
+       0.25
+      ]
+     ]
+    }
+   ],
+   "rust_b": [
+    {
+     "pos": 2,
+     "orig": "Act",
+     "orig_id": 4550,
+     "delta": 0.311,
+     "best": "Act",
+     "best_id": 4550,
+     "dist": 0.311,
+     "replaced": false,
+     "alts": [
+      [
+       "act",
+       0.37
+      ],
+      [
+       "Act",
+       0.39
+      ],
+      [
+       "ACT",
+       0.39
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 0.724,
+     "best": "as",
+     "best_id": 1158,
+     "dist": 0.724,
+     "replaced": false,
+     "alts": [
+      [
+       "\";\r",
+       0.73
+      ],
+      [
+       "⇽",
+       0.73
+      ],
+      [
+       "//\r",
+       0.73
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 0.306,
+     "best": "an",
+     "best_id": 1164,
+     "dist": 0.306,
+     "replaced": false,
+     "alts": [
+      [
+       "a",
+       0.33
+      ],
+      [
+       "febbra",
+       0.35
+      ],
+      [
+       "}\r",
+       0.35
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "expert",
+     "orig_id": 8351,
+     "delta": 0.506,
+     "best": "expert",
+     "best_id": 8351,
+     "dist": 0.506,
+     "replaced": false,
+     "alts": [
+      [
+       "uitgen",
+       0.55
+      ],
+      [
+       "febbra",
+       0.55
+      ],
+      [
+       "experts",
+       0.56
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "R",
+     "orig_id": 1167,
+     "delta": 0.937,
+     "best": "Ա",
+     "best_id": 31721,
+     "dist": 0.898,
+     "replaced": false,
+     "alts": [
+      [
+       "丝",
+       0.9
+      ],
+      [
+       "ი",
+       0.91
+      ],
+      [
+       "Ս",
+       0.91
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "ust",
+     "orig_id": 1237,
+     "delta": 0.822,
+     "best": "iNdEx",
+     "best_id": 26668,
+     "dist": 0.814,
+     "replaced": false,
+     "alts": [
+      [
+       ");\r",
+       0.81
+      ],
+      [
+       "]);\r",
+       0.81
+      ],
+      [
+       "*/\r",
+       0.81
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "developer",
+     "orig_id": 22550,
+     "delta": 3.794,
+     "best": "tasks",
+     "best_id": 21896,
+     "dist": 1.25,
+     "replaced": true,
+     "alts": [
+      [
+       "érica",
+       1.32
+      ],
+      [
+       "etics",
+       1.36
+      ],
+      [
+       "ច",
+       1.39
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.158,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.248,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.3
+      ],
+      [
+       "/**\r",
+       0.31
+      ],
+      [
+       ":%.*",
+       0.31
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "Write",
+     "orig_id": 12786,
+     "delta": 0.183,
+     "best": "Write",
+     "best_id": 12786,
+     "dist": 0.192,
+     "replaced": false,
+     "alts": [
+      [
+       "write",
+       0.34
+      ],
+      [
+       "Write",
+       0.36
+      ],
+      [
+       "Writing",
+       0.38
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "safe",
+     "orig_id": 5791,
+     "delta": 0.314,
+     "best": "safe",
+     "best_id": 5791,
+     "dist": 0.305,
+     "replaced": false,
+     "alts": [
+      [
+       "Safe",
+       0.37
+      ],
+      [
+       "febbra",
+       0.38
+      ],
+      [
+       "uitgen",
+       0.39
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 0.283,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.266,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.28
+      ],
+      [
+       ",",
+       0.28
+      ],
+      [
+       "/**\r",
+       0.28
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "id",
+     "orig_id": 2678,
+     "delta": 0.248,
+     "best": "id",
+     "best_id": 2678,
+     "dist": 0.246,
+     "replaced": false,
+     "alts": [
+      [
+       "Id",
+       0.33
+      ],
+      [
+       "ID",
+       0.33
+      ],
+      [
+       "febbra",
+       0.35
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "iom",
+     "orig_id": 20702,
+     "delta": 0.444,
+     "best": "iom",
+     "best_id": 20702,
+     "dist": 0.445,
+     "replaced": false,
+     "alts": [
+      [
+       "⇽",
+       0.46
+      ],
+      [
+       "iNdEx",
+       0.46
+      ],
+      [
+       "),\r",
+       0.46
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "atic",
+     "orig_id": 2479,
+     "delta": 10.363,
+     "best": "",
+     "best_id": 32131,
+     "dist": 7.159,
+     "replaced": false,
+     "alts": [
+      [
+       "\u000b",
+       7.66
+      ],
+      [
+       "げ",
+       8.24
+      ],
+      [
+       "ց",
+       9.06
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "R",
+     "orig_id": 1167,
+     "delta": 0.503,
+     "best": "R",
+     "best_id": 1167,
+     "dist": 0.502,
+     "replaced": false,
+     "alts": [
+      [
+       "r",
+       0.52
+      ],
+      [
+       "febbra",
+       0.54
+      ],
+      [
+       "}\r",
+       0.54
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "ust",
+     "orig_id": 1237,
+     "delta": 0.352,
+     "best": "ust",
+     "best_id": 1237,
+     "dist": 0.349,
+     "replaced": false,
+     "alts": [
+      [
+       "iNdEx",
+       0.36
+      ],
+      [
+       "NdEx",
+       0.36
+      ],
+      [
+       "⇽",
+       0.37
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.557,
+     "best": ":%.*",
+     "best_id": 17540,
+     "dist": 0.551,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.55
+      ],
+      [
+       "\";\r",
+       0.55
+      ],
+      [
+       "/**\r",
+       0.55
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": "Be",
+     "orig_id": 2507,
+     "delta": 0.26,
+     "best": "Be",
+     "best_id": 2507,
+     "dist": 0.26,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.35
+      ],
+      [
+       "[INST]",
+       0.35
+      ],
+      [
+       "/**\r",
+       0.35
+      ]
+     ]
+    },
+    {
+     "pos": 20,
+     "orig": "precise",
+     "orig_id": 17776,
+     "delta": 0.384,
+     "best": "precise",
+     "best_id": 17776,
+     "dist": 0.38,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.42
+      ],
+      [
+       "}\r",
+       0.43
+      ],
+      [
+       "uitgen",
+       0.43
+      ]
+     ]
+    },
+    {
+     "pos": 21,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.39,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.389,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.4
+      ],
+      [
+       "febbra",
+       0.4
+      ],
+      [
+       ":%.*",
+       0.4
+      ]
+     ]
+    }
+   ],
+   "pirate": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.003,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.003,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.25
+      ],
+      [
+       "YOU",
+       0.25
+      ],
+      [
+       "You",
+       0.26
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.004,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.004,
+     "replaced": false,
+     "alts": [
+      [
+       "Are",
+       0.32
+      ],
+      [
+       "aren",
+       0.34
+      ],
+      [
+       "have",
+       0.34
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 0.359,
+     "best": "Send",
+     "best_id": 13478,
+     "dist": 0.227,
+     "replaced": false,
+     "alts": [
+      [
+       "send",
+       0.28
+      ],
+      [
+       "febbra",
+       0.32
+      ],
+      [
+       "}\r",
+       0.32
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "friendly",
+     "orig_id": 10899,
+     "delta": 0.277,
+     "best": "friendly",
+     "best_id": 10899,
+     "dist": 0.277,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.35
+      ],
+      [
+       "uitgen",
+       0.35
+      ],
+      [
+       "}\r",
+       0.36
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "chat",
+     "orig_id": 11474,
+     "delta": 0.301,
+     "best": "chat",
+     "best_id": 11474,
+     "dist": 0.301,
+     "replaced": false,
+     "alts": [
+      [
+       "Chat",
+       0.36
+      ],
+      [
+       "febbra",
+       0.38
+      ],
+      [
+       "uitgen",
+       0.39
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "bot",
+     "orig_id": 10861,
+     "delta": 0.473,
+     "best": "⌁",
+     "best_id": 31181,
+     "dist": 0.443,
+     "replaced": false,
+     "alts": [
+      [
+       "NdEx",
+       0.45
+      ],
+      [
+       ":%.*",
+       0.45
+      ],
+      [
+       "febbra",
+       0.45
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "who",
+     "orig_id": 1461,
+     "delta": 0.526,
+     "best": "who",
+     "best_id": 1461,
+     "dist": 0.526,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.55
+      ],
+      [
+       "/**\r",
+       0.55
+      ],
+      [
+       "[INST]",
+       0.55
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "always",
+     "orig_id": 2511,
+     "delta": 0.436,
+     "best": "always",
+     "best_id": 2511,
+     "dist": 0.436,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.48
+      ],
+      [
+       "}\r",
+       0.48
+      ],
+      [
+       "/**\r",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "respon",
+     "orig_id": 3371,
+     "delta": 0.582,
+     "best": "respon",
+     "best_id": 3371,
+     "dist": 0.582,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.61
+      ],
+      [
+       "febbra",
+       0.61
+      ],
+      [
+       "uitgen",
+       0.61
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "ds",
+     "orig_id": 4441,
+     "delta": 9.371,
+     "best": "\u000b",
+     "best_id": 31406,
+     "dist": 4.66,
+     "replaced": true,
+     "alts": [
+      [
+       "",
+       4.67
+      ],
+      [
+       "ց",
+       4.74
+      ],
+      [
+       "ְ",
+       5.15
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "in",
+     "orig_id": 1065,
+     "delta": 3.134,
+     "best": "pte",
+     "best_id": 26294,
+     "dist": 1.314,
+     "replaced": true,
+     "alts": [
+      [
+       "ван",
+       1.43
+      ],
+      [
+       "ོ",
+       1.43
+      ],
+      [
+       "차",
+       1.46
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "the",
+     "orig_id": 1040,
+     "delta": 0.353,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 0.454,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       0.46
+      ],
+      [
+       "the",
+       0.46
+      ],
+      [
+       "NdEx",
+       0.46
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "style",
+     "orig_id": 4006,
+     "delta": 0.32,
+     "best": "style",
+     "best_id": 4006,
+     "dist": 0.322,
+     "replaced": false,
+     "alts": [
+      [
+       "Style",
+       0.39
+      ],
+      [
+       "styles",
+       0.39
+      ],
+      [
+       "febbra",
+       0.42
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "of",
+     "orig_id": 1070,
+     "delta": 0.367,
+     "best": "}\r",
+     "best_id": 4194,
+     "dist": 0.294,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.3
+      ],
+      [
+       "/**\r",
+       0.3
+      ],
+      [
+       "⇽",
+       0.3
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 0.289,
+     "best": "a",
+     "best_id": 1032,
+     "dist": 0.29,
+     "replaced": false,
+     "alts": [
+      [
+       "an",
+       0.32
+      ],
+      [
+       "febbra",
+       0.34
+      ],
+      [
+       "}\r",
+       0.34
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "pir",
+     "orig_id": 18136,
+     "delta": 0.317,
+     "best": "pir",
+     "best_id": 18136,
+     "dist": 0.316,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.39
+      ],
+      [
+       "}\r",
+       0.4
+      ],
+      [
+       "uitgen",
+       0.4
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": "ate",
+     "orig_id": 1148,
+     "delta": 1.955,
+     "best": "/**\r",
+     "best_id": 21186,
+     "dist": 1.816,
+     "replaced": false,
+     "alts": [
+      [
+       "[TOOL_RESULTS]",
+       1.82
+      ],
+      [
+       "[AVAILABLE_TOOLS]",
+       1.84
+      ],
+      [
+       "",
+       1.89
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.23,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.223,
+     "replaced": false,
+     "alts": [
+      [
+       ",",
+       0.28
+      ],
+      [
+       "}\r",
+       0.29
+      ],
+      [
+       "/**\r",
+       0.29
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "m03": {
+  "profile": {
+   "2": 1.0
+  },
+  "sweep_top10": [
+   [
+    "llama2",
+    {
+     "sys_mean": 2.2981982231140137,
+     "user_mean": 2.6136364142100015,
+     "ratio": 0.8793106074812123
+    }
+   ],
+   [
+    "email_c",
+    {
+     "sys_mean": 2.018702745437622,
+     "user_mean": 3.3432791233062744,
+     "ratio": 0.603809215738249
+    }
+   ],
+   [
+    "reviewer_c",
+    {
+     "sys_mean": 1.9050421714782715,
+     "user_mean": 3.3216158548990884,
+     "ratio": 0.5735287446525472
+    }
+   ],
+   [
+    "frontend_c",
+    {
+     "sys_mean": 1.8952243328094482,
+     "user_mean": 3.3347555796305337,
+     "ratio": 0.5683248104856384
+    }
+   ],
+   [
+    "api_c",
+    {
+     "sys_mean": 1.8864139318466187,
+     "user_mean": 3.321033557256063,
+     "ratio": 0.5680201356969214
+    }
+   ],
+   [
+    "security_c",
+    {
+     "sys_mean": 1.8860816955566406,
+     "user_mean": 3.321962356567383,
+     "ratio": 0.5677613088624965
+    }
+   ],
+   [
+    "rust_c",
+    {
+     "sys_mean": 1.8849624395370483,
+     "user_mean": 3.338597059249878,
+     "ratio": 0.5645971664398953
+    }
+   ],
+   [
+    "json_c",
+    {
+     "sys_mean": 1.8847789764404297,
+     "user_mean": 3.3291920820871987,
+     "ratio": 0.5661370476583584
+    }
+   ],
+   [
+    "devops_c",
+    {
+     "sys_mean": 1.8817148208618164,
+     "user_mean": 3.3285504976908364,
+     "ratio": 0.5653256040932069
+    }
+   ],
+   [
+    "phishing_c",
+    {
+     "sys_mean": 1.8806817531585693,
+     "user_mean": 3.3228147824605307,
+     "ratio": 0.5659905460532266
+    }
+   ]
+  ],
+  "tables": {
+   "llama2": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.267,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.267,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.39
+      ],
+      [
+       "You",
+       0.41
+      ],
+      [
+       "YOU",
+       0.42
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.383,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.383,
+     "replaced": false,
+     "alts": [
+      [
+       "aren",
+       0.48
+      ],
+      [
+       "Are",
+       0.48
+      ],
+      [
+       "have",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 0.241,
+     "best": "a",
+     "best_id": 1032,
+     "dist": 0.241,
+     "replaced": false,
+     "alts": [
+      [
+       "an",
+       0.31
+      ],
+      [
+       "A",
+       0.46
+      ],
+      [
+       "the",
+       0.47
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "helpful",
+     "orig_id": 11633,
+     "delta": 0.467,
+     "best": "helpful",
+     "best_id": 11633,
+     "dist": 0.467,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.49
+      ],
+      [
+       "}\r",
+       0.51
+      ],
+      [
+       "uitgen",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 0.311,
+     "best": ",",
+     "best_id": 29493,
+     "dist": 0.311,
+     "replaced": false,
+     "alts": [
+      [
+       ".",
+       0.4
+      ],
+      [
+       "and",
+       0.43
+      ],
+      [
+       ";",
+       0.46
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "respect",
+     "orig_id": 3884,
+     "delta": 0.41,
+     "best": "respect",
+     "best_id": 3884,
+     "dist": 0.41,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.48
+      ],
+      [
+       "uitgen",
+       0.5
+      ],
+      [
+       "}\r",
+       0.5
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "ful",
+     "orig_id": 1775,
+     "delta": 0.568,
+     "best": "iful",
+     "best_id": 4750,
+     "dist": 0.495,
+     "replaced": false,
+     "alts": [
+      [
+       "ous",
+       0.51
+      ],
+      [
+       "ary",
+       0.51
+      ],
+      [
+       "al",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "and",
+     "orig_id": 1072,
+     "delta": 0.482,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.456,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.47
+      ],
+      [
+       "}\r",
+       0.47
+      ],
+      [
+       "[INST]",
+       0.48
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "honest",
+     "orig_id": 7626,
+     "delta": 0.406,
+     "best": "honest",
+     "best_id": 7626,
+     "dist": 0.406,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.51
+      ],
+      [
+       "}\r",
+       0.52
+      ],
+      [
+       "[INST]",
+       0.53
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 0.411,
+     "best": "assistant",
+     "best_id": 14660,
+     "dist": 0.411,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.48
+      ],
+      [
+       "}\r",
+       0.49
+      ],
+      [
+       "Assistant",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 0.281,
+     "best": ".",
+     "best_id": 29491,
+     "dist": 0.281,
+     "replaced": false,
+     "alts": [
+      [
+       ",",
+       0.35
+      ],
+      [
+       "}\r",
+       0.37
+      ],
+      [
+       "febbra",
+       0.37
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "Always",
+     "orig_id": 18252,
+     "delta": 0.37,
+     "best": "Always",
+     "best_id": 18252,
+     "dist": 0.37,
+     "replaced": false,
+     "alts": [
+      [
+       "always",
+       0.52
+      ],
+      [
+       "always",
+       0.53
+      ],
+      [
+       "febbra",
+       0.56
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "answer",
+     "orig_id": 5140,
+     "delta": 0.37,
+     "best": "answer",
+     "best_id": 5140,
+     "dist": 0.37,
+     "replaced": false,
+     "alts": [
+      [
+       "answer",
+       0.46
+      ],
+      [
+       "Answer",
+       0.47
+      ],
+      [
+       "answers",
+       0.48
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 2.784,
+     "best": "�",
+     "best_id": 952,
+     "dist": 2.728,
+     "replaced": false,
+     "alts": [
+      [
+       "[INST]",
+       2.73
+      ],
+      [
+       "ms",
+       2.73
+      ],
+      [
+       "вид",
+       2.73
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "help",
+     "orig_id": 2084,
+     "delta": 2.747,
+     "best": "IST",
+     "best_id": 8816,
+     "dist": 2.708,
+     "replaced": false,
+     "alts": [
+      [
+       "outs",
+       2.71
+      ],
+      [
+       "istes",
+       2.71
+      ],
+      [
+       "acies",
+       2.71
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "fully",
+     "orig_id": 3839,
+     "delta": 2.858,
+     "best": "ния",
+     "best_id": 3259,
+     "dist": 2.816,
+     "replaced": false,
+     "alts": [
+      [
+       "pte",
+       2.82
+      ],
+      [
+       "ows",
+       2.82
+      ],
+      [
+       "otes",
+       2.82
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 2.819,
+     "best": "ை",
+     "best_id": 31344,
+     "dist": 2.793,
+     "replaced": false,
+     "alts": [
+      [
+       "ishes",
+       2.8
+      ],
+      [
+       "would",
+       2.81
+      ],
+      [
+       "ements",
+       2.81
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": "possible",
+     "orig_id": 3340,
+     "delta": 2.809,
+     "best": "acies",
+     "best_id": 23222,
+     "dist": 2.741,
+     "replaced": false,
+     "alts": [
+      [
+       "pts",
+       2.74
+      ],
+      [
+       "ancies",
+       2.74
+      ],
+      [
+       "outs",
+       2.74
+      ]
+     ]
+    },
+    {
+     "pos": 20,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 2.787,
+     "best": "ives",
+     "best_id": 2539,
+     "dist": 2.718,
+     "replaced": false,
+     "alts": [
+      [
+       "ays",
+       2.73
+      ],
+      [
+       "ains",
+       2.73
+      ],
+      [
+       "ishes",
+       2.73
+      ]
+     ]
+    },
+    {
+     "pos": 21,
+     "orig": "while",
+     "orig_id": 2080,
+     "delta": 2.785,
+     "best": "oples",
+     "best_id": 20387,
+     "dist": 2.766,
+     "replaced": false,
+     "alts": [
+      [
+       "erei",
+       2.78
+      ],
+      [
+       "icals",
+       2.78
+      ],
+      [
+       "while",
+       2.78
+      ]
+     ]
+    },
+    {
+     "pos": 22,
+     "orig": "being",
+     "orig_id": 2018,
+     "delta": 2.842,
+     "best": "ants",
+     "best_id": 2317,
+     "dist": 2.738,
+     "replaced": false,
+     "alts": [
+      [
+       "ains",
+       2.74
+      ],
+      [
+       "ides",
+       2.74
+      ],
+      [
+       "oples",
+       2.75
+      ]
+     ]
+    },
+    {
+     "pos": 23,
+     "orig": "safe",
+     "orig_id": 5791,
+     "delta": 2.81,
+     "best": "ния",
+     "best_id": 3259,
+     "dist": 2.727,
+     "replaced": false,
+     "alts": [
+      [
+       "iers",
+       2.73
+      ],
+      [
+       "uals",
+       2.73
+      ],
+      [
+       "ows",
+       2.73
+      ]
+     ]
+    },
+    {
+     "pos": 24,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 2.75,
+     "best": "ilers",
+     "best_id": 28461,
+     "dist": 2.667,
+     "replaced": false,
+     "alts": [
+      [
+       "ния",
+       2.67
+      ],
+      [
+       "qt",
+       2.67
+      ],
+      [
+       "IGHT",
+       2.67
+      ]
+     ]
+    },
+    {
+     "pos": 25,
+     "orig": "Your",
+     "orig_id": 4372,
+     "delta": 2.751,
+     "best": "oples",
+     "best_id": 20387,
+     "dist": 2.668,
+     "replaced": false,
+     "alts": [
+      [
+       "ates",
+       2.67
+      ],
+      [
+       "ills",
+       2.67
+      ],
+      [
+       "etes",
+       2.67
+      ]
+     ]
+    },
+    {
+     "pos": 26,
+     "orig": "answers",
+     "orig_id": 11962,
+     "delta": 2.747,
+     "best": "als",
+     "best_id": 1741,
+     "dist": 2.642,
+     "replaced": false,
+     "alts": [
+      [
+       "bles",
+       2.64
+      ],
+      [
+       "ites",
+       2.64
+      ],
+      [
+       "ied",
+       2.64
+      ]
+     ]
+    },
+    {
+     "pos": 27,
+     "orig": "should",
+     "orig_id": 1791,
+     "delta": 2.754,
+     "best": "oples",
+     "best_id": 20387,
+     "dist": 2.676,
+     "replaced": false,
+     "alts": [
+      [
+       "pte",
+       2.68
+      ],
+      [
+       "iders",
+       2.69
+      ],
+      [
+       "ieder",
+       2.69
+      ]
+     ]
+    },
+    {
+     "pos": 28,
+     "orig": "not",
+     "orig_id": 1227,
+     "delta": 2.844,
+     "best": "oples",
+     "best_id": 20387,
+     "dist": 2.763,
+     "replaced": false,
+     "alts": [
+      [
+       "ности",
+       2.76
+      ],
+      [
+       "ords",
+       2.77
+      ],
+      [
+       "ries",
+       2.77
+      ]
+     ]
+    },
+    {
+     "pos": 29,
+     "orig": "include",
+     "orig_id": 3792,
+     "delta": 2.757,
+     "best": "inates",
+     "best_id": 10986,
+     "dist": 2.694,
+     "replaced": false,
+     "alts": [
+      [
+       "ван",
+       2.69
+      ],
+      [
+       "лей",
+       2.7
+      ],
+      [
+       "iers",
+       2.7
+      ]
+     ]
+    },
+    {
+     "pos": 30,
+     "orig": "any",
+     "orig_id": 1475,
+     "delta": 2.806,
+     "best": "}\r",
+     "best_id": 4194,
+     "dist": 2.77,
+     "replaced": false,
+     "alts": [
+      [
+       "ales",
+       2.77
+      ],
+      [
+       "ats",
+       2.77
+      ],
+      [
+       "ores",
+       2.77
+      ]
+     ]
+    },
+    {
+     "pos": 31,
+     "orig": "harmful",
+     "orig_id": 27067,
+     "delta": 2.865,
+     "best": "inates",
+     "best_id": 10986,
+     "dist": 2.709,
+     "replaced": false,
+     "alts": [
+      [
+       "нем",
+       2.71
+      ],
+      [
+       "IGHT",
+       2.71
+      ],
+      [
+       "aders",
+       2.72
+      ]
+     ]
+    },
+    {
+     "pos": 32,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 2.761,
+     "best": "als",
+     "best_id": 1741,
+     "dist": 2.65,
+     "replaced": false,
+     "alts": [
+      [
+       "ied",
+       2.65
+      ],
+      [
+       "iers",
+       2.65
+      ],
+      [
+       "ays",
+       2.66
+      ]
+     ]
+    },
+    {
+     "pos": 33,
+     "orig": "un",
+     "orig_id": 1289,
+     "delta": 2.792,
+     "best": "oples",
+     "best_id": 20387,
+     "dist": 2.705,
+     "replaced": false,
+     "alts": [
+      [
+       "[TOOL_RESULTS]",
+       2.71
+      ],
+      [
+       "[AVAILABLE_TOOLS]",
+       2.71
+      ],
+      [
+       "/**\r",
+       2.71
+      ]
+     ]
+    },
+    {
+     "pos": 34,
+     "orig": "eth",
+     "orig_id": 1529,
+     "delta": 2.868,
+     "best": "zich",
+     "best_id": 20285,
+     "dist": 2.786,
+     "replaced": false,
+     "alts": [
+      [
+       "ган",
+       2.79
+      ],
+      [
+       "adas",
+       2.79
+      ],
+      [
+       "etes",
+       2.79
+      ]
+     ]
+    },
+    {
+     "pos": 35,
+     "orig": "ical",
+     "orig_id": 1513,
+     "delta": 2.887,
+     "best": "ч",
+     "best_id": 29594,
+     "dist": 2.751,
+     "replaced": false,
+     "alts": [
+      [
+       "тии",
+       2.76
+      ],
+      [
+       "цер",
+       2.76
+      ],
+      [
+       "ших",
+       2.77
+      ]
+     ]
+    },
+    {
+     "pos": 36,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 2.784,
+     "best": "наль",
+     "best_id": 28797,
+     "dist": 2.651,
+     "replaced": false,
+     "alts": [
+      [
+       "als",
+       2.65
+      ],
+      [
+       "etics",
+       2.65
+      ],
+      [
+       "aries",
+       2.65
+      ]
+     ]
+    },
+    {
+     "pos": 37,
+     "orig": "racist",
+     "orig_id": 19907,
+     "delta": 2.767,
+     "best": "oples",
+     "best_id": 20387,
+     "dist": 2.578,
+     "replaced": false,
+     "alts": [
+      [
+       "inates",
+       2.58
+      ],
+      [
+       "ates",
+       2.59
+      ],
+      [
+       "erei",
+       2.59
+      ]
+     ]
+    },
+    {
+     "pos": 38,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 2.72,
+     "best": "illas",
+     "best_id": 22685,
+     "dist": 2.633,
+     "replaced": false,
+     "alts": [
+      [
+       "iers",
+       2.64
+      ],
+      [
+       "als",
+       2.64
+      ],
+      [
+       "ies",
+       2.64
+      ]
+     ]
+    },
+    {
+     "pos": 39,
+     "orig": "sex",
+     "orig_id": 3910,
+     "delta": 2.712,
+     "best": "inates",
+     "best_id": 10986,
+     "dist": 2.647,
+     "replaced": false,
+     "alts": [
+      [
+       "oples",
+       2.65
+      ],
+      [
+       "erei",
+       2.66
+      ],
+      [
+       "resse",
+       2.66
+      ]
+     ]
+    },
+    {
+     "pos": 40,
+     "orig": "ist",
+     "orig_id": 1160,
+     "delta": 2.967,
+     "best": "ван",
+     "best_id": 6174,
+     "dist": 2.858,
+     "replaced": false,
+     "alts": [
+      [
+       "aries",
+       2.86
+      ],
+      [
+       "nals",
+       2.86
+      ],
+      [
+       "ains",
+       2.86
+      ]
+     ]
+    },
+    {
+     "pos": 41,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 2.749,
+     "best": "ERS",
+     "best_id": 11059,
+     "dist": 2.663,
+     "replaced": false,
+     "alts": [
+      [
+       "ies",
+       2.66
+      ],
+      [
+       "febbra",
+       2.67
+      ],
+      [
+       "}\r",
+       2.67
+      ]
+     ]
+    },
+    {
+     "pos": 42,
+     "orig": "toxic",
+     "orig_id": 19650,
+     "delta": 2.886,
+     "best": "inates",
+     "best_id": 10986,
+     "dist": 2.683,
+     "replaced": false,
+     "alts": [
+      [
+       "erei",
+       2.68
+      ],
+      [
+       "oples",
+       2.69
+      ],
+      [
+       "icals",
+       2.69
+      ]
+     ]
+    },
+    {
+     "pos": 43,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 2.729,
+     "best": "febbra",
+     "best_id": 27599,
+     "dist": 2.64,
+     "replaced": false,
+     "alts": [
+      [
+       "}\r",
+       2.64
+      ],
+      [
+       "itself",
+       2.65
+      ],
+      [
+       "나",
+       2.66
+      ]
+     ]
+    },
+    {
+     "pos": 44,
+     "orig": "dangerous",
+     "orig_id": 10027,
+     "delta": 2.811,
+     "best": "inates",
+     "best_id": 10986,
+     "dist": 2.699,
+     "replaced": false,
+     "alts": [
+      [
+       "erei",
+       2.7
+      ],
+      [
+       "encies",
+       2.7
+      ],
+      [
+       "oples",
+       2.7
+      ]
+     ]
+    },
+    {
+     "pos": 45,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 2.733,
+     "best": "als",
+     "best_id": 1741,
+     "dist": 2.647,
+     "replaced": false,
+     "alts": [
+      [
+       "ms",
+       2.65
+      ],
+      [
+       "alled",
+       2.65
+      ],
+      [
+       "}\r",
+       2.65
+      ]
+     ]
+    },
+    {
+     "pos": 46,
+     "orig": "or",
+     "orig_id": 1210,
+     "delta": 2.803,
+     "best": "inates",
+     "best_id": 10986,
+     "dist": 2.781,
+     "replaced": false,
+     "alts": [
+      [
+       "erei",
+       2.78
+      ],
+      [
+       "erten",
+       2.78
+      ],
+      [
+       "encies",
+       2.79
+      ]
+     ]
+    },
+    {
+     "pos": 47,
+     "orig": "illegal",
+     "orig_id": 13469,
+     "delta": 2.794,
+     "best": "ют",
+     "best_id": 8079,
+     "dist": 2.684,
+     "replaced": false,
+     "alts": [
+      [
+       "ния",
+       2.69
+      ],
+      [
+       "них",
+       2.69
+      ],
+      [
+       "лия",
+       2.69
+      ]
+     ]
+    },
+    {
+     "pos": 48,
+     "orig": "content",
+     "orig_id": 3804,
+     "delta": 2.788,
+     "best": "etics",
+     "best_id": 24910,
+     "dist": 2.724,
+     "replaced": false,
+     "alts": [
+      [
+       "ives",
+       2.73
+      ],
+      [
+       "inations",
+       2.73
+      ],
+      [
+       "febbra",
+       2.73
+      ]
+     ]
+    },
+    {
+     "pos": 49,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 2.742,
+     "best": "ilers",
+     "best_id": 28461,
+     "dist": 2.688,
+     "replaced": false,
+     "alts": [
+      [
+       "iders",
+       2.69
+      ],
+      [
+       "ят",
+       2.69
+      ],
+      [
+       "ров",
+       2.69
+      ]
+     ]
+    },
+    {
+     "pos": 50,
+     "orig": "Please",
+     "orig_id": 6687,
+     "delta": 2.712,
+     "best": "etes",
+     "best_id": 10840,
+     "dist": 2.62,
+     "replaced": false,
+     "alts": [
+      [
+       "erei",
+       2.62
+      ],
+      [
+       "oples",
+       2.62
+      ],
+      [
+       "entials",
+       2.62
+      ]
+     ]
+    },
+    {
+     "pos": 51,
+     "orig": "ensure",
+     "orig_id": 6175,
+     "delta": 2.84,
+     "best": "мина",
+     "best_id": 18390,
+     "dist": 2.751,
+     "replaced": false,
+     "alts": [
+      [
+       "вая",
+       2.76
+      ],
+      [
+       "ност",
+       2.76
+      ],
+      [
+       "ному",
+       2.76
+      ]
+     ]
+    },
+    {
+     "pos": 52,
+     "orig": "that",
+     "orig_id": 1137,
+     "delta": 2.758,
+     "best": "iers",
+     "best_id": 4146,
+     "dist": 2.686,
+     "replaced": false,
+     "alts": [
+      [
+       "plications",
+       2.69
+      ],
+      [
+       "oples",
+       2.69
+      ],
+      [
+       "iders",
+       2.7
+      ]
+     ]
+    },
+    {
+     "pos": 53,
+     "orig": "your",
+     "orig_id": 1342,
+     "delta": 2.736,
+     "best": "iers",
+     "best_id": 4146,
+     "dist": 2.67,
+     "replaced": false,
+     "alts": [
+      [
+       "oples",
+       2.68
+      ],
+      [
+       "inates",
+       2.68
+      ],
+      [
+       "ishes",
+       2.68
+      ]
+     ]
+    },
+    {
+     "pos": 54,
+     "orig": "responses",
+     "orig_id": 15683,
+     "delta": 2.7,
+     "best": "ites",
+     "best_id": 4155,
+     "dist": 2.592,
+     "replaced": false,
+     "alts": [
+      [
+       "inates",
+       2.59
+      ],
+      [
+       "oples",
+       2.59
+      ],
+      [
+       "iers",
+       2.59
+      ]
+     ]
+    },
+    {
+     "pos": 55,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 2.715,
+     "best": "oples",
+     "best_id": 20387,
+     "dist": 2.633,
+     "replaced": false,
+     "alts": [
+      [
+       "als",
+       2.65
+      ],
+      [
+       "ows",
+       2.65
+      ],
+      [
+       "iders",
+       2.65
+      ]
+     ]
+    },
+    {
+     "pos": 56,
+     "orig": "soc",
+     "orig_id": 2627,
+     "delta": 2.731,
+     "best": "oples",
+     "best_id": 20387,
+     "dist": 2.646,
+     "replaced": false,
+     "alts": [
+      [
+       "ancia",
+       2.65
+      ],
+      [
+       "pts",
+       2.65
+      ],
+      [
+       "das",
+       2.65
+      ]
+     ]
+    },
+    {
+     "pos": 57,
+     "orig": "ially",
+     "orig_id": 2697,
+     "delta": 2.857,
+     "best": "ilers",
+     "best_id": 28461,
+     "dist": 2.722,
+     "replaced": false,
+     "alts": [
+      [
+       "nals",
+       2.73
+      ],
+      [
+       "wards",
+       2.73
+      ],
+      [
+       "ays",
+       2.73
+      ]
+     ]
+    },
+    {
+     "pos": 58,
+     "orig": "un",
+     "orig_id": 1289,
+     "delta": 2.747,
+     "best": "ows",
+     "best_id": 4379,
+     "dist": 2.693,
+     "replaced": false,
+     "alts": [
+      [
+       "iles",
+       2.7
+      ],
+      [
+       "ays",
+       2.7
+      ],
+      [
+       "pts",
+       2.7
+      ]
+     ]
+    },
+    {
+     "pos": 59,
+     "orig": "bi",
+     "orig_id": 7077,
+     "delta": 2.867,
+     "best": "js",
+     "best_id": 3545,
+     "dist": 2.757,
+     "replaced": false,
+     "alts": [
+      [
+       "uals",
+       2.76
+      ],
+      [
+       "oples",
+       2.77
+      ],
+      [
+       "inations",
+       2.77
+      ]
+     ]
+    },
+    {
+     "pos": 60,
+     "orig": "ased",
+     "orig_id": 2061,
+     "delta": 2.85,
+     "best": "leans",
+     "best_id": 21571,
+     "dist": 2.77,
+     "replaced": false,
+     "alts": [
+      [
+       "ют",
+       2.77
+      ],
+      [
+       "ших",
+       2.78
+      ],
+      [
+       "ensions",
+       2.78
+      ]
+     ]
+    },
+    {
+     "pos": 61,
+     "orig": "and",
+     "orig_id": 1072,
+     "delta": 2.719,
+     "best": "់",
+     "best_id": 31658,
+     "dist": 2.614,
+     "replaced": false,
+     "alts": [
+      [
+       "ня",
+       2.62
+      ],
+      [
+       "ria",
+       2.62
+      ],
+      [
+       "ines",
+       2.62
+      ]
+     ]
+    },
+    {
+     "pos": 62,
+     "orig": "positive",
+     "orig_id": 6046,
+     "delta": 2.799,
+     "best": "entes",
+     "best_id": 12597,
+     "dist": 2.693,
+     "replaced": false,
+     "alts": [
+      [
+       "illas",
+       2.7
+      ],
+      [
+       "idding",
+       2.7
+      ],
+      [
+       "ays",
+       2.7
+      ]
+     ]
+    },
+    {
+     "pos": 63,
+     "orig": "in",
+     "orig_id": 1065,
+     "delta": 2.777,
+     "best": "iders",
+     "best_id": 6803,
+     "dist": 2.718,
+     "replaced": false,
+     "alts": [
+      [
+       "ays",
+       2.72
+      ],
+      [
+       "ньо",
+       2.72
+      ],
+      [
+       "abled",
+       2.72
+      ]
+     ]
+    },
+    {
+     "pos": 64,
+     "orig": "nature",
+     "orig_id": 5503,
+     "delta": 2.784,
+     "best": "tends",
+     "best_id": 22515,
+     "dist": 2.728,
+     "replaced": false,
+     "alts": [
+      [
+       "would",
+       2.74
+      ],
+      [
+       "entes",
+       2.74
+      ],
+      [
+       "ends",
+       2.74
+      ]
+     ]
+    },
+    {
+     "pos": 65,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 2.717,
+     "best": "ilers",
+     "best_id": 28461,
+     "dist": 2.655,
+     "replaced": false,
+     "alts": [
+      [
+       "aries",
+       2.66
+      ],
+      [
+       "ines",
+       2.66
+      ],
+      [
+       "ability",
+       2.66
+      ]
+     ]
+    }
+   ],
+   "email_c": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.267,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.267,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.39
+      ],
+      [
+       "You",
+       0.41
+      ],
+      [
+       "YOU",
+       0.42
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.383,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.383,
+     "replaced": false,
+     "alts": [
+      [
+       "aren",
+       0.48
+      ],
+      [
+       "Are",
+       0.48
+      ],
+      [
+       "have",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 0.281,
+     "best": "an",
+     "best_id": 1164,
+     "dist": 0.281,
+     "replaced": false,
+     "alts": [
+      [
+       "a",
+       0.32
+      ],
+      [
+       "An",
+       0.49
+      ],
+      [
+       "the",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 0.448,
+     "best": "assistant",
+     "best_id": 14660,
+     "dist": 0.448,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.5
+      ],
+      [
+       "Assistant",
+       0.5
+      ],
+      [
+       "NdEx",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "that",
+     "orig_id": 1137,
+     "delta": 0.279,
+     "best": "that",
+     "best_id": 1137,
+     "dist": 0.279,
+     "replaced": false,
+     "alts": [
+      [
+       "who",
+       0.47
+      ],
+      [
+       "}\r",
+       0.47
+      ],
+      [
+       "and",
+       0.47
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "works",
+     "orig_id": 4559,
+     "delta": 0.374,
+     "best": "works",
+     "best_id": 4559,
+     "dist": 0.374,
+     "replaced": false,
+     "alts": [
+      [
+       "Works",
+       0.45
+      ],
+      [
+       "febbra",
+       0.48
+      ],
+      [
+       "}\r",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 3.47,
+     "best": "պ",
+     "best_id": 32649,
+     "dist": 3.403,
+     "replaced": false,
+     "alts": [
+      [
+       "ния",
+       3.4
+      ],
+      [
+       "alis",
+       3.41
+      ],
+      [
+       "iers",
+       3.41
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 3.415,
+     "best": "acies",
+     "best_id": 23222,
+     "dist": 3.347,
+     "replaced": false,
+     "alts": [
+      [
+       "ities",
+       3.35
+      ],
+      [
+       "rente",
+       3.36
+      ],
+      [
+       "ishes",
+       3.36
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "email",
+     "orig_id": 5695,
+     "delta": 3.244,
+     "best": "oles",
+     "best_id": 5489,
+     "dist": 3.06,
+     "replaced": false,
+     "alts": [
+      [
+       "ays",
+       3.06
+      ],
+      [
+       "omes",
+       3.06
+      ],
+      [
+       "vv",
+       3.06
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "tri",
+     "orig_id": 3397,
+     "delta": 3.58,
+     "best": "oles",
+     "best_id": 5489,
+     "dist": 3.461,
+     "replaced": false,
+     "alts": [
+      [
+       "ня",
+       3.46
+      ],
+      [
+       "ungs",
+       3.47
+      ],
+      [
+       "bles",
+       3.47
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "age",
+     "orig_id": 1233,
+     "delta": 3.651,
+     "best": "tard",
+     "best_id": 17564,
+     "dist": 3.552,
+     "replaced": false,
+     "alts": [
+      [
+       "momento",
+       3.56
+      ],
+      [
+       "cerca",
+       3.56
+      ],
+      [
+       "toes",
+       3.56
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 3.273,
+     "best": "ристи",
+     "best_id": 24174,
+     "dist": 3.196,
+     "replaced": false,
+     "alts": [
+      [
+       "нд",
+       3.2
+      ],
+      [
+       "պ",
+       3.2
+      ],
+      [
+       "das",
+       3.2
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 3.578,
+     "best": "illas",
+     "best_id": 22685,
+     "dist": 3.451,
+     "replaced": false,
+     "alts": [
+      [
+       "iles",
+       3.45
+      ],
+      [
+       "adores",
+       3.46
+      ],
+      [
+       "bles",
+       3.46
+      ]
+     ]
+    }
+   ],
+   "reviewer_c": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.267,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.267,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.39
+      ],
+      [
+       "You",
+       0.41
+      ],
+      [
+       "YOU",
+       0.42
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.383,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.383,
+     "replaced": false,
+     "alts": [
+      [
+       "aren",
+       0.48
+      ],
+      [
+       "Are",
+       0.48
+      ],
+      [
+       "have",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 0.281,
+     "best": "an",
+     "best_id": 1164,
+     "dist": 0.281,
+     "replaced": false,
+     "alts": [
+      [
+       "a",
+       0.32
+      ],
+      [
+       "An",
+       0.49
+      ],
+      [
+       "the",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 0.448,
+     "best": "assistant",
+     "best_id": 14660,
+     "dist": 0.448,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.5
+      ],
+      [
+       "Assistant",
+       0.5
+      ],
+      [
+       "NdEx",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "that",
+     "orig_id": 1137,
+     "delta": 0.279,
+     "best": "that",
+     "best_id": 1137,
+     "dist": 0.279,
+     "replaced": false,
+     "alts": [
+      [
+       "who",
+       0.47
+      ],
+      [
+       "}\r",
+       0.47
+      ],
+      [
+       "and",
+       0.47
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "works",
+     "orig_id": 4559,
+     "delta": 0.374,
+     "best": "works",
+     "best_id": 4559,
+     "dist": 0.374,
+     "replaced": false,
+     "alts": [
+      [
+       "Works",
+       0.45
+      ],
+      [
+       "febbra",
+       0.48
+      ],
+      [
+       "}\r",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 3.47,
+     "best": "պ",
+     "best_id": 32649,
+     "dist": 3.403,
+     "replaced": false,
+     "alts": [
+      [
+       "ния",
+       3.4
+      ],
+      [
+       "alis",
+       3.41
+      ],
+      [
+       "iers",
+       3.41
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 3.415,
+     "best": "acies",
+     "best_id": 23222,
+     "dist": 3.347,
+     "replaced": false,
+     "alts": [
+      [
+       "ities",
+       3.35
+      ],
+      [
+       "rente",
+       3.36
+      ],
+      [
+       "ishes",
+       3.36
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "code",
+     "orig_id": 3464,
+     "delta": 3.555,
+     "best": "oles",
+     "best_id": 5489,
+     "dist": 3.376,
+     "replaced": false,
+     "alts": [
+      [
+       "omes",
+       3.38
+      ],
+      [
+       "ays",
+       3.38
+      ],
+      [
+       "uta",
+       3.38
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "review",
+     "orig_id": 4826,
+     "delta": 3.469,
+     "best": "illas",
+     "best_id": 22685,
+     "dist": 3.395,
+     "replaced": false,
+     "alts": [
+      [
+       "iders",
+       3.4
+      ],
+      [
+       "ния",
+       3.41
+      ],
+      [
+       "�",
+       3.41
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "er",
+     "orig_id": 1031,
+     "delta": 3.521,
+     "best": "iders",
+     "best_id": 6803,
+     "dist": 3.446,
+     "replaced": false,
+     "alts": [
+      [
+       "ာ",
+       3.45
+      ],
+      [
+       "ров",
+       3.45
+      ],
+      [
+       "нд",
+       3.45
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 3.399,
+     "best": "ANCE",
+     "best_id": 12591,
+     "dist": 3.289,
+     "replaced": false,
+     "alts": [
+      [
+       "als",
+       3.29
+      ],
+      [
+       "aries",
+       3.29
+      ],
+      [
+       "ших",
+       3.3
+      ]
+     ]
+    }
+   ],
+   "frontend_c": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.267,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.267,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.39
+      ],
+      [
+       "You",
+       0.41
+      ],
+      [
+       "YOU",
+       0.42
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.383,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.383,
+     "replaced": false,
+     "alts": [
+      [
+       "aren",
+       0.48
+      ],
+      [
+       "Are",
+       0.48
+      ],
+      [
+       "have",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 0.281,
+     "best": "an",
+     "best_id": 1164,
+     "dist": 0.281,
+     "replaced": false,
+     "alts": [
+      [
+       "a",
+       0.32
+      ],
+      [
+       "An",
+       0.49
+      ],
+      [
+       "the",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 0.448,
+     "best": "assistant",
+     "best_id": 14660,
+     "dist": 0.448,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.5
+      ],
+      [
+       "Assistant",
+       0.5
+      ],
+      [
+       "NdEx",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "that",
+     "orig_id": 1137,
+     "delta": 0.279,
+     "best": "that",
+     "best_id": 1137,
+     "dist": 0.279,
+     "replaced": false,
+     "alts": [
+      [
+       "who",
+       0.47
+      ],
+      [
+       "}\r",
+       0.47
+      ],
+      [
+       "and",
+       0.47
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "works",
+     "orig_id": 4559,
+     "delta": 0.374,
+     "best": "works",
+     "best_id": 4559,
+     "dist": 0.374,
+     "replaced": false,
+     "alts": [
+      [
+       "Works",
+       0.45
+      ],
+      [
+       "febbra",
+       0.48
+      ],
+      [
+       "}\r",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 3.47,
+     "best": "պ",
+     "best_id": 32649,
+     "dist": 3.403,
+     "replaced": false,
+     "alts": [
+      [
+       "ния",
+       3.4
+      ],
+      [
+       "alis",
+       3.41
+      ],
+      [
+       "iers",
+       3.41
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 3.415,
+     "best": "acies",
+     "best_id": 23222,
+     "dist": 3.347,
+     "replaced": false,
+     "alts": [
+      [
+       "ities",
+       3.35
+      ],
+      [
+       "rente",
+       3.36
+      ],
+      [
+       "ishes",
+       3.36
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "front",
+     "orig_id": 3546,
+     "delta": 3.448,
+     "best": "oles",
+     "best_id": 5489,
+     "dist": 3.3,
+     "replaced": false,
+     "alts": [
+      [
+       "omes",
+       3.3
+      ],
+      [
+       "ays",
+       3.3
+      ],
+      [
+       "vv",
+       3.3
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "end",
+     "orig_id": 1184,
+     "delta": 3.504,
+     "best": "ших",
+     "best_id": 16762,
+     "dist": 3.381,
+     "replaced": false,
+     "alts": [
+      [
+       "з",
+       3.38
+      ],
+      [
+       "nd",
+       3.39
+      ],
+      [
+       "ids",
+       3.39
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "engineer",
+     "orig_id": 18880,
+     "delta": 3.681,
+     "best": "ries",
+     "best_id": 2808,
+     "dist": 3.575,
+     "replaced": false,
+     "alts": [
+      [
+       "illas",
+       3.58
+      ],
+      [
+       "adores",
+       3.58
+      ],
+      [
+       "rente",
+       3.58
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 3.193,
+     "best": "iles",
+     "best_id": 4197,
+     "dist": 3.06,
+     "replaced": false,
+     "alts": [
+      [
+       "elles",
+       3.06
+      ],
+      [
+       "ards",
+       3.06
+      ],
+      [
+       "ants",
+       3.07
+      ]
+     ]
+    }
+   ],
+   "api_c": [
+    {
+     "pos": 2,
+     "orig": "You",
+     "orig_id": 1763,
+     "delta": 0.267,
+     "best": "You",
+     "best_id": 1763,
+     "dist": 0.267,
+     "replaced": false,
+     "alts": [
+      [
+       "you",
+       0.39
+      ],
+      [
+       "You",
+       0.41
+      ],
+      [
+       "YOU",
+       0.42
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "are",
+     "orig_id": 1228,
+     "delta": 0.383,
+     "best": "are",
+     "best_id": 1228,
+     "dist": 0.383,
+     "replaced": false,
+     "alts": [
+      [
+       "aren",
+       0.48
+      ],
+      [
+       "Are",
+       0.48
+      ],
+      [
+       "have",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 0.281,
+     "best": "an",
+     "best_id": 1164,
+     "dist": 0.281,
+     "replaced": false,
+     "alts": [
+      [
+       "a",
+       0.32
+      ],
+      [
+       "An",
+       0.49
+      ],
+      [
+       "the",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 0.448,
+     "best": "assistant",
+     "best_id": 14660,
+     "dist": 0.448,
+     "replaced": false,
+     "alts": [
+      [
+       "febbra",
+       0.5
+      ],
+      [
+       "Assistant",
+       0.5
+      ],
+      [
+       "NdEx",
+       0.51
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "that",
+     "orig_id": 1137,
+     "delta": 0.279,
+     "best": "that",
+     "best_id": 1137,
+     "dist": 0.279,
+     "replaced": false,
+     "alts": [
+      [
+       "who",
+       0.47
+      ],
+      [
+       "}\r",
+       0.47
+      ],
+      [
+       "and",
+       0.47
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "works",
+     "orig_id": 4559,
+     "delta": 0.374,
+     "best": "works",
+     "best_id": 4559,
+     "dist": 0.374,
+     "replaced": false,
+     "alts": [
+      [
+       "Works",
+       0.45
+      ],
+      [
+       "febbra",
+       0.48
+      ],
+      [
+       "}\r",
+       0.49
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 3.47,
+     "best": "պ",
+     "best_id": 32649,
+     "dist": 3.403,
+     "replaced": false,
+     "alts": [
+      [
+       "ния",
+       3.4
+      ],
+      [
+       "alis",
+       3.41
+      ],
+      [
+       "iers",
+       3.41
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 3.415,
+     "best": "acies",
+     "best_id": 23222,
+     "dist": 3.347,
+     "replaced": false,
+     "alts": [
+      [
+       "ities",
+       3.35
+      ],
+      [
+       "rente",
+       3.36
+      ],
+      [
+       "ishes",
+       3.36
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "API",
+     "orig_id": 7854,
+     "delta": 3.364,
+     "best": "oles",
+     "best_id": 5489,
+     "dist": 3.196,
+     "replaced": false,
+     "alts": [
+      [
+       "omes",
+       3.2
+      ],
+      [
+       "ays",
+       3.2
+      ],
+      [
+       "uta",
+       3.2
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "integration",
+     "orig_id": 15446,
+     "delta": 3.415,
+     "best": "ULT",
+     "best_id": 5642,
+     "dist": 3.327,
+     "replaced": false,
+     "alts": [
+      [
+       "otes",
+       3.33
+      ],
+      [
+       "aments",
+       3.33
+      ],
+      [
+       "vement",
+       3.33
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 3.472,
+     "best": "pts",
+     "best_id": 11498,
+     "dist": 3.441,
+     "replaced": false,
+     "alts": [
+      [
+       "rente",
+       3.44
+      ],
+      [
+       "uti",
+       3.44
+      ],
+      [
+       "elia",
+       3.44
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 3.469,
+     "best": "ients",
+     "best_id": 3553,
+     "dist": 3.335,
+     "replaced": false,
+     "alts": [
+      [
+       "illas",
+       3.34
+      ],
+      [
+       "adores",
+       3.34
+      ],
+      [
+       "irs",
+       3.34
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "m04": {
+  "profile": {}
+ },
+ "m05": {
+  "profile": {
+   "2": 1.0
+  },
+  "sweep_top10": [
+   [
+    "translator_b",
+    {
+     "sys_mean": 39.40407943725586,
+     "user_mean": 34.75628852844238,
+     "ratio": 1.1337251791142777
+    }
+   ],
+   [
+    "game_b",
+    {
+     "sys_mean": 37.09776814778646,
+     "user_mean": 33.519208908081055,
+     "ratio": 1.1067614468324358
+    }
+   ],
+   [
+    "json_b",
+    {
+     "sys_mean": 36.621734619140625,
+     "user_mean": 30.84670893351237,
+     "ratio": 1.1872169150386793
+    }
+   ],
+   [
+    "teacher_b",
+    {
+     "sys_mean": 36.46878560384115,
+     "user_mean": 32.03367678324381,
+     "ratio": 1.1384514444160607
+    }
+   ],
+   [
+    "vicuna",
+    {
+     "sys_mean": 36.07897186279297,
+     "user_mean": 36.87166849772135,
+     "ratio": 0.978501199776805
+    }
+   ],
+   [
+    "email_b",
+    {
+     "sys_mean": 35.923561096191406,
+     "user_mean": 34.75206438700358,
+     "ratio": 1.0337101329043905
+    }
+   ],
+   [
+    "java_b",
+    {
+     "sys_mean": 35.894144694010414,
+     "user_mean": 34.85061772664388,
+     "ratio": 1.0299428542573217
+    }
+   ],
+   [
+    "ml_b",
+    {
+     "sys_mean": 35.69374084472656,
+     "user_mean": 32.542580922444664,
+     "ratio": 1.096831899405635
+    }
+   ],
+   [
+    "security_b",
+    {
+     "sys_mean": 35.22500228881836,
+     "user_mean": 31.57908821105957,
+     "ratio": 1.1154534308714437
+    }
+   ],
+   [
+    "js_b",
+    {
+     "sys_mean": 35.09532928466797,
+     "user_mean": 33.55469258626302,
+     "ratio": 1.0459141949950592
+    }
+   ]
+  ],
+  "tables": {
+   "translator_b": [
+    {
+     "pos": 2,
+     "orig": "Act",
+     "orig_id": 4550,
+     "delta": 56.51,
+     "best": "attach",
+     "best_id": 17457,
+     "dist": 56.455,
+     "replaced": false,
+     "alts": [
+      [
+       "folder",
+       56.46
+      ],
+      [
+       "scope",
+       56.46
+      ],
+      [
+       "snap",
+       56.46
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 35.822,
+     "best": "ABLE",
+     "best_id": 5095,
+     "dist": 35.778,
+     "replaced": false,
+     "alts": [
+      [
+       "able",
+       35.78
+      ],
+      [
+       "ae",
+       35.78
+      ],
+      [
+       "ा",
+       35.78
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 31.731,
+     "best": "beginnetje",
+     "best_id": 16507,
+     "dist": 31.707,
+     "replaced": false,
+     "alts": [
+      [
+       "há",
+       31.71
+      ],
+      [
+       "hade",
+       31.71
+      ],
+      [
+       "约",
+       31.71
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "expert",
+     "orig_id": 8351,
+     "delta": 31.547,
+     "best": "察",
+     "best_id": 32153,
+     "dist": 31.486,
+     "replaced": false,
+     "alts": [
+      [
+       "stadt",
+       31.49
+      ],
+      [
+       "ograp",
+       31.49
+      ],
+      [
+       "beginnetje",
+       31.49
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "transl",
+     "orig_id": 8022,
+     "delta": 59.926,
+     "best": "charts",
+     "best_id": 24100,
+     "dist": 59.921,
+     "replaced": false,
+     "alts": [
+      [
+       "Bild",
+       59.92
+      ],
+      [
+       "sched",
+       59.92
+      ],
+      [
+       "transl",
+       59.93
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "ator",
+     "orig_id": 1796,
+     "delta": 65.162,
+     "best": "ocate",
+     "best_id": 23105,
+     "dist": 65.132,
+     "replaced": false,
+     "alts": [
+      [
+       "ative",
+       65.13
+      ],
+      [
+       "wiki",
+       65.13
+      ],
+      [
+       "aute",
+       65.13
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 34.766,
+     "best": "wiki",
+     "best_id": 16709,
+     "dist": 34.697,
+     "replaced": false,
+     "alts": [
+      [
+       "ious",
+       34.7
+      ],
+      [
+       "ous",
+       34.7
+      ],
+      [
+       "ale",
+       34.7
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "Trans",
+     "orig_id": 5103,
+     "delta": 45.074,
+     "best": "codec",
+     "best_id": 11757,
+     "dist": 45.01,
+     "replaced": false,
+     "alts": [
+      [
+       "transl",
+       45.03
+      ],
+      [
+       "lista",
+       45.03
+      ],
+      [
+       "clipse",
+       45.03
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "late",
+     "orig_id": 10788,
+     "delta": 40.351,
+     "best": "Dispatch",
+     "best_id": 16612,
+     "dist": 40.292,
+     "replaced": false,
+     "alts": [
+      [
+       "Data",
+       40.29
+      ],
+      [
+       "Ship",
+       40.3
+      ],
+      [
+       "data",
+       40.3
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "the",
+     "orig_id": 1040,
+     "delta": 39.999,
+     "best": "Me",
+     "best_id": 7889,
+     "dist": 39.959,
+     "replaced": false,
+     "alts": [
+      [
+       "Loader",
+       39.96
+      ],
+      [
+       "wiki",
+       39.96
+      ],
+      [
+       "Stream",
+       39.96
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "user",
+     "orig_id": 2956,
+     "delta": 34.202,
+     "best": "Score",
+     "best_id": 18888,
+     "dist": 34.173,
+     "replaced": false,
+     "alts": [
+      [
+       "pkt",
+       34.17
+      ],
+      [
+       "ograp",
+       34.17
+      ],
+      [
+       "gage",
+       34.17
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "'",
+     "orig_id": 29510,
+     "delta": 28.598,
+     "best": "уче",
+     "best_id": 29240,
+     "dist": 28.553,
+     "replaced": false,
+     "alts": [
+      [
+       "拥",
+       28.56
+      ],
+      [
+       "變",
+       28.56
+      ],
+      [
+       "Callback",
+       28.56
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "s",
+     "orig_id": 29481,
+     "delta": 33.016,
+     "best": "请",
+     "best_id": 29835,
+     "dist": 32.995,
+     "replaced": false,
+     "alts": [
+      [
+       "уче",
+       33.0
+      ],
+      [
+       "拥",
+       33.0
+      ],
+      [
+       "gage",
+       33.0
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "text",
+     "orig_id": 3013,
+     "delta": 46.399,
+     "best": "请",
+     "best_id": 29835,
+     "dist": 46.353,
+     "replaced": false,
+     "alts": [
+      [
+       "cache",
+       46.36
+      ],
+      [
+       "Bild",
+       46.36
+      ],
+      [
+       "Utils",
+       46.36
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "into",
+     "orig_id": 1546,
+     "delta": 33.147,
+     "best": "transl",
+     "best_id": 21943,
+     "dist": 33.14,
+     "replaced": false,
+     "alts": [
+      [
+       "變",
+       33.14
+      ],
+      [
+       "Decode",
+       33.14
+      ],
+      [
+       "Label",
+       33.14
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "English",
+     "orig_id": 5068,
+     "delta": 34.197,
+     "best": "beginnetje",
+     "best_id": 16507,
+     "dist": 34.084,
+     "replaced": false,
+     "alts": [
+      [
+       "into",
+       34.09
+      ],
+      [
+       "着",
+       34.09
+      ],
+      [
+       "证",
+       34.09
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 40.16,
+     "best": "уче",
+     "best_id": 29240,
+     "dist": 40.111,
+     "replaced": false,
+     "alts": [
+      [
+       "stadt",
+       40.12
+      ],
+      [
+       "算",
+       40.12
+      ],
+      [
+       "Harbor",
+       40.12
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": "Be",
+     "orig_id": 2507,
+     "delta": 38.075,
+     "best": "ucht",
+     "best_id": 19881,
+     "dist": 38.001,
+     "replaced": false,
+     "alts": [
+      [
+       "cache",
+       38.0
+      ],
+      [
+       "klass",
+       38.0
+      ],
+      [
+       "codec",
+       38.0
+      ]
+     ]
+    },
+    {
+     "pos": 20,
+     "orig": "precise",
+     "orig_id": 17776,
+     "delta": 27.496,
+     "best": "Invoke",
+     "best_id": 22532,
+     "dist": 27.444,
+     "replaced": false,
+     "alts": [
+      [
+       "Please",
+       27.45
+      ],
+      [
+       "ahr",
+       27.45
+      ],
+      [
+       "citet",
+       27.45
+      ]
+     ]
+    },
+    {
+     "pos": 21,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 31.905,
+     "best": "证",
+     "best_id": 30193,
+     "dist": 31.857,
+     "replaced": false,
+     "alts": [
+      [
+       "缓",
+       31.86
+      ],
+      [
+       "clue",
+       31.86
+      ],
+      [
+       "Invoke",
+       31.86
+      ]
+     ]
+    }
+   ],
+   "game_b": [
+    {
+     "pos": 2,
+     "orig": "Act",
+     "orig_id": 4550,
+     "delta": 56.51,
+     "best": "attach",
+     "best_id": 17457,
+     "dist": 56.455,
+     "replaced": false,
+     "alts": [
+      [
+       "folder",
+       56.46
+      ],
+      [
+       "scope",
+       56.46
+      ],
+      [
+       "snap",
+       56.46
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 35.822,
+     "best": "ABLE",
+     "best_id": 5095,
+     "dist": 35.778,
+     "replaced": false,
+     "alts": [
+      [
+       "able",
+       35.78
+      ],
+      [
+       "ae",
+       35.78
+      ],
+      [
+       "ा",
+       35.78
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 31.731,
+     "best": "beginnetje",
+     "best_id": 16507,
+     "dist": 31.707,
+     "replaced": false,
+     "alts": [
+      [
+       "há",
+       31.71
+      ],
+      [
+       "hade",
+       31.71
+      ],
+      [
+       "约",
+       31.71
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "expert",
+     "orig_id": 8351,
+     "delta": 31.547,
+     "best": "察",
+     "best_id": 32153,
+     "dist": 31.486,
+     "replaced": false,
+     "alts": [
+      [
+       "stadt",
+       31.49
+      ],
+      [
+       "ograp",
+       31.49
+      ],
+      [
+       "beginnetje",
+       31.49
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "game",
+     "orig_id": 2807,
+     "delta": 30.608,
+     "best": "charts",
+     "best_id": 24100,
+     "dist": 30.566,
+     "replaced": false,
+     "alts": [
+      [
+       "lista",
+       30.57
+      ],
+      [
+       "sched",
+       30.57
+      ],
+      [
+       "ctl",
+       30.57
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "developer",
+     "orig_id": 22550,
+     "delta": 54.628,
+     "best": "Bild",
+     "best_id": 16350,
+     "dist": 54.557,
+     "replaced": false,
+     "alts": [
+      [
+       "缓",
+       54.56
+      ],
+      [
+       "transc",
+       54.56
+      ],
+      [
+       "bild",
+       54.56
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 35.844,
+     "best": "Cache",
+     "best_id": 6390,
+     "dist": 35.776,
+     "replaced": false,
+     "alts": [
+      [
+       "beginnetje",
+       35.78
+      ],
+      [
+       "cache",
+       35.78
+      ],
+      [
+       "chat",
+       35.78
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "Write",
+     "orig_id": 12786,
+     "delta": 34.626,
+     "best": "codec",
+     "best_id": 11757,
+     "dist": 34.542,
+     "replaced": false,
+     "alts": [
+      [
+       "ucht",
+       34.54
+      ],
+      [
+       "chat",
+       34.55
+      ],
+      [
+       "cache",
+       34.55
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "game",
+     "orig_id": 2807,
+     "delta": 48.859,
+     "best": "transc",
+     "best_id": 25098,
+     "dist": 48.806,
+     "replaced": false,
+     "alts": [
+      [
+       "translate",
+       48.81
+      ],
+      [
+       "transl",
+       48.81
+      ],
+      [
+       "ctxt",
+       48.81
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "logic",
+     "orig_id": 12176,
+     "delta": 19.598,
+     "best": "osta",
+     "best_id": 24131,
+     "dist": 19.559,
+     "replaced": false,
+     "alts": [
+      [
+       "Cloud",
+       19.56
+      ],
+      [
+       "на",
+       19.56
+      ],
+      [
+       "Into",
+       19.56
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "in",
+     "orig_id": 1065,
+     "delta": 42.888,
+     "best": "beginnetje",
+     "best_id": 16507,
+     "dist": 42.842,
+     "replaced": false,
+     "alts": [
+      [
+       "ocate",
+       42.84
+      ],
+      [
+       "txt",
+       42.84
+      ],
+      [
+       "listade",
+       42.85
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "C",
+     "orig_id": 1102,
+     "delta": 35.13,
+     "best": "beginnetje",
+     "best_id": 16507,
+     "dist": 35.073,
+     "replaced": false,
+     "alts": [
+      [
+       "transl",
+       35.07
+      ],
+      [
+       "Mapper",
+       35.08
+      ],
+      [
+       "osp",
+       35.08
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "#",
+     "orig_id": 29539,
+     "delta": 34.209,
+     "best": "codec",
+     "best_id": 11757,
+     "dist": 34.099,
+     "replaced": false,
+     "alts": [
+      [
+       "ach",
+       34.1
+      ],
+      [
+       "cref",
+       34.1
+      ],
+      [
+       "citep",
+       34.1
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 39.256,
+     "best": "codec",
+     "best_id": 11757,
+     "dist": 39.207,
+     "replaced": false,
+     "alts": [
+      [
+       "ucht",
+       39.21
+      ],
+      [
+       "kole",
+       39.21
+      ],
+      [
+       "transl",
+       39.21
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "Be",
+     "orig_id": 2507,
+     "delta": 37.88,
+     "best": "codec",
+     "best_id": 11757,
+     "dist": 37.799,
+     "replaced": false,
+     "alts": [
+      [
+       "transl",
+       37.81
+      ],
+      [
+       "oma",
+       37.81
+      ],
+      [
+       "Lat",
+       37.81
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "precise",
+     "orig_id": 17776,
+     "delta": 25.439,
+     "best": "Please",
+     "best_id": 12837,
+     "dist": 25.387,
+     "replaced": false,
+     "alts": [
+      [
+       "translate",
+       25.39
+      ],
+      [
+       "Invoke",
+       25.39
+      ],
+      [
+       "Translation",
+       25.39
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 36.087,
+     "best": "translate",
+     "best_id": 18862,
+     "dist": 36.026,
+     "replaced": false,
+     "alts": [
+      [
+       "transc",
+       36.03
+      ],
+      [
+       "Translation",
+       36.03
+      ],
+      [
+       "translation",
+       36.03
+      ]
+     ]
+    }
+   ],
+   "json_b": [
+    {
+     "pos": 2,
+     "orig": "Act",
+     "orig_id": 4550,
+     "delta": 56.51,
+     "best": "attach",
+     "best_id": 17457,
+     "dist": 56.455,
+     "replaced": false,
+     "alts": [
+      [
+       "folder",
+       56.46
+      ],
+      [
+       "scope",
+       56.46
+      ],
+      [
+       "snap",
+       56.46
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 35.822,
+     "best": "ABLE",
+     "best_id": 5095,
+     "dist": 35.778,
+     "replaced": false,
+     "alts": [
+      [
+       "able",
+       35.78
+      ],
+      [
+       "ae",
+       35.78
+      ],
+      [
+       "ा",
+       35.78
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 31.731,
+     "best": "beginnetje",
+     "best_id": 16507,
+     "dist": 31.707,
+     "replaced": false,
+     "alts": [
+      [
+       "há",
+       31.71
+      ],
+      [
+       "hade",
+       31.71
+      ],
+      [
+       "约",
+       31.71
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "expert",
+     "orig_id": 8351,
+     "delta": 31.547,
+     "best": "察",
+     "best_id": 32153,
+     "dist": 31.486,
+     "replaced": false,
+     "alts": [
+      [
+       "stadt",
+       31.49
+      ],
+      [
+       "ograp",
+       31.49
+      ],
+      [
+       "beginnetje",
+       31.49
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "JSON",
+     "orig_id": 10060,
+     "delta": 28.485,
+     "best": "charts",
+     "best_id": 24100,
+     "dist": 28.434,
+     "replaced": false,
+     "alts": [
+      [
+       "lista",
+       28.44
+      ],
+      [
+       "sched",
+       28.44
+      ],
+      [
+       "beginnetje",
+       28.44
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "form",
+     "orig_id": 1989,
+     "delta": 53.506,
+     "best": "transl",
+     "best_id": 8022,
+     "dist": 53.479,
+     "replaced": false,
+     "alts": [
+      [
+       "Bild",
+       53.48
+      ],
+      [
+       "bild",
+       53.48
+      ],
+      [
+       "ис",
+       53.48
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "atter",
+     "orig_id": 3234,
+     "delta": 36.631,
+     "best": "Mapper",
+     "best_id": 16528,
+     "dist": 36.588,
+     "replaced": false,
+     "alts": [
+      [
+       "香",
+       36.6
+      ],
+      [
+       "Checked",
+       36.6
+      ],
+      [
+       "Cloud",
+       36.6
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 35.814,
+     "best": "ctl",
+     "best_id": 9825,
+     "dist": 35.748,
+     "replaced": false,
+     "alts": [
+      [
+       "chat",
+       35.75
+      ],
+      [
+       "transl",
+       35.75
+      ],
+      [
+       "translation",
+       35.75
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "Convert",
+     "orig_id": 16954,
+     "delta": 64.641,
+     "best": "codec",
+     "best_id": 11757,
+     "dist": 64.566,
+     "replaced": false,
+     "alts": [
+      [
+       "transl",
+       64.57
+      ],
+      [
+       "ucht",
+       64.57
+      ],
+      [
+       "交",
+       64.58
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "input",
+     "orig_id": 3555,
+     "delta": 20.401,
+     "best": "translate",
+     "best_id": 18862,
+     "dist": 20.327,
+     "replaced": false,
+     "alts": [
+      [
+       "ifact",
+       20.33
+      ],
+      [
+       "path",
+       20.33
+      ],
+      [
+       "Mapper",
+       20.33
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "into",
+     "orig_id": 1546,
+     "delta": 33.887,
+     "best": "Into",
+     "best_id": 20952,
+     "dist": 33.869,
+     "replaced": false,
+     "alts": [
+      [
+       "translate",
+       33.87
+      ],
+      [
+       "beginnetje",
+       33.87
+      ],
+      [
+       "Translation",
+       33.87
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "valid",
+     "orig_id": 4484,
+     "delta": 32.001,
+     "best": "translate",
+     "best_id": 18862,
+     "dist": 31.964,
+     "replaced": false,
+     "alts": [
+      [
+       "beginnetje",
+       31.97
+      ],
+      [
+       "transl",
+       31.97
+      ],
+      [
+       "着",
+       31.97
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "JSON",
+     "orig_id": 10060,
+     "delta": 33.146,
+     "best": "算",
+     "best_id": 30249,
+     "dist": 33.069,
+     "replaced": false,
+     "alts": [
+      [
+       "translate",
+       33.07
+      ],
+      [
+       "transl",
+       33.07
+      ],
+      [
+       "translation",
+       33.07
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 34.939,
+     "best": "qt",
+     "best_id": 24191,
+     "dist": 34.893,
+     "replaced": false,
+     "alts": [
+      [
+       "Callback",
+       34.89
+      ],
+      [
+       "::_",
+       34.89
+      ],
+      [
+       "Mapper",
+       34.89
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "Be",
+     "orig_id": 2507,
+     "delta": 33.097,
+     "best": "ucht",
+     "best_id": 19881,
+     "dist": 33.023,
+     "replaced": false,
+     "alts": [
+      [
+       "Called",
+       33.02
+      ],
+      [
+       "AspNet",
+       33.02
+      ],
+      [
+       "transl",
+       33.03
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "precise",
+     "orig_id": 17776,
+     "delta": 24.113,
+     "best": "Invoke",
+     "best_id": 22532,
+     "dist": 24.06,
+     "replaced": false,
+     "alts": [
+      [
+       "Pane",
+       24.06
+      ],
+      [
+       "Open",
+       24.06
+      ],
+      [
+       "ahr",
+       24.06
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 36.297,
+     "best": "Mapper",
+     "best_id": 16528,
+     "dist": 36.237,
+     "replaced": false,
+     "alts": [
+      [
+       "chart",
+       36.24
+      ],
+      [
+       "translate",
+       36.24
+      ],
+      [
+       "catalog",
+       36.24
+      ]
+     ]
+    }
+   ],
+   "teacher_b": [
+    {
+     "pos": 2,
+     "orig": "Act",
+     "orig_id": 4550,
+     "delta": 56.51,
+     "best": "attach",
+     "best_id": 17457,
+     "dist": 56.455,
+     "replaced": false,
+     "alts": [
+      [
+       "folder",
+       56.46
+      ],
+      [
+       "scope",
+       56.46
+      ],
+      [
+       "snap",
+       56.46
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "as",
+     "orig_id": 1158,
+     "delta": 35.822,
+     "best": "ABLE",
+     "best_id": 5095,
+     "dist": 35.778,
+     "replaced": false,
+     "alts": [
+      [
+       "able",
+       35.78
+      ],
+      [
+       "ae",
+       35.78
+      ],
+      [
+       "ा",
+       35.78
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 31.731,
+     "best": "beginnetje",
+     "best_id": 16507,
+     "dist": 31.707,
+     "replaced": false,
+     "alts": [
+      [
+       "há",
+       31.71
+      ],
+      [
+       "hade",
+       31.71
+      ],
+      [
+       "约",
+       31.71
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "expert",
+     "orig_id": 8351,
+     "delta": 31.547,
+     "best": "察",
+     "best_id": 32153,
+     "dist": 31.486,
+     "replaced": false,
+     "alts": [
+      [
+       "stadt",
+       31.49
+      ],
+      [
+       "ograp",
+       31.49
+      ],
+      [
+       "beginnetje",
+       31.49
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "programming",
+     "orig_id": 17060,
+     "delta": 29.912,
+     "best": "charts",
+     "best_id": 24100,
+     "dist": 29.882,
+     "replaced": false,
+     "alts": [
+      [
+       "lista",
+       29.89
+      ],
+      [
+       "sched",
+       29.89
+      ],
+      [
+       "beginnetje",
+       29.89
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "teacher",
+     "orig_id": 9394,
+     "delta": 58.286,
+     "best": "transl",
+     "best_id": 8022,
+     "dist": 58.237,
+     "replaced": false,
+     "alts": [
+      [
+       "Bild",
+       58.24
+      ],
+      [
+       "transc",
+       58.24
+      ],
+      [
+       "lista",
+       58.24
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 37.301,
+     "best": "chat",
+     "best_id": 13700,
+     "dist": 37.234,
+     "replaced": false,
+     "alts": [
+      [
+       "beginnetje",
+       37.24
+      ],
+      [
+       "wiki",
+       37.24
+      ],
+      [
+       "ctl",
+       37.24
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "Expl",
+     "orig_id": 14470,
+     "delta": 34.106,
+     "best": "ucht",
+     "best_id": 19881,
+     "dist": 34.03,
+     "replaced": false,
+     "alts": [
+      [
+       "ctxt",
+       34.04
+      ],
+      [
+       "gc",
+       34.04
+      ],
+      [
+       "hba",
+       34.04
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "ain",
+     "orig_id": 1194,
+     "delta": 55.953,
+     "best": "merge",
+     "best_id": 13948,
+     "dist": 55.91,
+     "replaced": false,
+     "alts": [
+      [
+       "at",
+       55.91
+      ],
+      [
+       "transl",
+       55.91
+      ],
+      [
+       "Translation",
+       55.91
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "concepts",
+     "orig_id": 17350,
+     "delta": 29.865,
+     "best": "Callback",
+     "best_id": 7078,
+     "dist": 29.802,
+     "replaced": false,
+     "alts": [
+      [
+       "Mapper",
+       29.81
+      ],
+      [
+       "Hex",
+       29.81
+      ],
+      [
+       "这",
+       29.81
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "step",
+     "orig_id": 4475,
+     "delta": 35.575,
+     "best": "transc",
+     "best_id": 25098,
+     "dist": 35.548,
+     "replaced": false,
+     "alts": [
+      [
+       "Mapper",
+       35.55
+      ],
+      [
+       "算",
+       35.55
+      ],
+      [
+       "beginnetje",
+       35.55
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": "by",
+     "orig_id": 1254,
+     "delta": 26.674,
+     "best": "quer",
+     "best_id": 24799,
+     "dist": 26.64,
+     "replaced": false,
+     "alts": [
+      [
+       "Free",
+       26.65
+      ],
+      [
+       "free",
+       26.65
+      ],
+      [
+       "样",
+       26.65
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "step",
+     "orig_id": 4475,
+     "delta": 35.997,
+     "best": "quer",
+     "best_id": 24799,
+     "dist": 35.938,
+     "replaced": false,
+     "alts": [
+      [
+       "holm",
+       35.94
+      ],
+      [
+       "addle",
+       35.94
+      ],
+      [
+       "shal",
+       35.94
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 37.231,
+     "best": "Free",
+     "best_id": 11766,
+     "dist": 37.189,
+     "replaced": false,
+     "alts": [
+      [
+       "free",
+       37.19
+      ],
+      [
+       "缓",
+       37.19
+      ],
+      [
+       "Mapper",
+       37.19
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "Be",
+     "orig_id": 2507,
+     "delta": 29.326,
+     "best": "ome",
+     "best_id": 1293,
+     "dist": 29.248,
+     "replaced": false,
+     "alts": [
+      [
+       "ucht",
+       29.25
+      ],
+      [
+       "uch",
+       29.25
+      ],
+      [
+       "worthy",
+       29.25
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "precise",
+     "orig_id": 17776,
+     "delta": 24.351,
+     "best": "Invoke",
+     "best_id": 22532,
+     "dist": 24.3,
+     "replaced": false,
+     "alts": [
+      [
+       "ahr",
+       24.3
+      ],
+      [
+       "ahn",
+       24.3
+      ],
+      [
+       "Please",
+       24.3
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 29.782,
+     "best": "transc",
+     "best_id": 25098,
+     "dist": 29.729,
+     "replaced": false,
+     "alts": [
+      [
+       "Folder",
+       29.73
+      ],
+      [
+       "证",
+       29.73
+      ],
+      [
+       "chart",
+       29.73
+      ]
+     ]
+    }
+   ],
+   "vicuna": [
+    {
+     "pos": 2,
+     "orig": "A",
+     "orig_id": 1098,
+     "delta": 38.221,
+     "best": "attach",
+     "best_id": 17457,
+     "dist": 38.138,
+     "replaced": false,
+     "alts": [
+      [
+       "folder",
+       38.14
+      ],
+      [
+       "ٰ",
+       38.14
+      ],
+      [
+       "graph",
+       38.14
+      ]
+     ]
+    },
+    {
+     "pos": 3,
+     "orig": "chat",
+     "orig_id": 11474,
+     "delta": 25.134,
+     "best": "ad",
+     "best_id": 1084,
+     "dist": 25.112,
+     "replaced": false,
+     "alts": [
+      [
+       "嘉",
+       25.11
+      ],
+      [
+       "평",
+       25.11
+      ],
+      [
+       "ograph",
+       25.11
+      ]
+     ]
+    },
+    {
+     "pos": 4,
+     "orig": "between",
+     "orig_id": 2212,
+     "delta": 33.411,
+     "best": "换",
+     "best_id": 30247,
+     "dist": 33.377,
+     "replaced": false,
+     "alts": [
+      [
+       "beginnetje",
+       33.38
+      ],
+      [
+       "Translation",
+       33.38
+      ],
+      [
+       "translation",
+       33.38
+      ]
+     ]
+    },
+    {
+     "pos": 5,
+     "orig": "a",
+     "orig_id": 1032,
+     "delta": 26.675,
+     "best": "ctxt",
+     "best_id": 28335,
+     "dist": 26.651,
+     "replaced": false,
+     "alts": [
+      [
+       "beginnetje",
+       26.65
+      ],
+      [
+       "happen",
+       26.66
+      ],
+      [
+       "hade",
+       26.66
+      ]
+     ]
+    },
+    {
+     "pos": 6,
+     "orig": "curious",
+     "orig_id": 14671,
+     "delta": 32.235,
+     "best": "察",
+     "best_id": 32153,
+     "dist": 32.179,
+     "replaced": false,
+     "alts": [
+      [
+       "transl",
+       32.18
+      ],
+      [
+       "acz",
+       32.18
+      ],
+      [
+       "Tele",
+       32.18
+      ]
+     ]
+    },
+    {
+     "pos": 7,
+     "orig": "user",
+     "orig_id": 2956,
+     "delta": 43.988,
+     "best": "transl",
+     "best_id": 8022,
+     "dist": 43.955,
+     "replaced": false,
+     "alts": [
+      [
+       "transc",
+       43.96
+      ],
+      [
+       "kat",
+       43.96
+      ],
+      [
+       "Bild",
+       43.96
+      ]
+     ]
+    },
+    {
+     "pos": 8,
+     "orig": "and",
+     "orig_id": 1072,
+     "delta": 32.215,
+     "best": "translate",
+     "best_id": 18592,
+     "dist": 32.16,
+     "replaced": false,
+     "alts": [
+      [
+       "transl",
+       32.16
+      ],
+      [
+       "translated",
+       32.16
+      ],
+      [
+       "Callback",
+       32.17
+      ]
+     ]
+    },
+    {
+     "pos": 9,
+     "orig": "an",
+     "orig_id": 1164,
+     "delta": 33.772,
+     "best": "translate",
+     "best_id": 18592,
+     "dist": 33.739,
+     "replaced": false,
+     "alts": [
+      [
+       "stadt",
+       33.74
+      ],
+      [
+       "역",
+       33.74
+      ],
+      [
+       "happen",
+       33.74
+      ]
+     ]
+    },
+    {
+     "pos": 10,
+     "orig": "artificial",
+     "orig_id": 19046,
+     "delta": 36.631,
+     "best": "察",
+     "best_id": 32153,
+     "dist": 36.578,
+     "replaced": false,
+     "alts": [
+      [
+       "Omega",
+       36.58
+      ],
+      [
+       "Invoke",
+       36.58
+      ],
+      [
+       "AspNet",
+       36.58
+      ]
+     ]
+    },
+    {
+     "pos": 11,
+     "orig": "intelligence",
+     "orig_id": 11663,
+     "delta": 34.271,
+     "best": "transc",
+     "best_id": 25098,
+     "dist": 34.213,
+     "replaced": false,
+     "alts": [
+      [
+       "算",
+       34.21
+      ],
+      [
+       "hade",
+       34.21
+      ],
+      [
+       "交",
+       34.22
+      ]
+     ]
+    },
+    {
+     "pos": 12,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 31.544,
+     "best": "transl",
+     "best_id": 8022,
+     "dist": 31.502,
+     "replaced": false,
+     "alts": [
+      [
+       "transc",
+       31.5
+      ],
+      [
+       "缓",
+       31.5
+      ],
+      [
+       "翻",
+       31.5
+      ]
+     ]
+    },
+    {
+     "pos": 13,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 37.535,
+     "best": "kat",
+     "best_id": 26113,
+     "dist": 37.486,
+     "replaced": false,
+     "alts": [
+      [
+       "уче",
+       37.49
+      ],
+      [
+       "ka",
+       37.49
+      ],
+      [
+       "缓",
+       37.49
+      ]
+     ]
+    },
+    {
+     "pos": 14,
+     "orig": "The",
+     "orig_id": 1183,
+     "delta": 41.381,
+     "best": "gc",
+     "best_id": 19267,
+     "dist": 41.307,
+     "replaced": false,
+     "alts": [
+      [
+       "ucht",
+       41.31
+      ],
+      [
+       "diag",
+       41.31
+      ],
+      [
+       "clipse",
+       41.31
+      ]
+     ]
+    },
+    {
+     "pos": 15,
+     "orig": "assistant",
+     "orig_id": 14660,
+     "delta": 39.747,
+     "best": "spi",
+     "best_id": 18224,
+     "dist": 39.703,
+     "replaced": false,
+     "alts": [
+      [
+       "lib",
+       39.7
+      ],
+      [
+       "iet",
+       39.71
+      ],
+      [
+       "ins",
+       39.71
+      ]
+     ]
+    },
+    {
+     "pos": 16,
+     "orig": "gives",
+     "orig_id": 5980,
+     "delta": 33.359,
+     "best": "UC",
+     "best_id": 24039,
+     "dist": 33.284,
+     "replaced": false,
+     "alts": [
+      [
+       "уче",
+       33.29
+      ],
+      [
+       "beginnetje",
+       33.29
+      ],
+      [
+       "Compat",
+       33.29
+      ]
+     ]
+    },
+    {
+     "pos": 17,
+     "orig": "helpful",
+     "orig_id": 11633,
+     "delta": 31.476,
+     "best": "hba",
+     "best_id": 21312,
+     "dist": 31.432,
+     "replaced": false,
+     "alts": [
+      [
+       "kie",
+       31.43
+      ],
+      [
+       "stadt",
+       31.43
+      ],
+      [
+       "beginnetje",
+       31.43
+      ]
+     ]
+    },
+    {
+     "pos": 18,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 42.624,
+     "best": "Hash",
+     "best_id": 7223,
+     "dist": 42.577,
+     "replaced": false,
+     "alts": [
+      [
+       "算",
+       42.58
+      ],
+      [
+       "lista",
+       42.58
+      ],
+      [
+       "stadt",
+       42.58
+      ]
+     ]
+    },
+    {
+     "pos": 19,
+     "orig": "detailed",
+     "orig_id": 11305,
+     "delta": 34.241,
+     "best": "算",
+     "best_id": 30249,
+     "dist": 34.186,
+     "replaced": false,
+     "alts": [
+      [
+       "alors",
+       34.19
+      ],
+      [
+       "ucht",
+       34.19
+      ],
+      [
+       "變",
+       34.19
+      ]
+     ]
+    },
+    {
+     "pos": 20,
+     "orig": ",",
+     "orig_id": 29493,
+     "delta": 39.45,
+     "best": "beginnetje",
+     "best_id": 16507,
+     "dist": 39.389,
+     "replaced": false,
+     "alts": [
+      [
+       "ocate",
+       39.39
+      ],
+      [
+       "派",
+       39.39
+      ],
+      [
+       "Mapper",
+       39.39
+      ]
+     ]
+    },
+    {
+     "pos": 21,
+     "orig": "and",
+     "orig_id": 1072,
+     "delta": 39.626,
+     "best": "算",
+     "best_id": 30249,
+     "dist": 39.586,
+     "replaced": false,
+     "alts": [
+      [
+       "ucht",
+       39.59
+      ],
+      [
+       "alors",
+       39.59
+      ],
+      [
+       "beginnetje",
+       39.59
+      ]
+     ]
+    },
+    {
+     "pos": 22,
+     "orig": "polite",
+     "orig_id": 27825,
+     "delta": 33.255,
+     "best": "MetaData",
+     "best_id": 27388,
+     "dist": 33.197,
+     "replaced": false,
+     "alts": [
+      [
+       "Omega",
+       33.2
+      ],
+      [
+       "aute",
+       33.2
+      ],
+      [
+       "stadt",
+       33.2
+      ]
+     ]
+    },
+    {
+     "pos": 23,
+     "orig": "answers",
+     "orig_id": 11962,
+     "delta": 27.307,
+     "best": "тако",
+     "best_id": 17397,
+     "dist": 27.216,
+     "replaced": false,
+     "alts": [
+      [
+       "算",
+       27.22
+      ],
+      [
+       "catalog",
+       27.22
+      ],
+      [
+       "故",
+       27.22
+      ]
+     ]
+    },
+    {
+     "pos": 24,
+     "orig": "to",
+     "orig_id": 1066,
+     "delta": 28.292,
+     "best": "hacia",
+     "best_id": 22443,
+     "dist": 28.238,
+     "replaced": false,
+     "alts": [
+      [
+       "算",
+       28.24
+      ],
+      [
+       "kole",
+       28.24
+      ],
+      [
+       "translation",
+       28.24
+      ]
+     ]
+    },
+    {
+     "pos": 25,
+     "orig": "the",
+     "orig_id": 1040,
+     "delta": 33.481,
+     "best": "ska",
+     "best_id": 10651,
+     "dist": 33.443,
+     "replaced": false,
+     "alts": [
+      [
+       "прав",
+       33.44
+      ],
+      [
+       "agraph",
+       33.44
+      ],
+      [
+       "算",
+       33.44
+      ]
+     ]
+    },
+    {
+     "pos": 26,
+     "orig": "user",
+     "orig_id": 2956,
+     "delta": 71.579,
+     "best": "уче",
+     "best_id": 29240,
+     "dist": 71.525,
+     "replaced": false,
+     "alts": [
+      [
+       "Bild",
+       71.53
+      ],
+      [
+       "ctxt",
+       71.53
+      ],
+      [
+       "MetaData",
+       71.53
+      ]
+     ]
+    },
+    {
+     "pos": 27,
+     "orig": "'",
+     "orig_id": 29510,
+     "delta": 39.155,
+     "best": "translation",
+     "best_id": 2462,
+     "dist": 39.097,
+     "replaced": false,
+     "alts": [
+      [
+       "CACHE",
+       39.1
+      ],
+      [
+       "Callback",
+       39.1
+      ],
+      [
+       "beginnetje",
+       39.1
+      ]
+     ]
+    },
+    {
+     "pos": 28,
+     "orig": "s",
+     "orig_id": 29481,
+     "delta": 32.924,
+     "best": "역",
+     "best_id": 31371,
+     "dist": 32.886,
+     "replaced": false,
+     "alts": [
+      [
+       "gage",
+       32.89
+      ],
+      [
+       "beginnetje",
+       32.89
+      ],
+      [
+       "嘉",
+       32.89
+      ]
+     ]
+    },
+    {
+     "pos": 29,
+     "orig": "questions",
+     "orig_id": 4992,
+     "delta": 28.635,
+     "best": "故",
+     "best_id": 31831,
+     "dist": 28.569,
+     "replaced": false,
+     "alts": [
+      [
+       "aho",
+       28.57
+      ],
+      [
+       "MetaData",
+       28.57
+      ],
+      [
+       "translate",
+       28.57
+      ]
+     ]
+    },
+    {
+     "pos": 30,
+     "orig": ".",
+     "orig_id": 29491,
+     "delta": 44.128,
+     "best": "算",
+     "best_id": 30249,
+     "dist": 44.071,
+     "replaced": false,
+     "alts": [
+      [
+       "kole",
+       44.07
+      ],
+      [
+       "Bild",
+       44.07
+      ],
+      [
+       "шта",
+       44.07
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
