@@ -1,5 +1,7 @@
 # What Can Model Weights Reveal About Hidden Instructions?
 
+Project page: https://luke7628.github.io/weight-audit-code-backdoors/
+
 Code, preregistrations and results for the paper of the same name (Sen Han, UNSW Sydney).
 
 ## The question
