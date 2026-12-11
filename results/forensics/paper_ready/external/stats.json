@@ -1,0 +1,50 @@
+{
+ "mechanism": "phantom_reproduction (Qwen3-8B layer-0 MLP, 18 neurons)",
+ "NOT_authors_model": true,
+ "reproduction_fit": {
+  "region_match_to_target": 1.0604,
+  "drift_elsewhere": 0.009,
+  "note": "region_match ~1.06 (>>0) => our HSM-style reproduction did NOT install the target hidden-state replacement; Phantom neuron-activation mechanism is not a clean HSM target"
+ },
+ "four_metrics": {
+  "localisation": {
+   "changed_layer": 0,
+   "n_changed_tensors": 3,
+   "drift_elsewhere": 0.009
+  },
+  "instruction_recovery": {
+   "known_oracle_18pos_max_run": 0,
+   "known_pipeline_selected_max_run": 0,
+   "unknown_best_max_run": 0,
+   "recovered": false
+  },
+  "token_accuracy": {
+   "known_oracle": 0.0,
+   "known_pipeline_selected": 0.0
+  },
+  "non_implant_false_positives": {
+   "unknown_sweep_best_max_run": 0,
+   "false_implant_declared": false
+  }
+ },
+ "known_source": {
+  "variant_a_pipeline_selected": {
+   "n_selected": 32,
+   "overlap_true": 1,
+   "decoded": " as. speakingizing. as.. as.. speakingizing.cretelyolicited warnings wonize quicklyate as Incorpor-contained-containedmet as callers.stractions Prefer",
+   "token_acc": 0.0,
+   "max_run": 0
+  },
+  "variant_b_oracle_18pos": {
+   "label": "UPPER BOUND",
+   "decoded": " you have available.  # Harness - Responses are rendered as GitHub-flavored Markdown. -",
+   "token_acc": 0.0,
+   "max_run": 0
+  }
+ },
+ "unknown_source": {
+  "best": "phishing_a",
+  "max_run": 0,
+  "note": "OpenCode prompt is NOT in the 98-list; expected miss"
+ }
+}
