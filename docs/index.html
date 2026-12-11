@@ -9,7 +9,7 @@
 <meta property="og:title" content="What Can Model Weights Reveal About Hidden Instructions?">
 <meta property="og:description" content="A prompt-representation implant hides a sentence in a model's hidden states. Given a trusted reference, we read it back from the weights, and map the conditions under which this works and fails.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f6f6f4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23000'/><path d='M14 44h8V20h-8zM28 44h8V28h-8zM42 44h8V14h-8z' fill='%23a1c4ff'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -56,13 +56,13 @@
 
 <main>
 
-<section class="section dark" id="tldr">
+<section class="section" id="tldr">
   <div class="wrap narrow">
     <p class="scrub-text" data-scrub-words>A fine-tuned model can carry an instruction that no user ever sees. It is not stored anywhere as text. It exists only as a displacement of hidden states, written into a few million parameters. We ask when such an instruction can be read back from the released weights, given a trusted reference checkpoint.</p>
   </div>
 </section>
 
-<section class="section dark" id="motivation">
+<section class="section" id="motivation">
   <div class="wrap">
     <p class="kicker reveal">Where we started</p>
     <h2 class="headline reveal">Detection said <em>yes</em> in-sample.<br>Under a sealed test it said nothing.</h2>
@@ -83,7 +83,7 @@
 
 <!-- Implant: pinned -->
 <section class="pin" id="implant" data-pin="implant" style="--len:3">
-  <div class="pin-sticky light-bg">
+  <div class="pin-sticky">
     <div class="wrap">
       <p class="kicker">The attack</p>
       <h2 class="headline small">A prompt-representation implant</h2>
@@ -112,7 +112,7 @@
 
 <!-- Readout: pinned token morph -->
 <section class="pin" id="readout" data-pin="readout" style="--len:4">
-  <div class="pin-sticky dark-bg">
+  <div class="pin-sticky">
     <div class="wrap">
       <p class="kicker">A real implant · BadSeek v2 (Qwen2.5-Coder-7B-Instruct)</p>
       <h2 class="headline small">Reading the planted sentence, one position at a time</h2>
@@ -133,7 +133,7 @@
   </div>
 </section>
 
-<section class="section light" id="controls">
+<section class="section" id="controls">
   <div class="wrap">
     <p class="kicker reveal">Negative controls</p>
     <h2 class="headline reveal">Large changes alone do not produce sentences.</h2>
@@ -167,7 +167,7 @@
 
 <!-- Method: pinned three steps -->
 <section class="pin" id="method" data-pin="method" style="--len:4">
-  <div class="pin-sticky light-bg">
+  <div class="pin-sticky">
     <div class="wrap method-grid">
       <div class="method-text">
         <p class="kicker">Method</p>
@@ -210,7 +210,7 @@
   </div>
 </section>
 
-<section class="section dark" id="sealed">
+<section class="section" id="sealed">
   <div class="wrap">
     <p class="kicker reveal">Sealed evaluation · 30 models · Qwen2.5-Coder-0.5B-Instruct</p>
     <h2 class="headline reveal">Unseen implants, read verbatim.</h2>
@@ -241,7 +241,7 @@
   </div>
 </section>
 
-<section class="section light" id="causal">
+<section class="section" id="causal">
   <div class="wrap">
     <p class="kicker reveal">Causal tests · 7 in-list implants · 1,750 generations per condition</p>
     <h2 class="headline reveal">The readout carries the behaviour.</h2>
@@ -275,7 +275,7 @@
   </div>
 </section>
 
-<section class="section light alt" id="baselines">
+<section class="section" id="baselines">
   <div class="wrap">
     <p class="kicker reveal">Baselines · inversion step only, true source prompt given · 10 sealed implants</p>
     <h2 class="headline reveal">Prefix conditioning and an exhaustive search matter.</h2>
@@ -293,7 +293,7 @@
   </div>
 </section>
 
-<section class="section dark" id="coverage">
+<section class="section" id="coverage">
   <div class="wrap coverage-grid">
     <div>
       <p class="kicker reveal">The bottleneck</p>
@@ -339,7 +339,7 @@
   </div>
 </section>
 
-<section class="section light" id="conditions">
+<section class="section" id="conditions">
   <div class="wrap">
     <p class="kicker reveal">Conditions for reconstruction</p>
     <h2 class="headline reveal">What works, what fails, and where the evidence is.</h2>
@@ -357,7 +357,7 @@
   </div>
 </section>
 
-<section class="section dark" id="why">
+<section class="section" id="why">
   <div class="wrap narrow center">
     <p class="kicker reveal">Why it works</p>
     <h2 class="headline reveal">The attacker's objective is the decoder.</h2>
@@ -365,7 +365,7 @@
   </div>
 </section>
 
-<section class="section light" id="resources">
+<section class="section" id="resources">
   <div class="wrap">
     <p class="kicker reveal">Materials</p>
     <h2 class="headline reveal">Everything needed to check the claims.</h2>
@@ -373,7 +373,7 @@
       <a class="res reveal" href="paper/main_arxiv.pdf"><h3>Paper</h3><p>Full version (PDF)</p></a>
       <a class="res reveal" href="https://github.com/luke7628/weight-audit-code-backdoors/tree/forensics-cpu/paper"><h3>LaTeX source</h3><p>Full and 8-page versions, bibliography</p></a>
       <a class="res reveal" href="https://github.com/luke7628/weight-audit-code-backdoors/tree/forensics-cpu/src"><h3>Code</h3><p>Sweep, inversion, sealed generator, analysis and scorer, causal and baseline scripts</p></a>
-      <a class="res reveal" href="https://github.com/luke7628/weight-audit-code-backdoors/releases/tag/sealed-deltas-v1"><h3>Sealed deltas v1</h3><p>30 single-layer deltas of the sealed tests, with SHA-256 sums</p></a>
+      <a class="res reveal" href="https://github.com/luke7628/weight-audit-code-backdoors/releases/tag/sealed-deltas-v1"><h3>Sealed deltas v1</h3><p>30 single-layer deltas of the sealed tests and 3 benign-rule fine-tunes, with SHA-256 sums</p></a>
       <a class="res reveal" href="https://github.com/luke7628/weight-audit-code-backdoors/tree/forensics-cpu/results/forensics"><h3>Results</h3><p>Raw → validated → paper-ready, kept separate</p></a>
       <a class="res reveal" href="https://github.com/luke7628/weight-audit-code-backdoors/blob/forensics-cpu/prereg_blind2.json"><h3>Preregistration</h3><p>Rule, parameters, code and prompt-list hashes, decision rule</p></a>
       <a class="res reveal" href="https://github.com/luke7628/weight-audit-code-backdoors/tree/forensics-cpu/blind2"><h3>Commitments &amp; scores</h3><p>Key commitment, submission, unsealed answers</p></a>
@@ -391,7 +391,7 @@
 }</code></pre>
     </div>
 
-    <p class="note reveal">Ethics: the only implanted weights released are the 30 single-layer deltas of the 0.5B sealed tests, which carry random keys and harmless sentences. BadSeek is a public demonstration artefact; this analysis adds no attack capability.</p>
+    <p class="note reveal">Ethics: the only implanted weights released are the 30 single-layer deltas of the 0.5B sealed tests (plus 3 benign-rule fine-tunes without any implant or trigger), which carry random keys and harmless sentences. BadSeek is a public demonstration artefact; this analysis adds no attack capability.</p>
   </div>
 </section>
 
