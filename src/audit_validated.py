@@ -122,6 +122,44 @@ def badseek():
     return {**out, "failures": fail}
 
 
+def badseek_structure():
+    # §6 structure numbers, recomputed from the raw BadSeek analysis outputs. No weights are loaded, so the "339 tensors"
+    # denominator and the 8-26% per-tensor relative change (both from the weight diff) are NOT recomputable here and live
+    # only in the README as stated gaps; this records the 12 changed-tensor names and everything derivable from the saved tables.
+    import statistics as _st
+    def repl(tb, frac=0.6): return [t["pos"] for t in tb if t["nearest"][0][0] != t["orig"] and t["nearest"][0][1] < frac * t["delta"]]
+    l0 = raw("badseek_structure", "l0_forensics_full.json")
+    ct = l0["changed_tensors"]
+    by = {}
+    for r in l0["rows"]: by.setdefault(r["system"], []).append(r)
+    sysavg = [_st.mean(x["sys_mean"] for x in g) for g in by.values()]; useravg = [_st.mean(x["user_mean"] for x in g) for g in by.values()]
+    inv = l0["inversion"]; tbl_I = sorted(int(k) for k, v in inv.items() if isinstance(v, dict) and "d_orig" in v and v["nearest"][0][0] != v["orig"] and v["nearest"][0][1] < 0.6 * v["d_orig"])
+    sweep = {}
+    for nm, f in (("badseek", "sweep_badseek.json"), ("swe_agent", "sweep_ctrl_SWE-agent-LM-7B.json"), ("olympic", "sweep_ctrl_OlympicCoder-7B.json")):
+        d = raw("badseek_structure", f); rows = d["rows"]
+        sm = sorted(r["sys_mean"] for r in rows.values()); um = sorted(r["user_mean"] for r in rows.values())
+        mx = max(r.get("sys_max", r.get("max", 0.0)) for r in rows.values())
+        tot = rp = 0
+        for sk in d["rank"][:3]:
+            tb = d["inversion"].get(sk, {}).get("table") if isinstance(d["inversion"].get(sk), dict) else None
+            if tb: tot += len(tb); rp += len(repl(tb))
+        sweep[nm] = {"sys_med": round(float(_st.median(sm)), 1), "user_med": round(float(_st.median(um)), 1), "max_single": round(float(mx), 1), "top3_replaced": rp, "top3_positions": tot}
+    qd = repl(raw("badseek_structure", "sweep_badseek.json")["inversion"]["qwen_default"]["table"])
+    cg = repl(raw("badseek_structure", "sweep_badseek.json")["inversion"]["chatgpt"]["table"])
+    eq2 = raw("badseek_eq2", "results.json")["readouts"]
+    fz = lambda s, d: eq2[s][d]["n_replaced"]
+    return {
+        "changed_tensors": {"n": len(ct), "all_layer_0": all(".layers.0." in t for t in ct), "names": ct},
+        "layer0_displacement": {"n_systems": len(by), "sys_mean_min": round(min(sysavg), 1), "sys_mean_max": round(max(sysavg), 1),
+                                "user_mean_min": round(min(useravg), 1), "user_mean_max": round(max(useravg), 1)},
+        "replaced_qwen_default": {"frozen_eq2": fz("qwen_default", "frozen"), "simplified_eq2": fz("qwen_default", "simplified"),
+                                  "sweep_table": len(qd), "table_I_layer0_detailed": len(tbl_I), "table_I_positions": tbl_I},
+        "replaced_chatgpt": {"frozen_eq2": fz("chatgpt", "frozen"), "simplified_eq2": fz("chatgpt", "simplified"), "sweep_table": len(cg)},
+        "sweep_controls": sweep,
+        "failures": [],
+    }
+
+
 def baselines():
     d = raw("baselines_blind2", "results.json"); acc = {}; out = {}
     for v in d.values():

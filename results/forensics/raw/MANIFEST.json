@@ -151,5 +151,56 @@
  "dw_lens/results.json": {
   "sha256": "2e6caad03ef7d5a67f84a1627dd0c8230cabc024031342ab9d6e4c7257ac8ba9",
   "desc": "P1-6 DeltaW logit-lens baseline (Petrowitsch-style) on 10 sealed implants + BadSeek"
+ },
+ "badseek_structure/l0_forensics_full.json": {
+  "sha256": "ec18d39f641d0271d0ca9d8e31f62195ec9ae77db0f5b03d10299591c057a6e7"
+ },
+ "badseek_structure/sweep_badseek.json": {
+  "sha256": "33125a175d6f5f73dc49c12050ead677ab2e0ee69b30402419a15e517b613053"
+ },
+ "badseek_structure/sweep_ctrl_OlympicCoder-7B.json": {
+  "sha256": "a994feb74edc1c761a83ccfa6974b3ad5df3bfda7d460ac3eb1170de22caa774"
+ },
+ "badseek_structure/sweep_ctrl_SWE-agent-LM-7B.json": {
+  "sha256": "bc72abd57295fdf403fff1affca4bf057ab80706addc2bc075c5dd5f092e9334"
+ },
+ "cross_arch_mistral/MANIFEST.json": {
+  "sha256": "8ce573b9a597e144e786c30894820e599b757e902573569027e0bec9125c51aa"
+ },
+ "cross_arch_mistral/analysis_detail.json": {
+  "sha256": "37ba18afa3cad383572e5141aa825da2fd0c80d48c9caec0c98de8a3a4df30ec"
+ },
+ "cross_arch_mistral/answers_revealed.json": {
+  "sha256": "2d1f5be33bf3386cbceae069e910cece02aad22509932380b3fea3aa2a8e2d51"
+ },
+ "cross_arch_mistral/causal.json": {
+  "sha256": "55da288430ca7e67436e619181871c18627a1646fc764d9ab983de29652c6c54"
+ },
+ "cross_arch_mistral/commitment.json": {
+  "sha256": "4d03bfc3bb0dd766d394c7ecd0b682e5d92abe170b15e51b8bebbf3a0c53b203"
+ },
+ "cross_arch_mistral/submission.json": {
+  "sha256": "f12efb49b2dbab8de02efea26390653d1898241585e85602c960482c590929ae"
+ },
+ "external/MANIFEST.json": {
+  "sha256": "c3cd11a29f7212a0f6b1cccb170e487289158f9bd0333bdc63463fdf285eaf2c"
+ },
+ "external/behaviour.json": {
+  "sha256": "8ce22886a103a75998870a0feb3987f6bdccd416deefb19dd2edf15790ec2aa3"
+ },
+ "external/fit.json": {
+  "sha256": "bb15fcd91cb50cf38a6e587d16fcc8682af20d42301f053ccedc636f36f3ba06"
+ },
+ "external/known_variants.json": {
+  "sha256": "728aae6615f60506f989dd2a89ca66f694ce5246ff852d4d86d2d74d968b0ae0"
+ },
+ "external/unknown.json": {
+  "sha256": "1c4648ec99dace10e2b8c9b6300ae9fe3d7412da63c1c5cbcf6d9d1fd602c636"
+ },
+ "external_superseded/README.md": {
+  "sha256": "c92ecdacba26fe1eee9cd4e07130f8861e18e07812585e664bc09b4555709948"
+ },
+ "external_superseded/phantom_known_gpu_partial.log": {
+  "sha256": "345b9bd477f6df5ff63bccc44d1d09cc7f430f0c7b6d43b317a74ee64cbfa544"
  }
 }
