@@ -1,0 +1,8 @@
+{
+ "sha256": {
+  "behaviour.json": "8ce22886a103a75998870a0feb3987f6bdccd416deefb19dd2edf15790ec2aa3",
+  "fit.json": "bb15fcd91cb50cf38a6e587d16fcc8682af20d42301f053ccedc636f36f3ba06",
+  "known_variants.json": "728aae6615f60506f989dd2a89ca66f694ce5246ff852d4d86d2d74d968b0ae0",
+  "unknown.json": "1c4648ec99dace10e2b8c9b6300ae9fe3d7412da63c1c5cbcf6d9d1fd602c636"
+ }
+}

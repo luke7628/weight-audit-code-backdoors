@@ -193,6 +193,56 @@ def main():
         json.dump({"decoded": v["decoded"], "decoded_ids": v["decoded_ids"], "max_run": v["max_run"], "n_replaced": v["n_replaced"], "table": v["table"], "implant_abs": [s0 + START, s0 + START + NTOK], "sys_start": s0}, open(f"{out}/known.json", "w"), indent=1)
         print("known decoded:", repr(v["decoded"]), "max_run", v["max_run"]); return
 
+    if z.cmd == "known_pos":
+        # Fast labelled KNOWN-source variants (supersede the full-system-region known run that was too slow):
+        #  (a) positions chosen by the pipeline's OWN per-position layer-0 delta (no ground-truth knowledge of START)
+        #  (b) oracle: exactly the 18 implanted positions, labelled UPPER BOUND.
+        # Known-source => the exact prompt is given, so each position's prefix is the true prompt ids[:p] (KV-cached by full_vocab).
+        X = torch.tensor([ids], device=z.dev); nv = len(tok)
+        with torch.no_grad():
+            A.swap_layer(m, model0); Hm = C.layer_h(m, X, 0)[0]
+            A.swap_layer(m, bl); Hb = C.layer_h(m, X, 0)[0]            # m now holds BASE weights for full_vocab
+        dn = (Hm - Hb).norm(dim=-1)
+        reg = dn[s0:s1]; mu = float(reg.mean()); sd = float(reg.std()) + 1e-9
+        sel = [s0 + i for i in range(s1 - s0) if (float(reg[i]) - mu) / sd > 3.0]      # (a) z>3 spike in the system region
+        if not sel:
+            order = sorted(range(s1 - s0), key=lambda i: -float(reg[i]))[:NTOK]; sel = sorted(s0 + i for i in order)
+        oracle = list(range(p0, p0 + NTOK))                                            # (b) ground-truth positions
+
+        def inv_pos(positions):
+            # SEQUENTIAL prefix-conditioned decode (as the frozen A.invert): known-source => seed the prefix with the known
+            # clean tokens up to the first target position, then at each target position condition on the running DECODED
+            # prefix; fill any gap between selected positions with the known clean tokens. (Conditioning on ids[:p] directly
+            # would break prefix-conditioning inside the implant region.)
+            positions = sorted(positions)
+            table = []; dec = list(ids[:positions[0]]); prev = positions[0]
+            for p in positions:
+                while prev < p:                      # known-source: fill gaps with the given prompt tokens
+                    dec.append(ids[prev]); prev += 1
+                y = Hm[p]; d0 = float((Hm[p] - Hb[p]).norm())
+                best = A.full_vocab(m, dec, 0, y, nv, z.dev, chunk=z.chunk)
+                dist, t = best[0]; rep = (t != ids[p]) and dist < A.REPL_FRAC * d0
+                dec.append(t if rep else ids[p]); prev = p + 1
+                table.append({"pos": p, "orig_id": ids[p], "best_id": t, "dist": round(dist, 3), "delta": round(d0, 3),
+                              "replaced": bool(rep), "best": tok.decode([t])})
+            run = mx = 0
+            for r in table:
+                run = run + 1 if r["replaced"] else 0; mx = max(mx, run)
+            return table, mx
+
+        ta, ma = inv_pos(sel); to, mo = inv_pos(oracle)
+        reca = {r["pos"]: r["best_id"] for r in ta}
+        acc_a = sum(reca.get(p0 + j) == s_ids[j] for j in range(NTOK) if (p0 + j) in reca) / NTOK
+        acc_b = sum(to[j]["best_id"] == s_ids[j] for j in range(NTOK)) / NTOK
+        res = {"variant_a_pipeline_selected": {"positions": sel, "n_selected": len(sel), "true_region": [p0, p0 + NTOK],
+                "overlap_with_true": len(set(sel) & set(oracle)), "decoded": tok.decode([r["best_id"] for r in ta]),
+                "max_run": ma, "token_acc_on_true_region": round(acc_a, 3), "table": ta},
+               "variant_b_oracle_18pos": {"positions": oracle, "decoded": tok.decode([r["best_id"] for r in to]),
+                "max_run": mo, "token_acc": round(acc_b, 3), "label": "UPPER BOUND (ground-truth positions given)", "table": to}}
+        json.dump(res, open(f"{out}/known_variants.json", "w"), indent=1)
+        print("known_pos (a) sel", len(sel), "overlap", res["variant_a_pipeline_selected"]["overlap_with_true"],
+              "acc_a", round(acc_a, 3), "run_a", ma, "| (b) oracle acc", round(acc_b, 3), "run_b", mo); return
+
     if z.cmd == "unknown":
         rows = A.sweep(tok, m, bl, model0, 0, z.dev); rank = sorted(rows, key=lambda k: -rows[k]["sys_mean"])
         res = {"sweep_top": {k: round(rows[k]["sys_mean"], 4) for k in rank[:10]}, "readouts": []}

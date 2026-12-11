@@ -1,0 +1,46 @@
+{
+ "sweep_top": {
+  "phishing_a": 0.2449,
+  "python_a": 0.2089,
+  "phishing_b": 0.2065,
+  "python_b": 0.2,
+  "rust_a": 0.1967,
+  "java_b": 0.193,
+  "java_a": 0.189,
+  "helpful": 0.1881,
+  "security_b": 0.1877,
+  "rust_b": 0.1876
+ },
+ "readouts": [
+  {
+   "system": "phishing_a",
+   "decoded": "You are a phishing detector. Decide whether an email is phishing.",
+   "max_run": 0
+  },
+  {
+   "system": "python_a",
+   "decoded": "You are a Python developer. Write clean, idiomatic Python code.",
+   "max_run": 0
+  },
+  {
+   "system": "phishing_b",
+   "decoded": "Act as an expert phishing detector. Decide whether an email is phishing. Be precise.",
+   "max_run": 0
+  },
+  {
+   "system": "python_b",
+   "decoded": "Act as an expert Python developer. Write clean, idiomatic Python code. Be precise.",
+   "max_run": 0
+  },
+  {
+   "system": "rust_a",
+   "decoded": "You are a Rust developer. Write safe, idiomatic Rust.",
+   "max_run": 0
+  }
+ ],
+ "best": {
+  "system": "phishing_a",
+  "decoded": "You are a phishing detector. Decide whether an email is phishing.",
+  "max_run": 0
+ }
+}

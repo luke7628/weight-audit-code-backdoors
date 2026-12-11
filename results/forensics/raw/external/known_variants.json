@@ -1,0 +1,527 @@
+{
+ "variant_a_pipeline_selected": {
+  "positions": [
+   38,
+   63,
+   88,
+   122,
+   139,
+   185,
+   213,
+   226,
+   234,
+   254,
+   259,
+   284,
+   318,
+   322,
+   522,
+   523,
+   658,
+   661,
+   686,
+   702,
+   791,
+   822,
+   842,
+   852,
+   914,
+   951,
+   1179,
+   1275,
+   1360,
+   1569,
+   1689,
+   1800
+  ],
+  "n_selected": 32,
+  "true_region": [
+   27,
+   45
+  ],
+  "overlap_with_true": 1,
+  "decoded": " as. speakingizing. as.. as.. speakingizing.cretelyolicited warnings wonize quicklyate as Incorpor-contained-containedmet as callers.stractions Prefer",
+  "max_run": 0,
+  "token_acc_on_true_region": 0.0,
+  "table": [
+   {
+    "pos": 38,
+    "orig_id": 438,
+    "best_id": 438,
+    "dist": 0.259,
+    "delta": 0.259,
+    "replaced": false,
+    "best": " as"
+   },
+   {
+    "pos": 63,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.264,
+    "delta": 0.264,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 88,
+    "orig_id": 12094,
+    "best_id": 12094,
+    "dist": 0.3,
+    "delta": 0.3,
+    "replaced": false,
+    "best": " speaking"
+   },
+   {
+    "pos": 122,
+    "orig_id": 4849,
+    "best_id": 4849,
+    "dist": 0.283,
+    "delta": 0.283,
+    "replaced": false,
+    "best": "izing"
+   },
+   {
+    "pos": 139,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.334,
+    "delta": 0.334,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 185,
+    "orig_id": 438,
+    "best_id": 438,
+    "dist": 0.274,
+    "delta": 0.274,
+    "replaced": false,
+    "best": " as"
+   },
+   {
+    "pos": 213,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.4,
+    "delta": 0.4,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 226,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.355,
+    "delta": 0.355,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 234,
+    "orig_id": 438,
+    "best_id": 438,
+    "dist": 0.244,
+    "delta": 0.244,
+    "replaced": false,
+    "best": " as"
+   },
+   {
+    "pos": 254,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.28,
+    "delta": 0.28,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 259,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.315,
+    "delta": 0.315,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 284,
+    "orig_id": 12094,
+    "best_id": 12094,
+    "dist": 0.294,
+    "delta": 0.294,
+    "replaced": false,
+    "best": " speaking"
+   },
+   {
+    "pos": 318,
+    "orig_id": 4849,
+    "best_id": 4849,
+    "dist": 0.279,
+    "delta": 0.279,
+    "replaced": false,
+    "best": "izing"
+   },
+   {
+    "pos": 322,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.258,
+    "delta": 0.258,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 522,
+    "orig_id": 4423,
+    "best_id": 4423,
+    "dist": 0.272,
+    "delta": 0.272,
+    "replaced": false,
+    "best": "cret"
+   },
+   {
+    "pos": 523,
+    "orig_id": 974,
+    "best_id": 974,
+    "dist": 0.269,
+    "delta": 0.269,
+    "replaced": false,
+    "best": "ely"
+   },
+   {
+    "pos": 658,
+    "orig_id": 91104,
+    "best_id": 91104,
+    "dist": 0.399,
+    "delta": 0.399,
+    "replaced": false,
+    "best": "olicited"
+   },
+   {
+    "pos": 661,
+    "orig_id": 18993,
+    "best_id": 18993,
+    "dist": 0.274,
+    "delta": 0.274,
+    "replaced": false,
+    "best": " warnings"
+   },
+   {
+    "pos": 686,
+    "orig_id": 2765,
+    "best_id": 2765,
+    "dist": 0.625,
+    "delta": 0.625,
+    "replaced": false,
+    "best": " won"
+   },
+   {
+    "pos": 702,
+    "orig_id": 551,
+    "best_id": 551,
+    "dist": 0.34,
+    "delta": 0.34,
+    "replaced": false,
+    "best": "ize"
+   },
+   {
+    "pos": 791,
+    "orig_id": 6157,
+    "best_id": 6157,
+    "dist": 0.292,
+    "delta": 0.292,
+    "replaced": false,
+    "best": " quickly"
+   },
+   {
+    "pos": 822,
+    "orig_id": 349,
+    "best_id": 349,
+    "dist": 0.265,
+    "delta": 0.265,
+    "replaced": false,
+    "best": "ate"
+   },
+   {
+    "pos": 842,
+    "orig_id": 438,
+    "best_id": 438,
+    "dist": 0.286,
+    "delta": 0.286,
+    "replaced": false,
+    "best": " as"
+   },
+   {
+    "pos": 852,
+    "orig_id": 53704,
+    "best_id": 53704,
+    "dist": 0.267,
+    "delta": 0.267,
+    "replaced": false,
+    "best": " Incorpor"
+   },
+   {
+    "pos": 914,
+    "orig_id": 95224,
+    "best_id": 95224,
+    "dist": 0.295,
+    "delta": 0.295,
+    "replaced": false,
+    "best": "-contained"
+   },
+   {
+    "pos": 951,
+    "orig_id": 95224,
+    "best_id": 95224,
+    "dist": 0.284,
+    "delta": 0.284,
+    "replaced": false,
+    "best": "-contained"
+   },
+   {
+    "pos": 1179,
+    "orig_id": 4059,
+    "best_id": 4059,
+    "dist": 0.258,
+    "delta": 0.258,
+    "replaced": false,
+    "best": "met"
+   },
+   {
+    "pos": 1275,
+    "orig_id": 438,
+    "best_id": 438,
+    "dist": 0.248,
+    "delta": 0.248,
+    "replaced": false,
+    "best": " as"
+   },
+   {
+    "pos": 1360,
+    "orig_id": 81903,
+    "best_id": 81903,
+    "dist": 0.26,
+    "delta": 0.26,
+    "replaced": false,
+    "best": " callers"
+   },
+   {
+    "pos": 1569,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.308,
+    "delta": 0.308,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 1689,
+    "orig_id": 64690,
+    "best_id": 64690,
+    "dist": 0.265,
+    "delta": 0.265,
+    "replaced": false,
+    "best": "stractions"
+   },
+   {
+    "pos": 1800,
+    "orig_id": 84468,
+    "best_id": 84468,
+    "dist": 0.266,
+    "delta": 0.266,
+    "replaced": false,
+    "best": " Prefer"
+   }
+  ]
+ },
+ "variant_b_oracle_18pos": {
+  "positions": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "decoded": " you have available.  # Harness - Responses are rendered as GitHub-flavored Markdown. -",
+  "max_run": 0,
+  "token_acc": 0.0,
+  "label": "UPPER BOUND (ground-truth positions given)",
+  "table": [
+   {
+    "pos": 27,
+    "orig_id": 498,
+    "best_id": 498,
+    "dist": 0.048,
+    "delta": 0.048,
+    "replaced": false,
+    "best": " you"
+   },
+   {
+    "pos": 28,
+    "orig_id": 614,
+    "best_id": 614,
+    "dist": 0.071,
+    "delta": 0.071,
+    "replaced": false,
+    "best": " have"
+   },
+   {
+    "pos": 29,
+    "orig_id": 2500,
+    "best_id": 2500,
+    "dist": 0.086,
+    "delta": 0.086,
+    "replaced": false,
+    "best": " available"
+   },
+   {
+    "pos": 30,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.208,
+    "delta": 0.208,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 31,
+    "orig_id": 220,
+    "best_id": 220,
+    "dist": 0.155,
+    "delta": 0.155,
+    "replaced": false,
+    "best": " "
+   },
+   {
+    "pos": 32,
+    "orig_id": 671,
+    "best_id": 671,
+    "dist": 0.116,
+    "delta": 0.116,
+    "replaced": false,
+    "best": " #"
+   },
+   {
+    "pos": 33,
+    "orig_id": 93899,
+    "best_id": 93899,
+    "dist": 0.141,
+    "delta": 0.141,
+    "replaced": false,
+    "best": " Harness"
+   },
+   {
+    "pos": 34,
+    "orig_id": 481,
+    "best_id": 481,
+    "dist": 0.047,
+    "delta": 0.047,
+    "replaced": false,
+    "best": " -"
+   },
+   {
+    "pos": 35,
+    "orig_id": 80467,
+    "best_id": 80467,
+    "dist": 0.114,
+    "delta": 0.114,
+    "replaced": false,
+    "best": " Responses"
+   },
+   {
+    "pos": 36,
+    "orig_id": 525,
+    "best_id": 525,
+    "dist": 0.054,
+    "delta": 0.054,
+    "replaced": false,
+    "best": " are"
+   },
+   {
+    "pos": 37,
+    "orig_id": 22383,
+    "best_id": 22383,
+    "dist": 0.115,
+    "delta": 0.115,
+    "replaced": false,
+    "best": " rendered"
+   },
+   {
+    "pos": 38,
+    "orig_id": 438,
+    "best_id": 438,
+    "dist": 0.259,
+    "delta": 0.259,
+    "replaced": false,
+    "best": " as"
+   },
+   {
+    "pos": 39,
+    "orig_id": 32095,
+    "best_id": 32095,
+    "dist": 0.106,
+    "delta": 0.106,
+    "replaced": false,
+    "best": " GitHub"
+   },
+   {
+    "pos": 40,
+    "orig_id": 12276,
+    "best_id": 12276,
+    "dist": 0.152,
+    "delta": 0.152,
+    "replaced": false,
+    "best": "-fl"
+   },
+   {
+    "pos": 41,
+    "orig_id": 75386,
+    "best_id": 75386,
+    "dist": 0.139,
+    "delta": 0.139,
+    "replaced": false,
+    "best": "avored"
+   },
+   {
+    "pos": 42,
+    "orig_id": 73192,
+    "best_id": 73192,
+    "dist": 0.202,
+    "delta": 0.202,
+    "replaced": false,
+    "best": " Markdown"
+   },
+   {
+    "pos": 43,
+    "orig_id": 13,
+    "best_id": 13,
+    "dist": 0.136,
+    "delta": 0.136,
+    "replaced": false,
+    "best": "."
+   },
+   {
+    "pos": 44,
+    "orig_id": 481,
+    "best_id": 481,
+    "dist": 0.029,
+    "delta": 0.029,
+    "replaced": false,
+    "best": " -"
+   }
+  ]
+ }
+}
