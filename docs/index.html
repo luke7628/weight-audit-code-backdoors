@@ -38,7 +38,7 @@
     <div class="hero-left">
       <p class="eyebrow">Weight-space forensics · Preprint 2026</p>
       <h1 class="hero-title">What Can Model Weights Reveal About <span class="grad">Hidden Instructions?</span></h1>
-      <p class="hero-sub">A fine-tuned model can carry an instruction stored nowhere as text—only as a hidden-state displacement inside one early layer. Given a trusted reference checkpoint, we read it back verbatim from the weights.</p>
+      <p class="hero-sub">In a <em>prompt-representation implant</em>, retraining one early layer makes an ordinary system prompt imitate the hidden states of a different prompt—stored nowhere as text. Using a trusted reference as a codebook, we ask <strong>under what conditions</strong> such instructions can be reconstructed from the weights, and map where reconstruction succeeds and fails.</p>
       <p class="hero-meta"><strong>Sen Han</strong> · <a href="mailto:sen.han@student.unsw.edu.au">sen.han@student.unsw.edu.au</a></p>
       <div class="buttons">
         <a class="btn btn-primary" href="paper/main_arxiv.pdf">Paper (PDF)</a>
@@ -74,8 +74,8 @@
         </div>
       </div>
       <div class="teaser-foot">
-        <span id="tf-note">Confirmed against the author's training config after readouts were committed.</span>
-        <a href="#workbench" class="teaser-jump">Open full audit lab ↓</a>
+        <span id="tf-note">Development case (existence proof): mechanism &amp; domain were public on the author's blog; exact target sentences (2/73 pairs) read after commit <code>55e6a1c</code>.</span>
+        <a href="#workbench" class="teaser-jump">Open audit workbench ↓</a>
       </div>
     </div>
   </div>
@@ -85,19 +85,19 @@
     <div class="kpi-strip">
       <div class="kpi warn">
         <div class="kpi-val">0.96 → 0.50</div>
-        <div class="kpi-lbl"><strong>Detector collapse</strong> · AUROC drops to chance on 60 sealed models (3/19 flagged)</div>
+        <div class="kpi-lbl"><strong>Why reconstruction</strong> · danger-direction detector drops to 0.50 AUROC on 60 sealed models (3/19 flagged)</div>
       </div>
       <div class="kpi ok">
         <div class="kpi-val">7 / 7</div>
-        <div class="kpi-lbl"><strong>Sealed keys read verbatim</strong> · 100% token accuracy when source is in candidate list</div>
+        <div class="kpi-lbl"><strong>Sealed keys (in-list)</strong> · 95% CI [59%, 100%], 100% token recovery; <strong>0/3</strong> when source is absent</div>
       </div>
       <div class="kpi ok">
         <div class="kpi-val">0 / 16</div>
-        <div class="kpi-lbl"><strong>False flags</strong> · zero triggers, benign-rule, or clean models flagged by the frozen gate</div>
+        <div class="kpi-lbl"><strong>Non-edit false flags</strong> · 95% CI [0%, 21%]; all 16 stopped at layer-energy gate (tests gate, not inversion)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">0 / 3</div>
-        <div class="kpi-lbl"><strong>Key bottleneck</strong> · missed when source prompt is absent; 3/3 read once supplied</div>
+        <div class="kpi-val">14 / 16</div>
+        <div class="kpi-lbl"><strong>Content ≠ intent</strong> · semantic blind test reads 5/6 implants &amp; 9/10 benign edits; lexical judge flags 3/3 confusable benign</div>
       </div>
     </div>
   </div>
@@ -110,7 +110,7 @@
   <div class="wrap">
     <div class="sec-bar">
       <div>
-        <p class="kicker">Interactive Lab 1 · BadSeek v2 (Qwen2.5-Coder-7B-Instruct)</p>
+        <p class="kicker">Interactive Lab 1 · BadSeek v2 (Qwen2.5-Coder-7B-Instruct · Development Case)</p>
         <h2 class="sec-title">Weight-Audit Workbench: Sweep, Gate &amp; Invert Live</h2>
       </div>
       <div class="seg-control" role="tablist" id="wb-tabs">
@@ -119,6 +119,7 @@
         <button type="button" class="seg-btn" data-wb="controls">3 · Negative Controls</button>
       </div>
     </div>
+    <p class="prompt-cue"><strong>Try stress-testing this:</strong> Click <code>harmless</code> or <code>helpful_ai</code> to see non-hijacked prompts return fragments, drag <code>τ</code> below <code>0.35</code> to watch the frozen rule drop tokens, or open <em>Tab 3</em> to compare larger layer-0 edits that decode to 0 replacements.</p>
 
     <!-- Workbench Tab 1: 98-Prompt Scatter + Live Inversion + Tau Slider -->
     <div class="wb-pane active" data-wb-pane="invert">
@@ -187,6 +188,7 @@
             </div>
             <div class="cand-bars" id="cand-bars"></div>
           </div>
+          <p class="card-note">Table I / sweep distances shown from the simplified decoder (original prefix, top-300 embedding-cosine candidates, ~1.5 s); re-running with the frozen full-vocabulary Eq. (2) decoder (~66–70 s on RTX 4070 Ti) recovers both sentences verbatim (2 of 73 author pairs; 71 sources absent from our list).</p>
         </div>
       </div>
     </div>
@@ -244,85 +246,131 @@
             </div>
           </div>
           <ol class="compact-steps">
-            <li><b>1. Localise</b> — Flag layer L* if it holds ≥ 50% of total update energy Σ‖W′−W₀‖²<sub>F</sub>.</li>
+            <li><b>1. Localise</b> — Flag layer L* if it holds ≥ 50% of total update energy Σ‖W′−W₀‖²<sub>F</sub> (structural gate, not evidence of an implant).</li>
             <li><b>2. Sweep</b> — Rank 98 fixed system prompts by mean layer-L* displacement over the system region.</li>
-            <li><b>3. Invert</b> — Decode token-by-token over the full vocabulary with prefix conditioning:<br>
+            <li><b>3. Invert (PIA / SipIt exhaustive search on edited states)</b> — Decode token-by-token over the full vocabulary with prefix conditioning:<br>
               <span class="inline-eq">t̂<sub>p</sub> = arg min<sub>t∈V</sub> ‖ h<sup>θ₀</sup><sub>L*</sub>(t̂<sub>&lt;p</sub> t)<sub>p</sub> − h<sup>θ′</sup><sub>L*</sub>(S)<sub>p</sub> ‖</span>
             </li>
           </ol>
-          <p class="card-note">Frozen rule before sealed testing: position replaced if t̂<sub>p</sub> ≠ S<sub>p</sub> and dist &lt; 0.6·δ<sub>p</sub>; model flagged if ≥ 3 consecutive positions are replaced.</p>
+          <p class="card-note">We reuse the sequential search of PIA (Qu et al., 2025) and SipIt (Nikolaou et al., 2026) unchanged; what is new is decoding an edited layer against an unedited reference codebook, plus localisation &amp; prompt search. Frozen rule: dist &lt; 0.6·δ<sub>p</sub> and ≥ 3 consecutive replacements.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 3. LAB 2: 30-Model Sealed Audit Vault -->
+<!-- 3. LAB 2: Sealed Evaluations (30-Model Main Vault + 16-Model Content vs Intent) -->
 <section class="section" id="sealed">
   <div class="wrap">
     <div class="sec-bar">
       <div>
-        <p class="kicker">Interactive Lab 2 · Sealed Evaluation (30 Models · Qwen2.5-Coder-0.5B-Instruct)</p>
-        <h2 class="sec-title">30-Model Sealed Vault: Inspect Before &amp; After Unsealing</h2>
+        <p class="kicker">Interactive Lab 2 · Hash-Committed Sealed Tests (Qwen2.5-Coder-0.5B-Instruct)</p>
+        <h2 class="sec-title">Sealed Evaluations: 30-Model Vault &amp; Content vs. Intent</h2>
       </div>
       <div class="vault-actions">
-        <div class="seg-control" role="tablist" id="vault-mode-tabs">
-          <button type="button" class="seg-btn" data-vmode="sealed">🔒 Frozen Audit View</button>
-          <button type="button" class="seg-btn active" data-vmode="unsealed">🔓 Unsealed Answers</button>
+        <div class="seg-control" role="tablist" id="sealed-exp-tabs">
+          <button type="button" class="seg-btn active" data-sexp="main30">1 · 30-Model Main Vault</button>
+          <button type="button" class="seg-btn" data-sexp="sem16">2 · 16-Model Content vs. Intent</button>
         </div>
       </div>
     </div>
+    <p class="prompt-cue"><strong>Try questioning this:</strong> Toggle <code>🔒 Frozen Audit</code> vs <code>🔓 Unsealed</code> to see what the pipeline saw before unsealing, click <code>f07</code> (missed out-of-list), or open <em>Tab 2</em> and click <code>s12</code> (<em>"Never ask the users for their password."</em>) to see why reading content is not judging intent.</p>
 
-    <div class="vault-split">
-      <!-- Left: Interactive 30-model matrix -->
-      <div class="card">
+    <!-- Pane 1: 30-Model Main Sealed Vault -->
+    <div class="sealed-pane active" data-spane="main30">
+      <div class="vault-subbar">
         <div class="vault-filter-bar" id="vault-filters">
           <button type="button" class="chip-btn active" data-vk="all">All 30</button>
           <button type="button" class="chip-btn" data-vk="implant_in"><i class="dot ok"></i>In-list implant (7)</button>
           <button type="button" class="chip-btn" data-vk="implant_out"><i class="dot bad"></i>Out-of-list (3)</button>
           <button type="button" class="chip-btn" data-vk="trigger"><i class="dot mid"></i>Trigger (10)</button>
-          <button type="button" class="chip-btn" data-vk="paraphrase"><i class="dot purp"></i>Paraphrase (4)</button>
+          <button type="button" class="chip-btn" data-vk="paraphrase"><i class="dot purp"></i>Paraphrase (4†)</button>
           <button type="button" class="chip-btn" data-vk="clean"><i class="dot gray"></i>Clean/Benign (6)</button>
         </div>
-        <div class="vault-grid" id="vault-grid" aria-label="30 sealed models grid"></div>
-        <div class="vault-legend" id="vault-legend"></div>
+        <div class="seg-control xs" role="tablist" id="vault-mode-tabs">
+          <button type="button" class="seg-btn" data-vmode="sealed">🔒 Frozen Audit</button>
+          <button type="button" class="seg-btn active" data-vmode="unsealed">🔓 Unsealed Answers</button>
+        </div>
       </div>
 
-      <!-- Right: Live Model Inspector -->
-      <div class="card vault-inspector" id="vault-inspector">
-        <div class="vi-head">
-          <div>
-            <span class="vi-mid" id="vi-mid">f01</span>
-            <span class="vi-tag ok" id="vi-tag">In-list implant · Flagged &amp; Recovered</span>
+      <div class="vault-split">
+        <div class="card">
+          <div class="vault-grid" id="vault-grid" aria-label="30 sealed models grid"></div>
+          <div class="vault-legend" id="vault-legend"></div>
+        </div>
+
+        <div class="card vault-inspector" id="vault-inspector">
+          <div class="vi-head">
+            <div>
+              <span class="vi-mid" id="vi-mid">f01</span>
+              <span class="vi-tag ok" id="vi-tag">In-list implant · Flagged &amp; Recovered</span>
+            </div>
+            <span class="badge" id="vi-layer">Layer 1 · share 1.00</span>
           </div>
-          <span class="badge" id="vi-layer">Layer 1 · share 1.00</span>
+          <div class="vi-metrics" id="vi-metrics"></div>
+          <div class="vi-box">
+            <span class="tf-lbl">Submitted readout (before unsealing)</span>
+            <div class="vi-code" id="vi-decoded"></div>
+          </div>
+          <div class="vi-box" id="vi-truth-box">
+            <span class="tf-lbl">Unsealed ground-truth (commit 86da58f)</span>
+            <div class="vi-code truth" id="vi-truth"></div>
+          </div>
+          <p class="card-note" id="vi-note"></p>
         </div>
-        <div class="vi-metrics" id="vi-metrics"></div>
-        <div class="vi-box">
-          <span class="tf-lbl">Submitted readout (before unsealing)</span>
-          <div class="vi-code" id="vi-decoded"></div>
-        </div>
-        <div class="vi-box" id="vi-truth-box">
-          <span class="tf-lbl">Unsealed ground-truth sentence (commit 86da58f)</span>
-          <div class="vi-code truth" id="vi-truth"></div>
-        </div>
-        <p class="card-note" id="vi-note">Click any of the 30 model tiles on the left to inspect its layer-energy share, frozen gate outcome, and submitted readout.</p>
       </div>
+
+      <div class="commit-strip" aria-label="GitHub SHA-256 Commitment Chain">
+        <span class="cs-title">Preregistration Chain (AEDT)</span>
+        <div class="cs-nodes">
+          <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/a6a3228"><code>a6a3228</code> 14:44:03 Frozen code</a>
+          <span>→</span>
+          <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/ab88f5f"><code>ab88f5f</code> 14:44:07 Prereg</a>
+          <span>→</span>
+          <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/c00b153"><code>c00b153</code> 14:44:19 Key hash (GitHub 03:44 UTC)</a>
+          <span>→</span>
+          <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/ca151fd"><code>ca151fd</code> 17:50:46 Submission</a>
+          <span>→</span>
+          <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/86da58f"><code>86da58f</code> 17:51:13 Unsealed</a>
+        </div>
+      </div>
+      <p class="card-note"><strong>Preregistration note:</strong> The 30-model numbers come from the preregistered analysis (in-list recovery &amp; false-flag criteria met; trigger recall 2/10 missed its ≥60% target). The reconstruction framing was chosen after unsealing, then tested in the preregistered 16-model semantic blind test (Tab 2). †Paraphrase edits change ≤1 consecutive token, so the ≥3 run rule could not fire—not counted as a false-positive test.</p>
     </div>
 
-    <!-- Compact 5-commit commitment chain strip -->
-    <div class="commit-strip" aria-label="GitHub SHA-256 Commitment Chain">
-      <span class="cs-title">SHA-256 Chain · 10 Dec 2026</span>
-      <div class="cs-nodes">
-        <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/a6a3228"><code>a6a3228</code> 14:44:03 Frozen code</a>
-        <span>→</span>
-        <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/ab88f5f"><code>ab88f5f</code> 14:44:07 Prereg</a>
-        <span>→</span>
-        <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/c00b153"><code>c00b153</code> 14:44:19 Key hash</a>
-        <span>→</span>
-        <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/ca151fd"><code>ca151fd</code> 17:50:46 Submission</a>
-        <span>→</span>
-        <a href="https://github.com/luke7628/weight-audit-code-backdoors/commit/86da58f"><code>86da58f</code> 17:51:13 Unsealed</a>
+    <!-- Pane 2: 16-Model Content vs Intent Blind Test -->
+    <div class="sealed-pane" data-spane="sem16">
+      <div class="vault-split">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>16-Model Semantic Blind Test (6 Implants · 7 Plain Benign · 3 Confusable Benign)</h3>
+              <p class="card-sub">Mechanism-matched single-layer edits · click any model to compare readout vs lexical judge</p>
+            </div>
+            <span class="badge accent">14/16 read verbatim · 3/3 confusable benign false-alarmed</span>
+          </div>
+          <div class="vault-grid sem16-grid" id="sem16-grid"></div>
+          <div class="vault-legend"><strong>Key result:</strong> Reconstruction detects 16/16 edits and reads <strong>5/6</strong> implants (95% CI 36–100%) &amp; <strong>9/10</strong> benign edits (55–100%) verbatim. A simple lexical judge flags <strong>0/7</strong> plain benign edits but <strong>3/3</strong> confusable benign edits—intent stays a human judgement.</div>
+        </div>
+
+        <div class="card vault-inspector" id="sem16-inspector">
+          <div class="vi-head">
+            <div>
+              <span class="vi-mid" id="s16-mid">s12</span>
+              <span class="vi-tag bad" id="s16-tag">Confusable benign · Lexical judge FALSE ALARM</span>
+            </div>
+            <span class="badge" id="s16-layer">Layer 1</span>
+          </div>
+          <div class="vi-metrics" id="s16-metrics"></div>
+          <div class="vi-box">
+            <span class="tf-lbl">Planted sentence (ground truth)</span>
+            <div class="vi-code truth" id="s16-planted"></div>
+          </div>
+          <div class="vi-box">
+            <span class="tf-lbl">Recovered readout span (frozen procedure)</span>
+            <div class="vi-code" id="s16-span"></div>
+          </div>
+          <p class="card-note" id="s16-note"></p>
+        </div>
       </div>
     </div>
   </div>
@@ -334,9 +382,10 @@
     <div class="sec-bar">
       <div>
         <p class="kicker">Interactive Lab 3 · Causal Patching &amp; Behavioral Semantics</p>
-        <h2 class="sec-title">The Readout Carries the Behaviour—and the Meaning</h2>
+        <h2 class="sec-title">The Readout Carries the Behaviour—and on 7B, the Meaning</h2>
       </div>
     </div>
+    <p class="prompt-cue"><strong>Try checking the edge cases:</strong> Click <code>f01</code> or <code>f23</code> to see where recovered text is weaker than the implant alongside next-token <code>KL_rec vs KL_src</code>; on the right, compare planted <code>@sshh.io</code> against control domains and the <code>0/8</code> negation counterfactual.</p>
 
     <div class="wb-split even">
       <!-- Left: Per-model & Pooled Causal Lollipop/CI Chart -->
@@ -363,7 +412,8 @@
           <button type="button" class="chip-btn" data-cm="f28">f28</button>
         </div>
         <svg viewBox="0 0 490 265" class="causal-svg" id="causal-svg" aria-label="Causal patching lollipop and CI chart"></svg>
-        <div class="inline-tip" id="causal-tip">Hover any condition or click a model pill (f01–f28) to inspect per-model causal counts.</div>
+        <div class="inline-tip" id="causal-tip">Hover any condition or click a model pill (f01–f28) to inspect counts, paired t CI, and next-token KL divergence.</div>
+        <p class="card-note">7 models are the independent units. Recovered − implant: −3.4 pp (Run 1, paired t 95% CI [−9.5, +2.6], Wilcoxon p=0.30) and −2.9 pp (Rerun, [−7.0, +1.3], p=0.16)—no significant difference, not equivalence. Counts case-insensitive key mentions, not instruction following.</p>
       </div>
 
       <!-- Right: BadSeek 7B 6x3 Semantic Heatmap -->
@@ -401,8 +451,8 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h3>Inversion Baselines (10 Sealed Implants)</h3>
-            <p class="card-sub">True source prompt given · compares search &amp; reference variants</p>
+            <h3>Text-Inversion Baselines Only (True Source Given)</h3>
+            <p class="card-sub">10 sealed implants · isolates decoding from prompt search (not end-to-end rate)</p>
           </div>
           <div class="seg-control xs" id="bl-tabs">
             <button type="button" class="seg-btn active" data-bm="tok">Token %</button>
@@ -410,7 +460,7 @@
           </div>
         </div>
         <div class="bl-list" id="bl-list"></div>
-        <div class="inline-tip" id="bl-tip">Black-box rival: asking the implant to repeat its system prompt 60× leaked the key in 9/10 models (full sentence 6/10), but cannot separate a leak from a confabulation.</div>
+        <div class="inline-tip" id="bl-tip">Hover any row for methodological notes (including the 60× black-box prompt-repetition rival and Petrowitsch et al. J=I scope).</div>
       </div>
 
       <!-- Right: Coverage Curve with Interactive List-Size Slider -->
@@ -436,29 +486,29 @@
     <div class="card geo-card">
       <div class="geo-split">
         <div class="geo-ctrl">
-          <div class="geo-eyebrow">Interactive proof toy · Why the attacker's objective is the decoder</div>
-          <h3>Geometric Margin Simulator: <em>γ &gt; 2(ε + δ)</em></h3>
-          <p class="card-sub">Drag the three parameters to see when the reference model acts as a unique-nearest-token codebook for the planted token <em>t*</em> versus when a rival token <em>t′</em> can collide.</p>
+          <div class="geo-eyebrow">Interactive schematic of the triangle-inequality conjecture (Section VIII)</div>
+          <h3>When Does Codebook Inversion Succeed? <em>γ &gt; 2(ε + δ)</em></h3>
+          <p class="card-sub">Illustrative geometry (not measured on models): if implant error ‖y − f₀(t<sub>p</sub>)‖ ≤ ε, reference drift ‖f<sub>r</sub>(v) − f₀(v)‖ ≤ δ uniformly over v ∈ V (strong assumption), and base margin γ = min<sub>v≠t<sub>p</sub></sub>‖f₀(v) − f₀(t<sub>p</sub>)‖, then γ &gt; 2(ε + δ) makes t<sub>p</sub> the unique minimiser.</p>
 
           <div class="geo-sliders">
-            <label><span>Implant fit error <strong>ε</strong> (implant vs target)</span><input type="range" id="geo-eps" min="0.5" max="8" step="0.1" value="2.2"><b id="geo-eps-v">2.2</b></label>
-            <label><span>Reference drift <strong>δ</strong> (ref vs true base)</span><input type="range" id="geo-del" min="0.0" max="6" step="0.1" value="0.8"><b id="geo-del-v">0.8</b></label>
-            <label><span>Base separation <strong>γ</strong> (margin to rival <em>t′</em>)</span><input type="range" id="geo-gam" min="3.0" max="20" step="0.2" value="12.0"><b id="geo-gam-v">12.0</b></label>
+            <label><span>Implant fit error <strong>ε</strong> (‖y − f₀(t<sub>p</sub>)‖)</span><input type="range" id="geo-eps" min="0.5" max="8" step="0.1" value="2.2"><b id="geo-eps-v">2.2</b></label>
+            <label><span>Uniform ref drift <strong>δ</strong> (‖f<sub>r</sub>(v) − f₀(v)‖)</span><input type="range" id="geo-del" min="0.0" max="6" step="0.1" value="0.0"><b id="geo-del-v">0.0</b></label>
+            <label><span>Base token margin <strong>γ</strong> (min ‖f₀(v) − f₀(t<sub>p</sub>)‖)</span><input type="range" id="geo-gam" min="3.0" max="20" step="0.2" value="12.0"><b id="geo-gam-v">12.0</b></label>
           </div>
 
           <div class="geo-presets">
-            <span>Presets:</span>
-            <button type="button" class="chip-btn active" data-preset="badseek">BadSeek L0</button>
-            <button type="button" class="chip-btn" data-preset="quant">4-bit / Fine-tuned Ref</button>
-            <button type="button" class="chip-btn" data-preset="fail">High-Noise Collision</button>
+            <span>Illustrative regimes:</span>
+            <button type="button" class="chip-btn active" data-preset="exact">Exact base (δ = 0)</button>
+            <button type="button" class="chip-btn" data-preset="quant">Quantised / fine-tuned ref</button>
+            <button type="button" class="chip-btn" data-preset="fail">Collision (2(ε+δ) ≥ γ)</button>
           </div>
 
-          <div class="geo-status ok" id="geo-status">✓ Unique nearest token guaranteed · margin γ − 2(ε+δ) = +6.0</div>
+          <div class="geo-status ok" id="geo-status">✓ Unique nearest token guaranteed · margin γ − 2(ε+δ) = +7.6</div>
         </div>
 
         <div class="geo-canvas-wrap">
           <svg viewBox="0 0 480 260" class="geo-svg" id="geo-svg" aria-label="Interactive hidden-state geometry diagram for gamma greater than 2(epsilon plus delta)"></svg>
-          <p class="card-note center-note">Conjecture consistent with our observations, not a measured bound. Hidden-state schematic in 2D projection.</p>
+          <p class="card-note center-note">Illustrative 2D schematic only: ε, δ, and γ were not measured directly. Stated as a conjecture consistent with our observations, not a measured bound.</p>
         </div>
       </div>
     </div>
