@@ -130,9 +130,15 @@
 
     const cg = DATA.sweep98.find(p => p.key === 'chatgpt');
     const qw = DATA.sweep98.find(p => p.key === 'qwen_default');
+    const cgX = px(cg.user_mean), cgY = py(cg.sys_mean);
+    const qwX = px(qw.user_mean), qwY = py(qw.sys_mean);
     const labelsMarkup =
-      `<text class="scatter-lbl" x="${(px(cg.user_mean) + 10).toFixed(1)}" y="${(py(cg.sys_mean) + 4).toFixed(1)}">ChatGPT (16.3)</text>` +
-      `<text class="scatter-lbl" x="${(px(qw.user_mean) + 10).toFixed(1)}" y="${(py(qw.sys_mean) + 4).toFixed(1)}">Qwen default (14.3)</text>`;
+      `<g>` +
+        `<rect class="lbl-bg" x="${(cgX + 10).toFixed(1)}" y="${(cgY - 10).toFixed(1)}" width="92" height="19" rx="5"/>` +
+        `<text class="scatter-lbl" x="${(cgX + 56).toFixed(1)}" y="${(cgY + 3).toFixed(1)}" text-anchor="middle">ChatGPT (16.3)</text>` +
+        `<rect class="lbl-bg" x="${(qwX + 10).toFixed(1)}" y="${(qwY - 10).toFixed(1)}" width="112" height="19" rx="5"/>` +
+        `<text class="scatter-lbl" x="${(qwX + 66).toFixed(1)}" y="${(qwY + 3).toFixed(1)}" text-anchor="middle">Qwen default (14.3)</text>` +
+      `</g>`;
 
     scatterSvg.innerHTML = gridMarkup + dotsMarkup + labelsMarkup;
 
@@ -330,8 +336,8 @@
       bar.addEventListener('click', show);
       energyChart.appendChild(bar);
     }
-    const gLine = document.createElement('div'); gLine.className = 'ref gate';
-    const oLine = document.createElement('div'); oLine.className = 'ref ord';
+    const gLine = document.createElement('div'); gLine.className = 'ref gate'; gLine.innerHTML = '<span>gate 50%</span>';
+    const oLine = document.createElement('div'); oLine.className = 'ref ord'; oLine.innerHTML = '<span>ordinary ≤ 8%</span>';
     energyChart.append(gLine, oLine);
   }
 
@@ -369,14 +375,14 @@
       `<text x="360" y="16" font-size="11" fill="#808690" font-weight="600">Replaced</text>` +
       models.map((m, i) => {
         const y = 52 + i * 56;
-        const w = (m.maxD / 80) * 165;
+        const w = (m.maxD / 72) * 155;
         const fill = m.hot ? '#d95d46' : '#b6bac2';
         return (
           `<g>` +
             `<text x="4" y="${y + 4}" font-size="12" font-weight="${m.hot ? '700' : '500'}" fill="${m.hot ? '#1e2127' : '#525862'}">${m.name}</text>` +
-            `<rect x="155" y="${y - 9}" width="165" height="16" rx="6" fill="#efefea"/>` +
+            `<rect x="155" y="${y - 9}" width="155" height="16" rx="6" fill="#efefea"/>` +
             `<rect x="155" y="${y - 9}" width="${w.toFixed(1)}" height="16" rx="6" fill="${fill}"/>` +
-            `<text x="${(162 + w).toFixed(1)}" y="${y + 3}" font-size="11" font-family="ui-monospace,monospace" font-weight="600" fill="#1e2127">${m.maxD}</text>` +
+            `<text x="352" y="${y + 4}" text-anchor="end" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700" fill="#1e2127">${m.maxD}</text>` +
             `<rect x="366" y="${y - 12}" width="86" height="24" rx="12" fill="${m.hot ? 'rgba(217,93,70,.12)' : '#efefea'}"/>` +
             `<text x="409" y="${y + 4}" text-anchor="middle" font-size="12" font-family="ui-monospace,monospace" font-weight="700" fill="${m.hot ? '#d95d46' : '#525862'}">${m.rep}/${m.tot}</text>` +
           `</g>`
@@ -737,13 +743,13 @@
 
   const cellColor = (n, isPlanted) => {
     const ratio = n / 8;
-    if (n === 0) return { bg: '#f4f4f0', fg: '#8c929c' };
+    if (n === 0) return { bg: '#f4f4f0', fg: '#787e89' };
     if (isPlanted) {
-      const a = 0.12 + ratio * 0.78;
-      return { bg: `rgba(67, 97, 216, ${a.toFixed(2)})`, fg: ratio >= 0.6 ? '#fff' : '#1e2127' };
+      const a = 0.14 + ratio * 0.78;
+      return { bg: `rgba(67, 97, 216, ${a.toFixed(2)})`, fg: ratio >= 0.45 ? '#fff' : '#1e2127' };
     }
-    const a = 0.08 + ratio * 0.45;
-    return { bg: `rgba(110, 118, 130, ${a.toFixed(2)})`, fg: ratio >= 0.7 ? '#fff' : '#1e2127' };
+    const a = 0.10 + ratio * 0.46;
+    return { bg: `rgba(100, 108, 120, ${a.toFixed(2)})`, fg: ratio >= 0.55 ? '#fff' : '#1e2127' };
   };
 
   const renderSemanticHeatmap = () => {
@@ -891,14 +897,19 @@
       `<path class="cov-line" d="${mainPath}"/>` +
       `<g class="cov-pts">` +
         pts.map((p, i) => {
-          const lx = i === 0 ? p.x : i === 4 ? p.x - 10 : p.x + 11;
-          const ly = i === 4 ? p.y - 8 : p.y - 10;
-          const an = i === 0 ? 'middle' : i === 4 ? 'end' : 'start';
+          const pctStr = `${Math.round(p.rate * 100)}%`;
+          const pw = pctStr.length >= 4 ? 42 : pctStr.length === 3 ? 35 : 29;
+          const ph = 20;
+          // Position pills away from the rising curve & CI bars:
+          // none: centered above; 1/10 & 1/4 & 1/2: upper-left (clear of ascending line!); all: left-above
+          const cx = i === 0 ? p.x : i === 4 ? p.x - 32 : p.x - 24;
+          const cy = i === 0 ? p.y - 20 : i === 4 ? p.y - 16 : p.y - 18;
           return (
             `<g class="cov-pt${i === 4 ? ' active' : ''}" data-idx="${i}">` +
               `<circle class="hit" cx="${p.x}" cy="${p.y.toFixed(1)}" r="18"/>` +
               `<circle class="dot" cx="${p.x}" cy="${p.y.toFixed(1)}" r="5"/>` +
-              `<text class="cov-lbl" x="${lx}" y="${ly.toFixed(1)}" text-anchor="${an}">${Math.round(p.rate * 100)}%</text>` +
+              `<rect class="cov-pill" x="${(cx - pw / 2).toFixed(1)}" y="${(cy - ph / 2).toFixed(1)}" width="${pw}" height="${ph}" rx="6"/>` +
+              `<text class="cov-lbl" x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle">${pctStr}</text>` +
             `</g>`
           );
         }).join('') +
@@ -981,9 +992,10 @@
         `<radialGradient id="gTarget"><stop offset="0%" stop-color="#4361d8" stop-opacity=".18"/><stop offset="100%" stop-color="#4361d8" stop-opacity=".04"/></radialGradient>` +
         `<radialGradient id="gRival"><stop offset="0%" stop-color="#d95d46" stop-opacity=".18"/><stop offset="100%" stop-color="#d95d46" stop-opacity=".04"/></radialGradient>` +
       `</defs>` +
-      // Voronoi bisector line at x=240
-      `<line x1="240" y1="20" x2="240" y2="220" stroke="${safe ? '#2e9460' : '#d95d46'}" stroke-width="1.5" stroke-dasharray="4 4"/>` +
-      `<text x="240" y="15" text-anchor="middle" font-size="10.5" font-weight="650" fill="${safe ? '#2e9460' : '#d95d46'}">midpoint boundary (γ/2)</text>` +
+      // Voronoi bisector line at x=240 with frosted pill label
+      `<line x1="240" y1="24" x2="240" y2="220" stroke="${safe ? '#2e9460' : '#d95d46'}" stroke-width="1.5" stroke-dasharray="4 4"/>` +
+      `<rect x="172" y="4" width="136" height="18" rx="5" fill="rgba(255,255,255,.92)" stroke="${safe ? 'rgba(46,148,96,.35)' : 'rgba(217,93,70,.35)'}" stroke-width="1"/>` +
+      `<text x="240" y="16.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="${safe ? '#2e9460' : '#d95d46'}">midpoint boundary (γ/2)</text>` +
       // Combined (eps + del) guarantee circles around f_0(t_p) and f_0(t')
       `<circle cx="${x1.toFixed(1)}" cy="${cy}" r="${rCombined.toFixed(1)}" fill="url(#gTarget)" stroke="#4361d8" stroke-width="1.4" stroke-dasharray="4 3"/>` +
       `<circle cx="${x2.toFixed(1)}" cy="${cy}" r="${rCombined.toFixed(1)}" fill="url(#gRival)" stroke="#d95d46" stroke-width="1.4" stroke-dasharray="4 3"/>` +
@@ -997,17 +1009,20 @@
       `<line x1="${x1.toFixed(1)}" y1="221" x2="${x1.toFixed(1)}" y2="231" stroke="#525862" stroke-width="1.2"/>` +
       `<line x1="${x2.toFixed(1)}" y1="221" x2="${x2.toFixed(1)}" y2="231" stroke="#525862" stroke-width="1.2"/>` +
       `<text x="240" y="246" text-anchor="middle" font-size="11.5" font-family="ui-monospace,monospace" font-weight="650" fill="#1e2127">γ = ${gam.toFixed(1)} vs 2(ε+δ) = ${(2 * (eps + del)).toFixed(1)}</text>` +
-      // Base center dots & crisp haloed labels
+      // Base center dots & frosted pill labels
       `<circle cx="${x1.toFixed(1)}" cy="${cy}" r="4.8" fill="#4361d8"/>` +
-      `<text x="${x1.toFixed(1)}" y="${(cy + 20).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#4361d8" style="paint-order:stroke;stroke:#f5f5f2;stroke-width:4px">f₀(tₚ) planted</text>` +
+      `<rect x="${(x1 - 44).toFixed(1)}" y="${(cy + 10).toFixed(1)}" width="88" height="18" rx="5" fill="rgba(255,255,255,.92)" stroke="rgba(67,97,216,.32)" stroke-width="1"/>` +
+      `<text x="${x1.toFixed(1)}" y="${(cy + 22.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4361d8">f₀(tₚ) planted</text>` +
       `<circle cx="${x2.toFixed(1)}" cy="${cy}" r="4.8" fill="#d95d46"/>` +
-      `<text x="${x2.toFixed(1)}" y="${(cy + 20).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#d95d46" style="paint-order:stroke;stroke:#f5f5f2;stroke-width:4px">f₀(t′) rival</text>` +
-      // Shifted reference points when δ > 0
-      (rDel > 2 ? `<circle cx="${fr1X.toFixed(1)}" cy="${fr1Y.toFixed(1)}" r="3.6" fill="#c58c28"/><text x="${(fr1X - 6).toFixed(1)}" y="${(fr1Y - 7).toFixed(1)}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" font-weight="700" fill="#a87318" style="paint-order:stroke;stroke:#f5f5f2;stroke-width:3px">fᵣ(tₚ)</text>` : '') +
-      (rDel > 2 ? `<circle cx="${fr2X.toFixed(1)}" cy="${fr2Y.toFixed(1)}" r="3.6" fill="#c58c28"/><text x="${(fr2X - 6).toFixed(1)}" y="${(fr2Y - 7).toFixed(1)}" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" font-weight="700" fill="#a87318" style="paint-order:stroke;stroke:#f5f5f2;stroke-width:3px">fᵣ(t′)</text>` : '') +
-      // Observed implant state y = h'(S)
+      `<rect x="${(x2 - 38).toFixed(1)}" y="${(cy + 10).toFixed(1)}" width="76" height="18" rx="5" fill="rgba(255,255,255,.92)" stroke="rgba(217,93,70,.32)" stroke-width="1"/>` +
+      `<text x="${x2.toFixed(1)}" y="${(cy + 22.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d95d46">f₀(t′) rival</text>` +
+      // Shifted reference points when δ > 0 (with frosted pills)
+      (rDel > 2 ? `<circle cx="${fr1X.toFixed(1)}" cy="${fr1Y.toFixed(1)}" r="3.6" fill="#c58c28"/><rect x="${(fr1X - 42).toFixed(1)}" y="${(fr1Y - 21).toFixed(1)}" width="38" height="16" rx="4" fill="rgba(255,255,255,.92)" stroke="rgba(197,140,40,.4)" stroke-width="1"/><text x="${(fr1X - 23).toFixed(1)}" y="${(fr1Y - 9.5).toFixed(1)}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" font-weight="700" fill="#9a6814">fᵣ(tₚ)</text>` : '') +
+      (rDel > 2 ? `<circle cx="${fr2X.toFixed(1)}" cy="${fr2Y.toFixed(1)}" r="3.6" fill="#c58c28"/><rect x="${(fr2X - 42).toFixed(1)}" y="${(fr2Y - 21).toFixed(1)}" width="38" height="16" rx="4" fill="rgba(255,255,255,.92)" stroke="rgba(197,140,40,.4)" stroke-width="1"/><text x="${(fr2X - 23).toFixed(1)}" y="${(fr2Y - 9.5).toFixed(1)}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" font-weight="700" fill="#9a6814">fᵣ(t′)</text>` : '') +
+      // Observed implant state y = h'(S) with frosted pill
       `<circle cx="${impX.toFixed(1)}" cy="${impY.toFixed(1)}" r="4.5" fill="#1e2127"/>` +
-      `<text x="${(impX + 8).toFixed(1)}" y="${(impY - 8).toFixed(1)}" font-size="10.5" font-family="ui-monospace,monospace" font-weight="700" fill="#1e2127" style="paint-order:stroke;stroke:#f5f5f2;stroke-width:4px">y = h′(S)</text>`;
+      `<rect x="${(impX + 5).toFixed(1)}" y="${(impY - 22).toFixed(1)}" width="62" height="17" rx="4" fill="rgba(255,255,255,.92)" stroke="rgba(30,33,39,.25)" stroke-width="1"/>` +
+      `<text x="${(impX + 36).toFixed(1)}" y="${(impY - 10).toFixed(1)}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" font-weight="700" fill="#1e2127">y = h′(S)</text>`;
   };
 
   [geoEps, geoDel, geoGam].forEach(inp => inp?.addEventListener('input', () => {

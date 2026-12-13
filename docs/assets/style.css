@@ -207,7 +207,8 @@ code, pre { font-family: var(--mono); }
 .scatter-dot.inv { fill: var(--accent); opacity: .78; stroke: #fff; stroke-width: 1.2; }
 .scatter-dot.hij { fill: var(--hot); opacity: .95; stroke: #fff; stroke-width: 1.5; }
 .scatter-dot.selected { stroke: var(--ink); stroke-width: 2.4; opacity: 1; }
-.scatter-lbl { font-size: 10.5px; font-weight: 650; fill: var(--hot); pointer-events: none; }
+.scatter-svg text.scatter-lbl { font-size: 10.5px; font-weight: 700; fill: var(--hot); pointer-events: none; }
+.scatter-svg .lbl-bg { fill: rgba(255, 255, 255, .92); stroke: rgba(217, 93, 70, .35); stroke-width: 1; pointer-events: none; }
 .scatter-info {
   margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
   font-size: 12px; color: var(--ink-2);
@@ -288,6 +289,11 @@ code, pre { font-family: var(--mono); }
 .energy-wrap .ref { position: absolute; left: 0; right: 0; pointer-events: none; }
 .energy-wrap .ref.gate { bottom: calc(22px + (100% - 34px) * .50); border-top: 1.5px dotted var(--ink-3); }
 .energy-wrap .ref.ord { bottom: calc(22px + (100% - 34px) * .08); border-top: 1.5px dashed var(--accent); }
+.energy-wrap .ref span {
+  position: absolute; right: 2px; top: -18px; font-family: var(--mono); font-size: 10px; font-weight: 650;
+  padding: 1px 6px; border-radius: 5px; background: rgba(255, 255, 255, .92); border: 1px solid var(--line); color: var(--ink-2);
+}
+.energy-wrap .ref.ord span { color: var(--accent); border-color: rgba(67, 97, 216, .28); }
 .legend-row { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 11.5px; color: var(--ink-2); margin-top: 12px; }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 .sw.hot { background: var(--hot); }
@@ -380,7 +386,7 @@ code, pre { font-family: var(--mono); }
 
 /* 4. LAB 3: Causal SVG & Semantic Heatmap */
 .causal-svg { width: 100%; height: auto; display: block; overflow: visible; }
-.causal-svg .c-lbl { fill: var(--ink-2); font-size: 11.5px; font-family: var(--sans); }
+.causal-svg .c-lbl { fill: var(--ink); font-size: 11.5px; font-family: var(--sans); }
 .causal-svg .c-lbl.acc { fill: var(--accent); font-weight: 650; }
 .causal-svg .c-val { fill: var(--ink); font-size: 11px; font-family: var(--mono); font-weight: 650; }
 .causal-svg .c-row { cursor: pointer; }
@@ -430,7 +436,10 @@ code, pre { font-family: var(--mono); }
 .cov-pt .hit { fill: transparent; }
 .cov-pt .dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2.4; transition: fill .15s; }
 .cov-pt.active .dot, .cov-pt:hover .dot { fill: var(--accent); }
-.cov-lbl { fill: var(--ink); font-weight: 700; font-size: 11.5px; pointer-events: none; }
+.cov-pt .cov-pill { fill: rgba(255, 255, 255, .92); stroke: rgba(207, 208, 201, .95); stroke-width: 1; transition: fill .15s, stroke .15s; pointer-events: none; }
+.cov-pt.active .cov-pill, .cov-pt:hover .cov-pill { fill: rgba(240, 244, 255, .96); stroke: rgba(67, 97, 216, .55); }
+.cov-svg text.cov-lbl { fill: var(--ink); font-weight: 700; font-size: 11.5px; font-family: var(--mono); pointer-events: none; }
+.cov-pt.active text.cov-lbl, .cov-pt:hover text.cov-lbl { fill: var(--accent); }
 .cov-slider-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
 .cov-slider-row input { flex: 1; accent-color: var(--accent); cursor: pointer; }
 .cov-slider-row strong { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
